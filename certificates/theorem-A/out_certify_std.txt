@@ -1,0 +1,9 @@
+precision bits: 200
+(1) margins: active = 1, inactive = 3/2 (balls): True; max radius 2.21e-58
+(2) KKT with uniform mu0 = 1/(9 kap) = 0.189997327409: residual balls contain 0: True; max |.| upper 2.49e-58
+(3) rank T = 7: T^T T PD certified True, lambda_min(T^T T) >= 4.103942; T^T d contains 0: True
+(4) H T contains 0: True (max upper 3.05e-58); G T contains 0: True (max upper 2.27e-57)
+(5) augmented K_C (positivity on N_d) = K_C + TT^T + 3dd^T/|d|^2 (C = 1/100) PD certified: True; lambda_min(augmented K_C) >= 0.371371 (float min eig 0.371371, ||Q^TQ-I||_F <= 2.25e-14)
+gamma(d) = 1/(54 sqrt 10) = 5.856069741053e-03;  |d|^2 = 90 kap^2 = 30.779567040181
+runtime 0.3 s
+CERTIFIED: (1)-(5) hold; lambda_min(K_C restricted to N_d) >= lambda_min(augmented K_C) >= 0.371371

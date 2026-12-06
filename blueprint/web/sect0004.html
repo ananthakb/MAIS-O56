@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The abstract second-order layer · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0005.html" title="The S3 trap family" />
+<link rel="prev" href="sect0003.html" title="Margins and uniform capture" />
+<link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles/bt-theme.css" />
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Overview and trust base</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The problem statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000005">4 The abstract second-order layer</h1>
+<p> For a general finite group: a compact family of KKT points satisfying a second-order condition is a strict local maximum of the normalized margin modulo the family, which gives a barrier at every larger width. Proof document §5–§6. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:finsler" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">11</span>
+    <span class="lemma_thmtitle">Finsler’s lemma, uniform version</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:finsler">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000022"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Abstract.lean#L43" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.finsler_uniform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(Q_G\ge 0\), and let \(Q_H{\gt}0\) wherever \(Q_G=0\) on the unit sphere, with both continuous over a compact parameter space. Then \(Q_H+cQ_G\ge a{\gt}0\) on the unit sphere, for one \(c\ge 0\) and one \(a{\gt}0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000022">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Directed open cover of a compact set. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:var" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">12</span>
+    <span class="lemma_thmtitle">Lemma 1: variance-penalty bound</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:var">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000023"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Abstract.lean#L88" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.variance_penalty_bound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   If \(m\le q_k\le m+C\) and \(\bar q\) is the \(\mu \)-weighted mean, then \((\sum \mu )\, m\le \sum \mu q-\frac1C\sum \mu (q-\bar q)^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000023">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Termwise \((q-m)^2\le C(q-m)\); the variance is at most the second moment. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:smm" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">13</span>
+    <span class="definition_thmtitle">Strict local maximum modulo a compact set</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def:smm">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:margin">Definition 5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Abstract.lean#L210" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(M\) is compact and nonempty and lies in the unit sphere, \(\bar\gamma \equiv \gamma _s{\gt}0\) on \(M\), and \(\bar\gamma {\lt}\gamma _s\) on \((V\cap S)\setminus M\) for some open \(V\supseteq M\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:smm-barrier" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">14</span>
+    <span class="theorem_thmtitle">Barrier from a strict maximum</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:smm-barrier">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#cor:barrier">Corollary 10</a></li>
+          
+          <li><a href="sect0003.html#def:sgn">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:smm">Definition 13</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Abstract.lean#L136" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginBarrier_of_strictMaxModulo</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Abstract.lean#L216" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_StrictMaxModulo</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose \(M\) satisfies Definition&#160;<a href="sect0004.html#def:smm">13</a> with \(b_T{\lt}\varepsilon \) and nonzero centred logits on \(M\). Then \((W_\varepsilon )\) holds. If moreover \(b_{\mathrm{sgn}}\equiv 0\) on \(M\), then \(\neg \texttt{O56At}(m,\tau )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Take a closed tube of radius \(\delta \) around \(M\). Its relative boundary is compact and disjoint from \(M\), so \(\bar\gamma \) attains a maximum on it that is less than \(\gamma _s\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:expansion" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">15</span>
+    <span class="definition_thmtitle">Linear and quadratic parts of the margins</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def:expansion">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:logit">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L33" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD1</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L37" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD2</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L41" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The linear and quadratic parts \(D_1(\theta ,h)\) and \(D_2(\theta ,h)\) of \(q(\theta +h)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:expansion" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">16</span>
+    <span class="lemma_thmtitle">Margins are cubic: exact expansion</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:expansion">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:expansion">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L58" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logit_add</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L66" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_add</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L175" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD1_le</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L182" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD2_le</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Expansion.lean#L189" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_margin_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    \(q(\theta +h)=q(\theta )+D_1+D_2+q(h)\) exactly. Moreover \(|D_1|\le 24m\| \theta \| ^2\| h\| \), \(|D_2|\le 24m\| \theta \| \| h\| ^2\) and \(|q(h)|\le 8m\| h\| ^3\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000025">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p><span class="ttfamily">ring</span> for each neuron; coordinates are bounded by the norm. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:FC" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">17</span>
+    <span class="definition_thmtitle">Penalized Lagrangian and second variation</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def:FC">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:expansion">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L125" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(F_C=\mu _0\sum _Aq-\frac{\mu _0}{C}\sum _A(q-\bar q)^2\), and \(Q(h)=h^\top K_Ch=2\| h\| ^2-2\mu _0\sum _AD_2+\frac{2\mu _0}{C}\sum _A(D_1-\bar D_1)^2\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:FCexp" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">18</span>
+    <span class="lemma_thmtitle">Expansion of \(F_C\) with a uniform cubic remainder</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:FCexp">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000026"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          
+          <li><a href="sect0004.html#lem:expansion">Lemma 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L147" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC_expansion</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    At a KKT point with active margins equal to \(1\): \(F_C(\theta +h)\le \mu _0|A|+2\langle \theta ,h\rangle +\| h\| ^2-Q(h)/2+C_r\| h\| ^3\) for \(\| h\| \le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000026">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Exact expansion plus explicit bounds. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:qminFC" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">19</span>
+    <span class="lemma_thmtitle">Lemma 1 for margins</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:qminFC">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          
+          <li><a href="sect0004.html#lem:var">Lemma 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L252" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin_le_FC</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    On \(V_C\) (active margins within \(C/2\) of \(1\), inactive margins above \(1+C/2\)): \(\mu _0|A|\, q_{\min }\le F_C\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000027">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The minimum is attained on \(A\); apply Lemma&#160;<a href="sect0004.html#lem:var">12</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:MB" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">20</span>
+    <span class="lemma_thmtitle">One-sided Morse–Bott lemma on a sphere</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:MB">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L34" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.morseBott_sphere</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let a compact differentiable family lie on a sphere. Suppose \(F(\Phi _p+h)\le F_0+2\langle \Phi _p,h\rangle +\| h\| ^2-Q_p(h)/2+C_r\| h\| ^3\) and \(Q_p(h)\ge m_0\| h\| ^2-B\langle \Phi _p,h\rangle ^2\) for \(h\perp \mathrm{range}\, D\Phi _p\). Then \(F{\lt}F_0\) at points of the sphere near the family but off it. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Take a nearest point of the family; its first-order condition gives \(h\perp \mathrm{range}\, D\Phi _p\). The sphere identity is \(2\langle \Phi _p,h\rangle =-\| h\| ^2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:SO" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">21</span>
+    <span class="theorem_thmtitle">Second-order condition implies a strict maximum</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:SO">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:smm">Definition 13</a></li>
+          
+          <li><a href="sect0004.html#lem:FCexp">Lemma 18</a></li>
+          
+          <li><a href="sect0004.html#lem:MB">Lemma 20</a></li>
+          
+          <li><a href="sect0004.html#lem:qminFC">Lemma 19</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/MorseBott.lean#L300" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.strictMaxModulo_of_secondOrder</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    A compact family of KKT points on the sphere of radius \(R\), with active margins \(1\), inactive margins \(\ge 1+C\) and the second-order condition, normalizes to a set satisfying Definition&#160;<a href="sect0004.html#def:smm">13</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine Lemmas&#160;<a href="sect0004.html#lem:MB">20</a>, <a href="sect0004.html#lem:FCexp">18</a> and&#160;<a href="sect0004.html#lem:qminFC">19</a>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:pad" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">22</span>
+    <span class="definition_thmtitle">Padding map</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def:pad">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:logit">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Padding.lean#L41" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.padParam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Extend by zero neurons from width \(n\) to width \(m\ge n\). This is a linear isometry that preserves logits. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:pad" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">23</span>
+    <span class="theorem_thmtitle">R3: padding</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:pad">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:pad">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:smm">Definition 13</a></li>
+          
+          <li><a href="sect0004.html#lem:expansion">Lemma 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Padding.lean#L222" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo.pad</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Padding.lean#L118" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.classWeight_padParam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    A strict maximum modulo \(M\) at width \(n\) gives a strict maximum modulo \(\mathrm{pad}(M)\) at every width \(m\ge n\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Margins split as core plus rest, and \(|q(\text{rest})|\le 8mR^3\). Hence \(\bar\gamma \le \gamma _s(1-R^2)+8mR^3{\lt}\gamma _s\) (cubic gain against quadratic cost). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:trapfam" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">24</span>
+    <span class="definition_thmtitle">Trap family</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def:trapfam">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          
+          <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Assembly.lean#L30" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A bundle of data: a family \(\Phi :\mathbb R^k\to \Theta _n\) with derivative, compact range and constant norm; an active set \(A\); \(\mu _0\) and \(C\); active margins \(1\) and slack \(1+C\); the KKT identity; \(b_T\equiv 0\); nonzero centred logits; and the second-order condition. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:trapfam" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">25</span>
+    <span class="theorem_thmtitle">A trap family refutes O56</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:trapfam">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:trapfam">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#thm:SO">Theorem 21</a></li>
+          
+          <li><a href="sect0004.html#thm:pad">Theorem 23</a></li>
+          
+          <li><a href="sect0004.html#thm:smm-barrier">Theorem 14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Assembly.lean#L57" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily.strictMaxModulo</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Assembly.lean#L64" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_trapFamily</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Assembly.lean#L77" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56_of_trapFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    A trap family at width \(n\) refutes \(\texttt{O56At}(m,\tau )\) for every \(m\ge n\) and every \(\tau \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Theorem&#160;<a href="sect0004.html#thm:SO">21</a>, then padding, then Theorem&#160;<a href="sect0004.html#thm:smm-barrier">14</a>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0003.html" title="Margins and uniform capture"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0005.html" title="The S3 trap family"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

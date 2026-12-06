@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Overview and trust base · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0002.html" title="The problem statement" />
+<link rel="prev" href="index.html" title="Conjecture 5.6 (O56) is false" />
+<link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles/bt-theme.css" />
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Overview and trust base</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The problem statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000002">1 Overview and trust base</h1>
+<h4 id="a0000000012">The claim.</h4>
+<p> Conjecture&#160;5.6 of the MAIS-A5 research agenda (formal statement <span class="ttfamily">MAIS05.O56</span>, Definition&#160;<a href="sect0002.html#def:O56">4</a>) is false: Theorem&#160;<a href="sect0010.html#thm:main">77</a>. </p>
+<h4 id="a0000000013">The argument in one line.</h4>
+<div class="displaymath" id="a0000000014">
+  \[  \text{Arb} \; \Longrightarrow \;  \texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \; \overset {\text{Lean}}{\Longrightarrow }\;  \neg \, \texttt{O56}.  \]
+</div>
+<p> The first step is the one computation outside Lean (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>). <span class="ttfamily">SOSCert</span> (Definition&#160;<a href="sect0009.html#def:SOSCert">69</a>) is a Lean <em>definition</em>: a finite statement about the \(169\) sample matrices \(K(2\pi a/13, 2\pi b/13)\) of an explicitly defined \(210\times 210\) matrix family <span class="ttfamily">Kfam</span>, a factor \(Y\) and three real numbers. Everything from <span class="ttfamily">SOSCert</span> to \(\neg \texttt{O56}\) is proved in Lean (Theorem&#160;<a href="sect0010.html#thm:not-O56-of-SOSCert">76</a>); this includes the steps that were pen and paper in earlier versions of the proof: the extended pair model and the reduction \(\mathbb T^7\to \mathbb T^2\) (Prop.&#160;R), the exact Fourier structure (Prop.&#160;F\('\)) and the SOS lemma. </p>
+<h4 id="a0000000015">How to read this blueprint.</h4>
+<p> Every node has one of three statuses, shown as a stripe and a pill on the chapter pages and as the fill of the node in the dependency graph. </p>
+<ul class="itemize">
+  <li><p><b class="bfseries">Proved in Lean</b>: the statement and its proof are formalized, with no <span class="ttfamily">sorry</span>. </p>
+</li>
+  <li><p><b class="bfseries">Stated in Lean</b>: a Lean definition; or a result whose statement is a Lean proposition but whose proof is outside Lean. Exactly two results are of the second kind: Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a> (the certified computation) and Theorem&#160;<a href="sect0010.html#thm:main">77</a>, which combines it with the Lean theorem. </p>
+</li>
+  <li><p><b class="bfseries">Not in Lean</b>: the older cross-check computations, which are <em>not used</em> by the proof. </p>
+</li>
+</ul>
+<p> Edges are computed from the Lean code (the transitive reduction of the declarations’ actual dependencies), except for the edges of the nodes that are not proved in Lean. </p>
+<h4 id="a0000000016">What Lean checks.</h4>
+<p> The theorems <span class="ttfamily">MAIS05.O56.not_O56_of_SOSCert</span> and <span class="ttfamily">not_O56At_of_SOSCert</span>: for every factor \(Y\) and all reals \(\varepsilon _0,\eta ,\delta \), <span class="ttfamily">SOSCert</span> \(Y\, \varepsilon _0\, \eta \, \delta \) implies \(\neg \texttt{O56}\), and \(\neg \texttt{O56At}(m,\tau )\) for every \(m\ge 10\) and every \(\tau \). <span class="ttfamily">#print axioms</span> gives only <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span> and <span class="ttfamily">Quot.sound</span>; there is no <span class="ttfamily">sorry</span>, <span class="ttfamily">native_decide</span> or <span class="ttfamily">axiom</span> in <span class="ttfamily">MAIS05</span> or <span class="ttfamily">MAIS05Research</span>. </p>
+<h4 id="a0000000017">What Arb checks.</h4>
+<p> One fail-closed computation, <span class="ttfamily">certificates/theorem-U/certify_lean_hyp.py</span>, in ball arithmetic (Arb via <span class="ttfamily">python-flint</span>). It rebuilds <span class="ttfamily">Kfam</span> from the Lean definitions (module <span class="ttfamily">leanmodel.py</span>, which mirrors them literally), reads the factor \(Y\) from <span class="ttfamily">sos_factors_eps0.2305.npz</span> (exact dyadic rationals), and verifies the three conjuncts of <span class="ttfamily">SOSCert</span>. It prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\) only if all checks pass. Result (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>): \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\), \(m_0=\varepsilon _0-\eta -\delta \ge 0.2304999999948583\) (reference run: 138 s, 2026-12-06). The trust base outside Lean is therefore: Arb, python-flint, the script and <span class="ttfamily">leanmodel.py</span>, and the claim that <span class="ttfamily">leanmodel.py</span> computes the Lean definitions (it is cross-checked against the independent paper-style construction <span class="ttfamily">extarb.py</span>/<span class="ttfamily">ucoeffs.py</span>). The factor \(Y\) was found by an untrusted SDP search; any \(Y\) is legitimate, since the residual is computed against the Lean-defined coefficients. </p>
+<h4 id="a0000000018">Audits.</h4>
+<p> The audits of 2026-12-06 (<span class="ttfamily">notes/audits-2026-12-06/</span>) were run by fresh AI agents: a mathematical referee of the proof document, an audit of the Lean statements, an audit of the SOS certificate (mathematics and code, including a tamper test), a referee of the general write-up, and an adversarial audit of <span class="ttfamily">ExtModel.lean</span> and <span class="ttfamily">Certificate.lean</span>. They found no mathematical error and no Lean defect; the last one confirmed that the chain <span class="ttfamily">SOSCert</span> \(\to \) <span class="ttfamily">ExtPos</span> \(\to \) <span class="ttfamily">S3SOSCN</span> \(\to \) <span class="ttfamily">S3SOSC</span> \(\to \) \(\neg \)<span class="ttfamily">O56</span> is machine-checked and that <span class="ttfamily">SOSCert</span> is finite and not vacuous, and it flagged that the finite hypothesis itself must be checked by a script that mirrors the Lean definitions: this is <span class="ttfamily">certify_lean_hyp.py</span> (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>). </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0002.html" title="The problem statement"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+certify_lean_hyp: data sos_factors_eps0.2305.npz (sha256 5bd39c8b91974614...), F: 4 x 516 x 210 complex float64 (exact dyadics), eps0 = 0.2305 (exact binary value 8304637712871195/36028797018963968), prec = 128 bits
+ExtIdx enumeration: inl (i, k, g) -> 18 i + 6 k + pos(g), inr (j, g) -> 180 + 6 j + pos(g); S3 = Equiv.Perm (Fin 3) as (g 0, g 1, g 2) in the order 012 021 102 120 201 210
+sigma (Lean position -> extarb position) is the identity: True; P = permutation matrix of sigma
+Afam: 108 elements; equal to extarb's active rows (a, b, c): True
+|x0E|^2 = [30.7795670401805458083559597057894820 +/- 4.56e-35] (90 kappa^2 = [30.77956704018054580835595970578948198 +/- 3.39e-36]); mu0 = [0.18999732740852188770590098583820667887 +/- 7.96e-39]
+(b) max |x0E - P^T x0| <= 1.845e-37, max_k |Tvec k - P^T T0_k| <= 2.193e-37; all balls contain 0: True
+  samples a = 0: done (5s)
+  samples a = 1: done (11s)
+  samples a = 2: done (16s)
+  samples a = 3: done (21s)
+  samples a = 4: done (26s)
+  samples a = 5: done (31s)
+  samples a = 6: done (36s)
+  samples a = 7: done (40s)
+  samples a = 8: done (45s)
+  samples a = 9: done (51s)
+  samples a = 10: done (56s)
+  samples a = 11: done (62s)
+  samples a = 12: done (67s)
+(c) all 169 samples symmetric: max |K - K^T| <= 4.042e-34
+(a) sample ( 0, 0): max|Kfam - P^T K_extarb P| <= 1.165e-34 (all balls contain 0: True); frame |L - P^T L_x P| <= 9.778e-38; Hessian |L^T(2I - 2mu0 B(Lx0))L - P^T H~ P| <= 3.674e-36; penalty |(C L)^T (C L) - P^T G~ P| <= 5.583e-35, |C L - J_ext L P| <= 3.149e-36
+(a) sample ( 1, 2): max|Kfam - P^T K_extarb P| <= 2.105e-34 (all balls contain 0: True); frame |L - P^T L_x P| <= 2.178e-37; Hessian |L^T(2I - 2mu0 B(Lx0))L - P^T H~ P| <= 6.404e-36; penalty |(C L)^T (C L) - P^T G~ P| <= 9.781e-35, |C L - J_ext L P| <= 5.501e-36
+(a) sample ( 5,11): max|Kfam - P^T K_extarb P| <= 3.164e-34 (all balls contain 0: True); frame |L - P^T L_x P| <= 3.997e-37; Hessian |L^T(2I - 2mu0 B(Lx0))L - P^T H~ P| <= 9.416e-36; penalty |(C L)^T (C L) - P^T G~ P| <= 1.490e-34, |C L - J_ext L P| <= 8.187e-36
+(a) sample (12, 7): max|Kfam - P^T K_extarb P| <= 2.963e-34 (all balls contain 0: True); frame |L - P^T L_x P| <= 4.026e-37; Hessian |L^T(2I - 2mu0 B(Lx0))L - P^T H~ P| <= 9.238e-36; penalty |(C L)^T (C L) - P^T G~ P| <= 1.383e-34, |C L - J_ext L P| <= 7.554e-36
+(a) overall max discrepancy <= 3.164e-34; every entry ball contains 0: True
+(d) logitExt(θ + t h) = f + t D1ext + t^2 D2ext + t^3 f(h) (216 triples, t in {1/2,1,3}): max err <= 2.478e-35; |D2bil(h,k) - D2bil(k,h)| <= 6.953e-37; |D2bil(h,h) - D2ext| <= 1.011e-36; |logitExt - Σ_j pairTri| <= 6.700e-37; all balls contain 0: True
+(d) marginExt_add on 20 elements of Afam: max err <= 3.435e-36; contains 0: True
+(d) float central differences (step 1e-4): |Δf/2ε - D1ext| <= 5.36e-08, |Δ²f/ε² - 2 D2ext| <= 5.09e-09
+(d) QbilExt(Lx0; h, k) - hᵀQk = [+/- 2.27e-31]; QformExt(Lx0; h) - hᵀQh = [+/- 2.29e-31]; max|frameF h - L h| <= 7.983e-37; all contain 0: True
+cross-checks done (73s)
+DFT (cfMat, 169 frequency pairs) done (123s)
+(e) off-grid (alpha, beta) = (0.7310585786300049, -2.0943951023931957): max |Kfam - Σ e^{i(k α + l β)} cfMat(k,l)| <= 2.168e-32; all balls contain 0: True
+(2) epsE Kfam = Σ_offIdx frob(cfMat) <= delta = 1.8961e-30  (largest single term 1.230e-32 at (-4, -4))
+  consistency: max |Im cfMat(0,0)| <= 0.000e+00; cfMat(-k,-l) = conj cfMat(k,l) on the affine modes: True
+Y loaded: Y q = F[q] P, 516 x 210 each (129s)
+  e = (-1,-1): frob(resid e) <= 3.9614e-13
+  e = (-1, 0): frob(resid e) <= 4.1361e-13
+  e = (-1, 1): frob(resid e) <= 3.6995e-13
+  e = ( 0,-1): frob(resid e) <= 4.1554e-13
+  e = ( 0, 0): frob(resid e) <= 1.9513e-12
+  e = ( 0, 1): frob(resid e) <= 4.1554e-13
+  e = ( 1,-1): frob(resid e) <= 3.6995e-13
+  e = ( 1, 0): frob(resid e) <= 4.1361e-13
+  e = ( 1, 1): frob(resid e) <= 3.9614e-13
+(1) Σ_box frob(resid) <= eta = 5.1417e-12
+  (variant, not used below: with the decimal eps0' = 461/2000 instead of the binary float, frob(resid 0) <= 1.9513e-12, eta' <= 5.1417e-12, eps0' - eta' - delta >= 0.230499999994858365772035959298)
+(3) eps0 - eta - delta >= m0 = 0.230499999994858348823234659199
+total time 138s
+decimal witnesses: eta = 5.142e-12 >= Σ_box frob(resid), delta = 1.897e-30 >= epsE Kfam; eps0 - eta - delta >= 0.230499999994858010436096431474 > 0 (exact rationals)
+CERTIFIED: SOSCert Y eps0 eta delta with eps0 = 0.2305 (exact binary), eta = 5.142e-12, delta = 1.897e-30; eps0 - eta - delta >= 0.230499999994858348823234659199

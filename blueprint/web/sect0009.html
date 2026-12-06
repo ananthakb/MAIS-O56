@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The certified matrix family and the finite hypothesis · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0010.html" title="Main theorem" />
+<link rel="prev" href="sect0008.html" title="Trigonometric polynomials, DFT and SOS" />
+<link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles/bt-theme.css" />
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Overview and trust base</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The problem statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000010">9 The certified matrix family and the finite hypothesis</h1>
+<p> <span class="ttfamily">Certificate.lean</span>: the explicit matrix family <span class="ttfamily">Kfam</span>, Prop.&#160;F\('\), and the finite hypothesis <span class="ttfamily">SOSCert</span>; then the one computation outside Lean that establishes it. Proof document §6.3–6.5. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:frame-degree" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">63</span>
+    <span class="lemma_thmtitle">The frame map has degree one</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:frame-degree">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#lem:frame-fourier">Lemma 51</a></li>
+          
+          <li><a href="sect0008.html#lem:trig-closure">Lemma 53</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L43" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigBasis_sep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L50" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mul_sep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L79" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mul_sep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L86" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMono_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L102" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.coord_trigPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Every coordinate of \(L(\alpha ,\beta )v\) is \(\texttt{TrigPoly2R}\, 1\). A product \(f(\alpha )g(\beta )\) of degree-\(\le N\) polynomials in one variable each has degree \(\le N\) in each variable. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Lemma&#160;<a href="sect0007.html#lem:frame-fourier">51</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:Qbil-degree" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmtitle">Degrees of the margin terms</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:Qbil-degree">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          
+          <li><a href="sect0009.html#lem:frame-degree">Lemma 63</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L113" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.zE_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L117" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairTri_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L128" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Bil_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L137" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1Ext_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L145" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cD1Ext_trigPoly</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L151" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_trigPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    In the rotated frame, the margin terms are trilinear in the coordinates (degree \(\le 3\)) and \(Q_{\mathrm{ext}}(Lx_0;Lh,Lk)\) has degree \(\le 6\) in each of \(\alpha ,\beta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Closure under products; the penalty is a product of two degree-\(3\) terms. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:Kfam" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">65</span>
+    <span class="definition_thmtitle">The certified matrix family <span class="ttfamily">Kfam</span></span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:Kfam">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:NE">Definition 46</a></li>
+          
+          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          
+          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L169" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L173" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qmat</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L178" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(\mu _0=1/(9\kappa )\). \(\texttt{Kfam}(\alpha ,\beta )=Q(\alpha ,\beta )+\texttt{augE}\) (\(210\times 210\)), where \(Q(\alpha ,\beta )_{ij}=Q_{\mathrm{ext}}(L x_0;Le_i,Le_j)\) with \(C=\mu _0\) (penalty \(2\mu _0/C=2\)) and \(\texttt{augE}=\sum _kT_kT_k^\top +3x_0x_0^\top /\| x_0\| ^2\), which vanishes on \(\tilde N\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:Fprime" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">66</span>
+    <span class="theorem_thmtitle">Prop. F\('\): exact Fourier structure</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#thm:Fprime">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          
+          <li><a href="sect0009.html#lem:Qbil-degree">Lemma 64</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L181" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_trigPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Every entry of <span class="ttfamily">Kfam</span> is a trigonometric polynomial of degree \(\le 6\) in each of \(\alpha ,\beta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000058">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Lemma&#160;<a href="sect0009.html#lem:Qbil-degree">64</a> for \(Q\); <span class="ttfamily">augE</span> is constant. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:Kfam-qform" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">67</span>
+    <span class="lemma_thmtitle"><span class="ttfamily">Kfam</span> on the normal space</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:Kfam-qform">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          
+          <li><a href="sect0007.html#lem:ext-expansion">Lemma 40</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L196" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE_mulVec</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L211" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_frame</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L228" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_qform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For \(y\in \tilde N\): \(y^\top \texttt{Kfam}(\alpha ,\beta )y=Q_{\mathrm{ext}}(Lx_0;Ly)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p><span class="ttfamily">augE</span> kills \(\tilde N\); expand \(Q_{\mathrm{ext}}\) bilinearly in coordinates. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:extPos-of-sos" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">68</span>
+    <span class="theorem_thmtitle">From the SOS data to <span class="ttfamily">ExtPos</span></span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#thm:extPos-of-sos">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          
+          <li><a href="sect0009.html#lem:Kfam-qform">Lemma 67</a></li>
+          
+          <li><a href="sect0009.html#thm:Fprime">Theorem 66</a></li>
+          
+          <li><a href="sect0008.html#thm:fourier-sos">Theorem 62</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L239" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extPos_of_sos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If the SOS residual of \(\hat K=\texttt{khatOf Kfam}\) is at most \(\eta \) and \(\varepsilon _E(\texttt{Kfam})\le \delta \), then \(\texttt{ExtPos}\, \mu _0\, (\varepsilon _0-\eta -\delta )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Theorem&#160;<a href="sect0008.html#thm:fourier-sos">62</a> with Prop.&#160;F\('\), and Lemma&#160;<a href="sect0009.html#lem:Kfam-qform">67</a>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:SOSCert" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">69</span>
+    <span class="definition_thmtitle">The finite hypothesis <span class="ttfamily">SOSCert</span></span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:SOSCert">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          
+          <li><a href="sect0008.html#def:fourier-split">Definition 60</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L250" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For a factor \(Y\) (\(|\rho |\times 210\) complex matrices \(Y_q\), \(q\in \{ 0,1\} ^2\)) and reals \(\varepsilon _0,\eta ,\delta \): (1) \(\sum _{e\in \{ -1,0,1\} ^2}\| R_e\| _F\le \eta \), where \(R_e=\hat K_e-\varepsilon _0[e=0]I-\sum _{q-p=e}Y_p^*Y_q\) and \(\hat K_e\) is the \((3e_1,3e_2)\) DFT coefficient of the \(13\times 13\) samples of <span class="ttfamily">Kfam</span>; (2) \(\sum \| \hat K_{(k,l)}\| _F\le \delta \) over the other \((k,l)\in [-6,6]^2\); (3) \(0{\lt}\varepsilon _0-\eta -\delta \). Every quantity is a finite expression in the \(169\) samples \(\texttt{Kfam}(2\pi a/13,2\pi b/13)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:mu0" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">70</span>
+    <span class="lemma_thmtitle">\(0{\lt}\mu _0\le 1/2\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:mu0">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          
+          <li><a href="sect0005.html#prop:F">Proposition 27</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L260" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.two_ninths_le_κ</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L268" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_pos</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L270" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_le_half</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    \(2/9\le \kappa \), hence \(0{\lt}\mu _0=1/(9\kappa )\le 1/2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000061">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>\(\kappa ^3=1/5{\gt}(2/9)^3\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:S3SOSCN-of-SOSCert" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">71</span>
+    <span class="theorem_thmtitle"><span class="ttfamily">SOSCert</span> gives normal-space positivity</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#thm:S3SOSCN-of-SOSCert">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:SOSCert">Definition 69</a></li>
+          
+          <li><a href="sect0007.html#thm:R">Theorem 50</a></li>
+          
+          <li><a href="sect0009.html#thm:extPos-of-sos">Theorem 68</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L275" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3SOSCN_of_SOSCert</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) implies \(\texttt{S3SOSCN}\, \mu _0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Theorem&#160;<a href="sect0009.html#thm:extPos-of-sos">68</a>, then Prop.&#160;R (Theorem&#160;<a href="sect0007.html#thm:R">50</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:SOSCert-holds" data-status="stated">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">72</span>
+    <span class="theorem_thmtitle"><span class="ttfamily">SOSCert</span> holds (certified computation)</span>
+    <span class="bt-pill stated">Stated in Lean, proved outside Lean</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#thm:SOSCert-holds">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:SOSCert">Definition 69</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L250" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    There are a factor \(Y\) (\(4\) blocks of size \(516\times 210\)) and reals \(\varepsilon _0\) (the binary double nearest \(0.2305\)), \(\eta \), \(\delta \) such that \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) holds, with \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\) and \(m_0=\varepsilon _0-\eta -\delta \ge 0.2304999999948583\). The statement is a Lean proposition; its proof is a computation outside Lean. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Run <span class="ttfamily">python3 -I certificates/theorem-U/certify_lean_hyp.py</span> (data <span class="ttfamily">sos_factors_eps0.2305.npz</span>: \(F\in \mathbb C^{4\times 516\times 210}\) read as exact dyadic rationals, \(Y_q=F_qP\) with the coordinate permutation \(P\), here the identity). In Arb ball arithmetic at 128 bits it rebuilds the \(169\) samples of <span class="ttfamily">Kfam</span> from the Lean definitions (<span class="ttfamily">leanmodel.py</span>), takes the DFT, and bounds the two Frobenius sums of <span class="ttfamily">SOSCert</span>; it checks conjunct (3) for outward-rounded decimal values in exact rational arithmetic, prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\); on any failed check it prints <span class="ttfamily">NOT CERTIFIED</span> and exits with status \(2\). Reference run: 138 s, 2026-12-06. Output: <span class="ttfamily">certificates/theorem-U/out_certify_lean_hyp.txt</span>. It also cross-checks <span class="ttfamily">Kfam</span>, entry by entry at four sample points, against the independent paper-style construction, and the Lean formulas against each other (not used in the bound). The factor was found by an untrusted SDP (<span class="ttfamily">find_sos/</span>); the true minimum of the affine part is about \(0.230946\). </p>
+
+  </div>
+</div>
+<div class="computation_thmwrapper theorem-style-plain" id="comp:ut-sos" data-status="informal">
+  <div class="computation_thmheading">
+    <span class="computation_thmcaption">
+    Computation
+    </span>
+    <span class="computation_thmlabel">73</span>
+    <span class="computation_thmtitle">Certificate U, paper form (cross-check, not used)</span>
+    <span class="bt-pill informal">Not in Lean</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#comp:ut-sos">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="computation_thmcontent">
+  <p>   <span class="ttfamily">certificates/theorem-U/certify_ut_sos.py</span> certifies, with the same factor data, the paper’s statement \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.2304999999948583\) on the whole torus (residual \(\rho \le 5.1417\times 10^{-12}\), \(c\, \varepsilon _E\le 1.81\times 10^{-30}\); about 100 s). It builds its matrices with the paper’s construction (<span class="ttfamily">ucoeffs.py</span>, <span class="ttfamily">extarb.py</span>), not from the Lean definitions, so it certifies a different finite statement from <span class="ttfamily">SOSCert</span>. Kept as a cross-check; not used. </p>
+
+  </div>
+</div>
+<div class="computation_thmwrapper theorem-style-plain" id="comp:ut-gersh" data-status="informal">
+  <div class="computation_thmheading">
+    <span class="computation_thmcaption">
+    Computation
+    </span>
+    <span class="computation_thmlabel">74</span>
+    <span class="computation_thmtitle">Certificate U, Gershgorin form (cross-check, not used)</span>
+    <span class="bt-pill informal">Not in Lean</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#comp:ut-gersh">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="computation_thmcontent">
+  <p>   <span class="ttfamily">certificates/theorem-U/certify_ut.py</span>: bidisk concavity, \(32\times 32\) polygon vertex pairs and Gershgorin after near-diagonalization give \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.1355012894697\) on the whole torus (about 6 min). An independent method for the same paper statement; not used. </p>
+
+  </div>
+</div>
+<div class="computation_thmwrapper theorem-style-plain" id="comp:A" data-status="informal">
+  <div class="computation_thmheading">
+    <span class="computation_thmcaption">
+    Computation
+    </span>
+    <span class="computation_thmlabel">75</span>
+    <span class="computation_thmtitle">Certificate A: Theorem A at \(p=0\) (cross-check, not used)</span>
+    <span class="bt-pill informal">Not in Lean</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#comp:A">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          
+          <li><a href="sect0005.html#def:fam">Definition 26</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="computation_thmcontent">
+  <p>   <span class="ttfamily">certificates/theorem-A/certify_std.py</span>: at \(C=1/100\), 200-bit Arb, Gershgorin after near-diagonalization: \(\lambda _{\min }(K_C+TT^\top +3dd^\top /\| d\| ^2)\ge 0.371371\) and \(\mathrm{rank}\, D\Phi (0)=7\). Independent corroboration at \(p=0\), at a different \(C\) and by a different method; not used. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0008.html" title="Trigonometric polynomials, DFT and SOS"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0010.html" title="Main theorem"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

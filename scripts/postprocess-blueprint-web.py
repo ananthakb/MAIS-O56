@@ -1,0 +1,591 @@
+#!/usr/bin/env python3
+"""Post-process the plasTeX output of `leanblueprint web` (standard library only).
+
+Adapted from the Bruhat-Tits blueprint pipeline (ananthakb/Bruhat-Tits-lean, scripts/).
+
+Usage, from the repository root, after `leanblueprint web` and
+`lake env lean scripts/DeclLocations.lean`:
+
+    python3 -I scripts/postprocess-blueprint-web.py blueprint/web
+
+Everything is computed from `blueprint/src/content.tex` and `blueprint/decl_locations.tsv`;
+no generated HTML is edited by hand.  It
+
+* pins MathJax to its self-contained SVG build and installs the theme (`styles/bt-theme.css`);
+* gives every statement a status (proved / stated / informal) as a stripe and a pill;
+* links each `\\lean{...}` name to its exact source line on GitHub (Mathlib docs for Mathlib);
+* replaces the title page with a landing page (hero text and chapter cards);
+* replaces the in-browser (WebAssembly) graph renderer with an SVG rendered at build time by
+  Graphviz `dot`, with zoom, a docked statement panel, highlighting of ancestors and
+  descendants, and keyboard access.
+
+To adapt it to another project, edit the constants below.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+# ---------------------------------------------------------------- configuration
+REPO = "ananthakb/MAIS-O56"
+BRANCH = "main"  # used only if `git rev-parse HEAD` fails; links are pinned to the commit
+TITLE = "Conjecture 5.6 (O56) is false"
+SUBTITLE = ("MAIS-A5 Conjecture 5.6: a computer-assisted refutation, formalized in Lean 4 "
+            "up to one certified finite computation")
+HERO = ("Conjecture 5.6 of the MAIS-A5 agenda says that training a quadratic network on S₃ selects "
+        "both nontrivial classes {sgn, std} with probability tending to 1. It is false: an open set "
+        "of initializations never learns sgn. Lean proves ¬O56 from SOSCert, a finite statement "
+        "about the 169 samples of an explicit 210 × 210 matrix family; one fail-closed Arb "
+        "computation establishes SOSCert. Every node is linked to the Lean declarations that state "
+        "it, and edges are computed from the Lean code.")
+AUDIT = "notes/audits-2026-12-06"  # the audits (a directory), linked from the landing page
+PROOF = "proof/o56-refutation-proof.pdf"  # the proof document, linked from the landing page
+CHAPTER_REF = [  # the eyebrow of each chapter card
+    "Overview",
+    "MAIS05/Defs.lean, Agenda.lean",
+    "Proof §3–§4",
+    "Proof §5–§6",
+    "Proof §5",
+    "Proof §6.6",
+    "Proof §6.2–6.3",
+    "Proof §6.4",
+    "Proof §6.3–6.5",
+    "Proof §7",
+]
+CHAPTER_INFO = [
+    "The claim, the one-line argument, what Lean checks, what Arb checks, the axioms and the "
+    "audits.",
+    "Parameters, logits, class weights, key sets, the selection law, and Conjecture 5.6 as the Lean "
+    "proposition O56.",
+    "The smoothed margin is monotone along rays (L2); a margin barrier captures an open set of "
+    "initializations uniformly in λ (Theorem T) and refutes O56At.",
+    "Finsler, Lemma 1, the exact cubic expansion, the one-sided Morse–Bott lemma and padding: a "
+    "trap family refutes O56 at every larger width.",
+    "The seven-parameter family Φ: ℝ⁷ → Θ₁₀ for S₃ (Prop. F, Lemma K, b_sgn = 0), and the "
+    "second-order condition S3SOSC.",
+    "K_C Φ = −2Φ, so positivity on the normal spaces (S3SOSCN) suffices.",
+    "The extended pair model, pair rotations, frame maps and Prop. R: S3SOSCN on 𝕋⁷ follows from "
+    "ExtPos on a fixed normal space, for all frame angles.",
+    "Exact sampling of trigonometric polynomials by the 13 × 13 DFT, and the sum-of-Hermitian-"
+    "squares bound.",
+    "The explicit matrix family Kfam, Prop. F′, the finite hypothesis SOSCert, and the one "
+    "certified computation that establishes it; older cross-checks.",
+    "SOSCert ⟹ ¬O56 in Lean, and the main theorem: Lean plus the certified computation.",
+]
+NODE_NAMES = {  # label -> graph label, overriding the title from content.tex
+    "thm:SO": "Second-order condition ⟹ strict maximum",
+    "lem:bridge": "Bridge: S3SOSCN ⟹ S3SOSC",
+    "thm:final-SOSCN": "S3SOSCN ⟹ ¬O56",
+    "thm:S3SOSC": "S3SOSC ⟹ ¬O56",
+    "thm:S3SOSCN-of-SOSCert": "SOSCert ⟹ S3SOSCN",
+    "thm:extPos-of-sos": "SOS data ⟹ ExtPos",
+    "thm:not-O56-of-SOSCert": "SOSCert ⟹ ¬O56 (Lean)",
+    "thm:SOSCert-holds": "SOSCert holds (Arb computation)",
+    "thm:main": "Conjecture 5.6 is false",
+    "comp:ut-sos": "Certificate U, paper form (cross-check)",
+    "comp:ut-gersh": "Certificate U, Gershgorin (cross-check)",
+    "comp:A": "Certificate A at p = 0 (cross-check)",
+    "def:fam": "The family Φ, κ, ρ, active set",
+    "lem:conv": "Convention check ι(Φ(p)) = M̂ L x₀",
+    "thm:R": "Prop. R: the reduction 𝕋⁷ → 𝕋²",
+    "lem:radial": "K_C Φ = −2Φ: the radial direction",
+    "lem:mu0": "0 < μ₀ ≤ 1/2",
+    "thm:Fprime": "Prop. F′: exact Fourier structure",
+    "lem:FCexp": "Expansion of F_C, cubic remainder",
+}
+MATHJAX = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
+FONTS = ("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700"
+         "&family=JetBrains+Mono:wght@400;500&display=swap")
+PROJECT_PREFIXES = ("MAIS05", "MAIS05Research")
+JQUERY = "https://code.jquery.com/jquery-1.11.1.min.js"  # the version plasTeX ships, pinned
+
+# ---------------------------------------------------------------- paths
+WEB = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "blueprint/web")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "blueprint", "src", "content.tex")
+LOCS = os.path.join(ROOT, "blueprint", "decl_locations.tsv")
+THEME = os.path.join(ROOT, "scripts", "blueprint-theme.css")
+
+
+def git_ref():
+    try:
+        return subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return BRANCH
+
+
+def lean_dirty():
+    """Lean files that differ from HEAD: their line numbers may not match the pinned links."""
+    try:
+        out = subprocess.check_output(["git", "-C", ROOT, "status", "--porcelain", "--", "*.lean"],
+                                      text=True)
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    return [line[3:] for line in out.splitlines() if line.strip() and not line.startswith("??")]
+
+
+REF = git_ref()
+
+# ---------------------------------------------------------------- content.tex
+ENV = r"(definition|theorem|lemma|proposition|corollary|computation)"
+
+
+def parse_content():
+    tex = open(SRC, encoding="utf-8").read()
+    chapters, nodes = [], {}
+    for ci, cm in enumerate(re.finditer(r"\\chapter\{(.*?)\}\n(.*?)(?=\\chapter\{|\Z)", tex, re.S)):
+        chapters.append({"title": cm.group(1), "labels": []})
+        pat = re.compile(r"\\begin\{" + ENV + r"\}(?:\[(.*?)\])?\n(.*?)\\end\{\1\}"
+                         r"(\s*\\begin\{proof\}(.*?)\\end\{proof\})?", re.S)
+        for em in pat.finditer(cm.group(2)):
+            kind, title, body, proofblk, proof = em.groups()
+            label = re.search(r"\\label\{(.*?)\}", body).group(1)
+
+            def names(cmd, s):
+                m = re.search("\\\\" + cmd + r"\{(.*?)\}", s or "")
+                return [x.strip() for x in m.group(1).split(",") if x.strip()] if m else []
+
+            stated = "\\leanok" in body
+            proved = bool(proofblk) and "\\leanok" in (proof or "")
+            status = "proved" if proved else ("stated" if stated else "informal")
+            nodes[label] = {"kind": kind, "title": title or "", "chapter": ci, "status": status,
+                            "outside": status == "stated" and bool(proofblk),
+                            "uses": names("uses", body), "proof_uses": names("uses", proof)}
+            chapters[-1]["labels"].append(label)
+    return chapters, nodes
+
+
+# ---------------------------------------------------------------- TeX to Unicode (labels)
+SYM = {"Omega": "Ω", "omega": "ω", "Psi": "Ψ", "psi": "ψ", "Phi": "Φ", "phi": "φ", "chi": "χ",
+       "rho": "ρ", "nabla": "∇", "subseteq": "⊆", "subsetneq": "⊊", "subset": "⊂", "prec": "≺",
+       "cong": "≅", "times": "×", "to": "→", "cap": "∩", "cup": "∪", "sqcup": "⊔", "in": "∈",
+       "le": "≤", "ge": "≥", "neq": "≠", "ne": "≠", "emptyset": "∅", "circ": "∘", "cdot": "·",
+       "pm": "±", "dots": "…", "vee": "∨", "natural": "♮", "prod": "∏", "S": "§", "kappa": "κ",
+       "alpha": "α", "beta": "β", "varepsilon": "ε", "mu": "μ", "lambda": "λ", "Rightarrow": "⟹",
+       "neg": "¬", "texttt": "", "mathbb": "", "varphi": "φ", "gamma": "γ", "sum": "Σ"}
+SUP = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
+SUB = dict(zip("0123456789aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
+BB = {"G": "𝔾", "Q": "ℚ", "Z": "ℤ", "R": "ℝ", "N": "ℕ", "C": "ℂ"}
+
+
+def unicode_title(t):
+    t = re.sub(r"\$([^$]*)\$", lambda m: m.group(1), t)
+    t = re.sub(r"\\mathbb\s*\{?(\w)\}?", lambda m: BB.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\\(?:mathcal|mathfrak|mathsf|mathrm|operatorname)\s*\{([^}]*)\}", r"\1", t)
+    t = re.sub(r"\\(?:mathcal|mathfrak|mathsf|mathrm)\s*(\w)", r"\1", t)
+    t = re.sub(r"\\bar\s*\{?(\w)\}?", lambda m: m.group(1) + "\u0304", t)
+    t = re.sub(r"\\([A-Za-z]+)", lambda m: SYM.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\^\{([0-9+\-]+)\}", lambda m: m.group(1).translate(SUP), t)
+    t = re.sub(r"\^([0-9+\-])", lambda m: m.group(1).translate(SUP), t)
+    t = re.sub(r"_\{?([0-9a-z])\}?(?![0-9A-Za-z])", lambda m: SUB.get(m.group(1), "_" + m.group(1)), t)
+    t = t.replace("---", "—").replace("--", "–").replace("{", "").replace("}", "").replace("\\", "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def graph_name(label, node):
+    if label in NODE_NAMES:
+        return NODE_NAMES[label]
+    return unicode_title(node["title"]) or label
+
+
+def wrap(text, width=18, lines=3):
+    words, out, cur = text.split(), [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    out.append(cur)
+    if len(out) > lines:
+        out = out[:lines]
+        out[-1] = out[-1][: width - 1].rstrip(" ,;:") + "…"
+    return out
+
+
+# ---------------------------------------------------------------- Lean links
+def load_locations():
+    locs = {}
+    if not os.path.exists(LOCS):
+        print("warning: blueprint/decl_locations.tsv missing; run scripts/DeclLocations.lean")
+        return locs
+    for line in open(LOCS, encoding="utf-8"):
+        parts = line.rstrip("\n").split("\t")
+        if len(parts) == 3 and parts[1]:
+            locs[parts[0]] = (parts[1], parts[2])
+    return locs
+
+
+def lean_href(name, locs):
+    if name not in locs:
+        return None
+    mod, line = locs[name]
+    path = mod.replace(".", "/") + ".lean"
+    if mod.split(".")[0] in PROJECT_PREFIXES:
+        return f"https://github.com/{REPO}/blob/{REF}/{path}" + (f"#L{line}" if line else "")
+    return f"https://leanprover-community.github.io/mathlib4_docs/{mod.replace('.', '/')}.html#{name}"
+
+
+def fix_lean_links(page, locs):
+    """Point every doc-gen search link at the declaration's source line (or Mathlib docs)."""
+    def sub(m):
+        href = lean_href(html.unescape(m.group(1)), locs)
+        return f'href="{html.escape(href)}" target="_blank" rel="noopener"' if href else m.group(0)
+    return re.sub(r'href="https://leanprover-community\.github\.io/mathlib4_docs/find/#doc/([^"]+)"', sub, page)
+
+
+# ---------------------------------------------------------------- head: MathJax, fonts, theme
+MATHJAX_BLOCK = (
+    '<script>window.MathJax = { tex: { inlineMath: [["\\\\(", "\\\\)"]], '
+    'displayMath: [["\\\\[", "\\\\]"]] }, svg: { fontCache: "global" } };</script>\n'
+    f'<script src="{MATHJAX}" async></script>\n')
+
+
+def fix_head(page, title=None):
+    page = re.sub(r'<script type="text/x-mathjax-config">.*?</script>\s*', "", page, flags=re.S)
+    page = re.sub(r"<script>\s*MathJax\s*=.*?</script>\s*", "", page, flags=re.S)
+    page = re.sub(r'<script type="text/javascript" src="https://cdn\.jsdelivr\.net/npm/mathjax@3/es5/tex-chtml\.js">\s*</script>\s*', "", page)
+    theme = (f'<link rel="stylesheet" href="{FONTS}" />\n'
+             '<link rel="stylesheet" href="styles/bt-theme.css" />\n')
+    page = page.replace("</head>", theme + MATHJAX_BLOCK + "</head>", 1)
+    if title:
+        page = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page, count=1, flags=re.S)
+    page = re.sub(r'(<h1 id="doc_title">(?:<a [^>]*>)?)[^<]*', lambda m: m.group(1) + html.escape(TITLE), page, count=1)
+    return page
+
+
+# ---------------------------------------------------------------- chapter pages: status
+PILL = {"proved": "Proved in Lean", "stated": "Stated in Lean", "informal": "Not in Lean"}
+OUTSIDE = "Stated in Lean, proved outside Lean"  # a result whose proof is not in Lean
+
+
+def pill(node):
+    return OUTSIDE if node.get("outside") else PILL[node["status"]]
+
+
+def span_end(text, cls):
+    """End of the first `<span class="…{cls}">…</span>` in `text`, nested spans included."""
+    m = re.search(r'<span class="\w+' + cls + '">', text)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    for t in re.finditer(r"<span\b|</span>", text[i:]):
+        depth += 1 if t.group(0) == "<span" else -1
+        if depth == 0:
+            return i + t.end()
+    return None
+
+
+def add_status(page, nodes):
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="(\w+)_thmwrapper([^"]*)" id="([^"]+)">', page):
+        label = m.group(3)
+        if label not in nodes:
+            continue
+        status = nodes[label]["status"]
+        out.append(page[pos:m.start()])
+        out.append(m.group(0)[:-1] + f' data-status="{status}">')
+        pos = m.end()
+        # pill after the title (or the number if there is no title)
+        rest_end = page.find("</div>", pos)
+        head = page[pos:rest_end]
+        end = span_end(head, "_thmtitle") or span_end(head, "_thmlabel")
+        if end:
+            out.append(head[:end] + f'\n    <span class="bt-pill {status}">{pill(nodes[label])}</span>')
+            pos = pos + end
+    out.append(page[pos:])
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- landing page
+def landing(page, chapters, nodes):
+    order = {"proved": 0, "stated": 1, "informal": 2}
+    cards = []
+    for ci, ch in enumerate(chapters):
+        n = len(ch["labels"])
+        title = unicode_title(ch["title"])
+        meta = CHAPTER_REF[ci] if ci < len(CHAPTER_REF) else "Chapter " + str(ci + 1)
+        count = f"{n} node{'s' if n != 1 else ''}" if n else "Read this first"
+        blurb = CHAPTER_INFO[ci] if ci < len(CHAPTER_INFO) else ""
+        cells = "".join(
+            f'<span class="bt-cell {nodes[lab]["status"]}" title="{html.escape(unicode_title(nodes[lab]["title"]))}"></span>'
+            for lab in sorted(ch["labels"], key=lambda lab: order[nodes[lab]["status"]]))
+        cards.append(f'''<a class="bt-card c{ci}" href="sect{ci + 1:04d}.html">
+  <span class="bt-meta">{html.escape(meta)}</span>
+  <h2>{html.escape(title)}</h2>
+  <p>{html.escape(blurb)}</p>
+  <span class="bt-count">{count}</span>
+  <span class="bt-tally" aria-hidden="true">{cells}</span>
+</a>''')
+    total = len(nodes)
+    proved = sum(1 for x in nodes.values() if x["status"] == "proved")
+    defs = sum(1 for x in nodes.values() if x["status"] == "stated" and not x["outside"])
+    outside = sum(1 for x in nodes.values() if x["outside"])
+    hero = f'''<div class="bt-hero">
+  <div class="bt-hero-text">
+  <span class="bt-meta">{html.escape(SUBTITLE)}</span>
+  <h1>{html.escape(TITLE)}</h1>
+  <p class="bt-lead">{html.escape(HERO)}</p>
+  <div class="bt-actions">
+    <a class="bt-button primary" href="dep_graph_document.html">Dependency graph</a>
+    <a class="bt-button" href="sect0001.html">Trust base</a>
+    <a class="bt-button" href="https://github.com/{REPO}/blob/{REF}/{PROOF}" target="_blank" rel="noopener">Proof (PDF)</a>
+    <a class="bt-button" href="https://github.com/{REPO}/tree/{REF}/{AUDIT}" target="_blank" rel="noopener">Audits</a>
+    <a class="bt-button" href="https://github.com/{REPO}/tree/{REF}" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+  </div>
+  <div class="bt-figs">
+    <div class="bt-fig dark"><span class="n">{proved}</span><span class="l">results proved in Lean</span></div>
+    <div class="bt-fig"><span class="n">{defs}</span><span class="l">definitions stated in Lean</span></div>
+    <div class="bt-fig"><span class="n">{outside}</span><span class="l">results resting on the one Arb computation</span></div>
+    <div class="bt-fig"><span class="n">{total}</span><span class="l">nodes in the graph</span></div>
+  </div>
+</div>
+<div class="bt-section-head"><h2>Chapters</h2>
+<span class="bt-key"><span><i class="bt-cell proved"></i>proved</span><span><i class="bt-cell stated"></i>stated</span><span><i class="bt-cell informal"></i>not in Lean</span></span></div>
+<div class="bt-cards">
+{chr(10).join(cards)}
+</div>
+<p class="bt-source">Built from <code>blueprint/src/content.tex</code> at commit
+<a href="https://github.com/{REPO}/tree/{REF}" target="_blank" rel="noopener"><code>{REF[:7]}</code></a>.
+Every <code>\\lean{{…}}</code> name is checked by <code>checkdecls</code>.</p>'''
+    page = re.sub(r'<div class="titlepage">.*?</div>\s*', lambda _: hero, page, count=1, flags=re.S)
+    page = re.sub(r'<nav class=local_toc>.*?</nav>\s*', "", page, count=1, flags=re.S)
+    return page
+
+
+# ---------------------------------------------------------------- dependency graph
+def render_svg(chapters, nodes):
+    gid = {lab: f"g{i}" for i, lab in enumerate(nodes)}
+    dot = ['digraph G {', 'graph [rankdir=TB, nodesep=0.25, ranksep=0.55, bgcolor="transparent"];',
+           'node [fontname="Helvetica", fontsize=12, margin="0.14,0.07"];', 'edge [arrowsize=0.65];']
+    for lab, n in nodes.items():
+        text = "\\n".join(s.replace('"', "'") for s in wrap(graph_name(lab, n)))
+        if n["status"] == "proved":
+            text = "✓ " + text
+        shape = {"definition": "box", "computation": "hexagon"}.get(n["kind"], "ellipse")
+        style = '"rounded"' if shape == "box" else '""'
+        periph = 2 if n["outside"] else 1  # double border: the proof is outside Lean
+        dot.append(f'"{lab}" [id="{gid[lab]}", label="{text}", shape={shape}, style={style}, '
+                   f'peripheries={periph}, class="node {n["status"]} ch{n["chapter"]}"];')
+    eid = 0
+    edges = []
+    for lab, n in nodes.items():
+        for u in n["uses"] + n["proof_uses"]:
+            if u in nodes:
+                style = "solid" if u in n["proof_uses"] and u not in n["uses"] else "dashed"
+                dot.append(f'"{u}" -> "{lab}" [id="e{eid}", style={style}, class="edge"];')
+                edges.append({"id": f"e{eid}", "from": gid[u], "to": gid[lab]})
+                eid += 1
+    dot.append("}")
+    svg = subprocess.run(["dot", "-Tsvg"], input="\n".join(dot), capture_output=True, text=True,
+                         check=True).stdout
+    svg = svg[svg.index("<svg"):]
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
+    svg = re.sub(r'\s(fill|stroke|font-family)="[^"]*"', "", svg)
+    w = re.search(r'<svg width="([\d.]+)pt" height="([\d.]+)pt"', svg)
+    svg = re.sub(r'<svg width="[\d.]+pt" height="[\d.]+pt"',
+                 f'<svg id="bt-graph" role="group" aria-label="Dependency graph" data-w="{w.group(1)}" data-h="{w.group(2)}"', svg, count=1)
+    # chapter chip in each node: a small square at the top-left corner of its shape
+    def chip(m):
+        g = m.group(0)
+        pm = re.search(r'<polygon points="([^"]+)"', g)
+        em = re.search(r'<ellipse cx="([-\d.]+)" cy="([-\d.]+)" rx="([\d.]+)" ry="([\d.]+)"', g)
+        if pm:
+            pts = [tuple(map(float, p.split(","))) for p in pm.group(1).split()]
+            x, y = min(p[0] for p in pts) + 4, min(p[1] for p in pts) + 4
+        elif em:
+            cx, cy, rx, ry = map(float, em.groups())
+            x, y = cx - rx * 0.72, cy - ry * 0.72
+        else:
+            return g
+        return g.replace("</g>", f'<rect class="chip" x="{x:.1f}" y="{y:.1f}" width="6" height="6" rx="1"/></g>', 1)
+    svg = re.sub(r'<g id="g\d+" class="node[^"]*">.*?</g>', chip, svg, flags=re.S)
+    meta = {gid[lab]: {"label": lab, "name": graph_name(lab, n), "status": n["status"],
+                       "pill": pill(n), "chapter": n["chapter"]} for lab, n in nodes.items()}
+    return svg, meta, edges
+
+
+GRAPH_JS = r"""
+<script>
+(function () {
+  var META = __META__, EDGES = __EDGES__;
+  var svg = document.getElementById("bt-graph");
+  var box = document.getElementById("bt-graph-box");
+  var page = document.getElementById("bt-graph-page");
+  var panel = document.getElementById("bt-panel");
+  var body = document.getElementById("bt-panel-body");
+  var natural = parseFloat(svg.getAttribute("data-w")) * 4 / 3;
+  var zoom = null; // null = fit to the box
+  var parents = {}, children = {};
+  Object.keys(META).forEach(function (k) { parents[k] = []; children[k] = []; });
+  EDGES.forEach(function (e) { parents[e.to].push(e); children[e.from].push(e); });
+
+  function size() {
+    var w = zoom === null ? box.clientWidth - 2 : natural * zoom;
+    svg.style.width = Math.max(w, 120) + "px";
+    document.getElementById("bt-zoom-level").textContent = zoom === null ? "Fit" : Math.round(zoom * 100) + "%";
+  }
+  function setZoom(z) { zoom = z; size(); }
+  document.getElementById("bt-zoom-in").onclick = function () {
+    var cur = zoom === null ? (box.clientWidth - 2) / natural : zoom; setZoom(Math.min(cur * 1.25, 3)); };
+  document.getElementById("bt-zoom-out").onclick = function () {
+    var cur = zoom === null ? (box.clientWidth - 2) / natural : zoom; setZoom(Math.max(cur / 1.25, 0.2)); };
+  document.getElementById("bt-zoom-fit").onclick = function () { setZoom(null); };
+  window.addEventListener("resize", size);
+
+  function walk(start, dir, lit, litEdges) {
+    var stack = [start];
+    while (stack.length) {
+      var k = stack.pop();
+      (dir === "up" ? parents[k] : children[k]).forEach(function (e) {
+        litEdges[e.id] = true;
+        var n = dir === "up" ? e.from : e.to;
+        if (!lit[n]) { lit[n] = true; stack.push(n); }
+      });
+    }
+  }
+  function chips(title, list) {
+    if (!list.length) return null;
+    var wrapEl = document.createElement("div"); wrapEl.className = "bt-rel";
+    var h = document.createElement("h3"); h.textContent = title; wrapEl.appendChild(h);
+    var c = document.createElement("div"); c.className = "chips";
+    list.forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = META[k].name;
+      b.onclick = function () { select(k, true); }; c.appendChild(b);
+    });
+    wrapEl.appendChild(c); return wrapEl;
+  }
+  function select(k, focus) {
+    var lit = {}, litEdges = {}; lit[k] = true;
+    walk(k, "up", lit, litEdges); walk(k, "down", lit, litEdges);
+    svg.classList.add("has-selection");
+    svg.querySelectorAll(".node").forEach(function (g) {
+      g.classList.toggle("lit", !!lit[g.id]); g.classList.toggle("selected", g.id === k);
+      g.setAttribute("aria-pressed", String(g.id === k));
+    });
+    svg.querySelectorAll(".edge").forEach(function (g) { g.classList.toggle("lit", !!litEdges[g.id]); });
+    var m = META[k];
+    document.getElementById("bt-panel-title").textContent = m.name;
+    body.innerHTML = "";
+    var src = document.getElementById(m.label + "_modal");
+    var thm = src && src.querySelector(".thm");
+    if (thm) { var copy = thm.cloneNode(true); copy.removeAttribute("id"); copy.style.display = "block"; body.appendChild(copy); }
+    var up = parents[k].map(function (e) { return e.from; }), down = children[k].map(function (e) { return e.to; });
+    [chips("Uses", up), chips("Used by", down)].forEach(function (el) { if (el) body.appendChild(el); });
+    panel.hidden = false; page.classList.remove("no-panel"); size();
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([body]).catch(function () {}); }
+    var g = document.getElementById(k);
+    if (focus && g) { g.focus({ preventScroll: true }); g.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  }
+  function clear() {
+    svg.classList.remove("has-selection");
+    svg.querySelectorAll(".lit,.selected").forEach(function (g) { g.classList.remove("lit"); g.classList.remove("selected"); });
+    svg.querySelectorAll(".node").forEach(function (g) { g.setAttribute("aria-pressed", "false"); });
+    panel.hidden = true; page.classList.add("no-panel"); size();
+  }
+  svg.querySelectorAll(".node").forEach(function (g) {
+    var m = META[g.id]; if (!m) return;
+    g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-pressed", "false");
+    g.setAttribute("aria-label", m.name + ", " + m.pill.toLowerCase());
+    g.addEventListener("click", function () { select(g.id, false); });
+    g.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(g.id, false); }
+    });
+  });
+  document.getElementById("bt-panel-close").onclick = clear;
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") clear(); });
+  size();
+})();
+</script>
+"""
+
+
+def graph_page(page, chapters, nodes):
+    svg, meta, edges = render_svg(chapters, nodes)
+    legend_status = "".join(f'<li><span class="bt-sw {s}"></span>{PILL[s]}</li>'
+                            for s in ("stated", "proved", "informal")
+                            if any(n["status"] == s for n in nodes.values()))
+    if any(n["outside"] for n in nodes.values()):
+        legend_status += '<li><span class="bt-sw stated double"></span>Proof outside Lean</li>'
+    legend_ch = "".join(
+        f'<li><span class="bt-sw c{i}"></span>{html.escape(re.sub(r" *[(].*", "", unicode_title(ch["title"])))}</li>'
+        for i, ch in enumerate(chapters) if ch["labels"])
+    ui = f'''<div class="bt-graph-page no-panel" id="bt-graph-page">
+<div class="bt-graph-main">
+  <div class="bt-toolbar">
+    <div class="group" role="group" aria-label="Zoom">
+      <button type="button" id="bt-zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="bt-zoom-fit" aria-label="Fit to width"><span id="bt-zoom-level">Fit</span></button>
+      <button type="button" id="bt-zoom-in" aria-label="Zoom in">+</button>
+    </div>
+    <ul class="bt-legend" aria-label="Status">{legend_status}</ul>
+    <ul class="bt-legend" aria-label="Chapter">{legend_ch}</ul>
+  </div>
+  <div class="bt-graph-box" id="bt-graph-box">
+{svg}
+  </div>
+  <p class="bt-graph-note">Boxes are definitions, ellipses are results, hexagons are computations
+  outside Lean; a double border marks a result whose proof is outside Lean. Arrows point from a
+  node to the nodes that use it (dashed: used by the statement, solid: used only by the proof). The
+  colour of a node is its chapter; its fill shows the status: solid with ✓ = proved in Lean, light
+  tint = stated in Lean, dashed outline = not in Lean. Select a node, or focus it with Tab and press Enter, to see
+  its statement and highlight everything it depends on and everything that depends on it; Esc clears.</p>
+</div>
+<aside class="bt-panel" id="bt-panel" hidden aria-live="polite">
+  <div class="bt-panel-head"><h2 id="bt-panel-title"></h2>
+  <button type="button" class="close" id="bt-panel-close">Close</button></div>
+  <div id="bt-panel-body"></div>
+</aside>
+</div>
+'''
+    page = re.sub(r'<div id="Legend">.*?<div id="graph"></div>', lambda _: ui, page, count=1, flags=re.S)
+    page = re.sub(r'<script src="js/d3\.min\.js"></script>\s*<script src="js/hpcc\.min\.js"></script>\s*'
+                  r'<script src="js/d3-graphviz\.js"></script>\s*<script type="text/javascript">.*?</script>',
+                  lambda _: GRAPH_JS.replace("__META__", json.dumps(meta, ensure_ascii=False))
+                  .replace("__EDGES__", json.dumps(edges)), page, count=1, flags=re.S)
+    page = page.replace('<h1 id="doc_title">Dependencies</h1>', f'<h1 id="doc_title">{html.escape(TITLE)}</h1>')
+    page = page.replace('<a class="toc" href="index.html">Home</a>', '<a class="toc" href="index.html">← Home</a>')
+    assert "d3-graphviz" not in page and 'id="bt-graph"' in page, "graph page layout not recognised"
+    return page
+
+
+# ---------------------------------------------------------------- main
+def main():
+    chapters, nodes = parse_content()
+    locs = load_locations()
+    shutil.copy(THEME, os.path.join(WEB, "styles", "bt-theme.css"))
+    pages = sorted(f for f in os.listdir(WEB) if f.endswith(".html"))
+    for f in pages:
+        path = os.path.join(WEB, f)
+        page = open(path, encoding="utf-8").read()
+        if 'href="styles/bt-theme.css"' in page:
+            sys.exit(f"{f} is already post-processed; rebuild with `leanblueprint web` first")
+        if f == "index.html":
+            page = landing(fix_head(page, TITLE), chapters, nodes)
+        elif f == "dep_graph_document.html":
+            page = graph_page(fix_head(page, "Dependency graph · " + TITLE), chapters, nodes)
+        else:
+            m = re.search(r"<title>(.*?)</title>", page, re.S)
+            page = fix_head(page, (unicode_title(html.unescape(m.group(1))) + " · " + TITLE) if m else TITLE)
+        page = add_status(page, nodes)
+        page = fix_lean_links(page, locs)
+        page = page.replace('src="js/jquery.min.js"', f'src="{JQUERY}"')
+        open(path, "w", encoding="utf-8").write(page)
+    unlinked = sum(1 for f in pages for _ in re.finditer(
+        r"mathlib4_docs/find/#doc/", open(os.path.join(WEB, f), encoding="utf-8").read()))
+    counts = {s: sum(1 for n in nodes.values() if n["status"] == s) for s in PILL}
+    print(f"post-processed {len(pages)} pages: {len(nodes)} nodes {counts}, "
+          f"{len(locs)} declaration locations, {unlinked} Lean links left unresolved")
+    dirty = lean_dirty()
+    if dirty:
+        print(f"warning: Lean files differ from {REF[:7]} ({', '.join(dirty)}); line links may be off "
+              "until the site is rebuilt from a commit")
+
+
+if __name__ == "__main__":
+    main()

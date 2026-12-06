@@ -1,0 +1,12 @@
+% Macros and settings used by both the pdf version and the web version.
+% The theorem-like environments below appear in the dependency graph (web.tex lists them in
+% the `thms` option of the blueprint package). All share the theorem counter, never reset.
+% `computation` is a certified interval-arithmetic computation outside Lean.
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{computation}[theorem]{Computation}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}

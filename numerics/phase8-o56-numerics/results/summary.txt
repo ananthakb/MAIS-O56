@@ -1,0 +1,779 @@
+# O56 numerics summary (evidence only).  Quantiles listed: min q05 q25 median q75 q95 max
+
+## m=100 tau=1 lam=0.01: n=100 {'resolved': 100, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 2.2s max 25.3s; K used: {np.int64(20): np.int64(23), np.int64(50): np.int64(55), np.int64(100): np.int64(16), np.int64(200): np.int64(5), np.int64(400): np.int64(1)}
+  b_sgn          : 0.605 0.607 0.618 0.635 0.683 0.689 0.696
+  b_std          : 0.491 0.506 0.518 0.545 0.576 0.651 0.771
+  min(b_sgn,b_std): 0.491 0.506 0.518 0.545 0.576 0.608 0.627
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.000 7.000 7.000 8.000 8.000 11.000; mean #sgn-pure 1.46, #std-pure 5.42, #mixed 0.35 (delta=0.05); runs with a mixed neuron: 28; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 7.607 7.625 7.674 7.683 7.743 7.763 7.952
+  loss L           : 0.708 0.710 0.715 0.718 0.726 0.731 0.759
+  gamma=margin/|th|^3: 3.864e-03 5.631e-03 6.988e-03 (min med max)
+  |grad| finish    : max 1.3e-08; flow-end |grad| max 1.1e-04; finish rel. move max 9.9e-03; max |db| flow->finish 9.7e-04
+  live-Hessian min eig: min -3.76e-10, #<=0: 15
+  purity delta=0.1 : mean #sgn 1.46, #std 5.77, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.076
+
+## m=100 tau=1 lam=0.003: n=100 {'resolved': 100, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 4.6s max 107.2s; K used: {np.int64(20): np.int64(19), np.int64(50): np.int64(37), np.int64(100): np.int64(16), np.int64(200): np.int64(20), np.int64(400): np.int64(6), np.int64(800): np.int64(2)}
+  b_sgn          : 0.565 0.570 0.571 0.583 0.607 0.644 0.654
+  b_std          : 0.544 0.551 0.595 0.671 0.745 0.788 0.813
+  min(b_sgn,b_std): 0.544 0.551 0.570 0.578 0.586 0.598 0.635
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.000 10.000 11.000; mean #sgn-pure 1.13, #std-pure 7.15, #mixed 0.31 (delta=0.05); runs with a mixed neuron: 28; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 8.610 8.610 8.701 8.745 8.779 8.831 8.892
+  loss L           : 0.254 0.254 0.259 0.261 0.264 0.266 0.270
+  gamma=margin/|th|^3: 4.699e-03 6.149e-03 7.128e-03 (min med max)
+  |grad| finish    : max 7.1e-09; flow-end |grad| max 5.4e-05; finish rel. move max 8.5e-03; max |db| flow->finish 8.5e-04
+  live-Hessian min eig: min -2.47e-10, #<=0: 19
+  purity delta=0.1 : mean #sgn 1.13, #std 7.46, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.015, max 0.080
+
+## m=100 tau=1 lam=0.001: n=100 {'resolved': 99, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 5.0s max 108.2s; K used: {np.int64(20): np.int64(22), np.int64(50): np.int64(42), np.int64(100): np.int64(15), np.int64(200): np.int64(13), np.int64(400): np.int64(2), np.int64(800): np.int64(6)}
+  b_sgn          : 0.537 0.537 0.550 0.554 0.574 0.611 0.643
+  b_std          : 0.552 0.562 0.679 0.781 0.806 0.831 0.831
+  min(b_sgn,b_std): 0.537 0.537 0.550 0.554 0.564 0.594 0.616
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 9.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.08, #std-pure 8.10, #mixed 0.13 (delta=0.05); runs with a mixed neuron: 13; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.270 9.270 9.408 9.453 9.497 9.556 9.582
+  loss L           : 0.096 0.096 0.098 0.099 0.100 0.101 0.102
+  gamma=margin/|th|^3: 5.686e-03 6.367e-03 7.200e-03 (min med max)
+  |grad| finish    : max 7.3e-09; flow-end |grad| max 2.4e-05; finish rel. move max 1.0e-02; max |db| flow->finish 7.7e-04
+  live-Hessian min eig: min -9.70e-11, #<=0: 20
+  purity delta=0.1 : mean #sgn 1.08, #std 8.23, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.014, max 0.098
+
+## m=100 tau=1 lam=0.0003: n=100 {'resolved': 96, 'unresolved': 4, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 4.5s max 124.5s; K used: {np.int64(20): np.int64(29), np.int64(50): np.int64(35), np.int64(100): np.int64(13), np.int64(200): np.int64(8), np.int64(400): np.int64(6), np.int64(800): np.int64(9)}
+  b_sgn          : 0.518 0.523 0.534 0.536 0.543 0.597 0.633
+  b_std          : 0.565 0.625 0.764 0.815 0.843 0.844 0.844
+  min(b_sgn,b_std): 0.518 0.523 0.534 0.536 0.543 0.582 0.602
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 8.000 9.000 10.000 11.000 11.000 11.000; mean #sgn-pure 1.05, #std-pure 8.71, #mixed 0.09 (delta=0.05); runs with a mixed neuron: 9; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.885 10.017 10.029 10.119 10.173 10.204 10.204
+  loss L           : 0.032 0.033 0.033 0.034 0.034 0.034 0.034
+  gamma=margin/|th|^3: 5.877e-03 6.469e-03 7.253e-03 (min med max)
+  |grad| finish    : max 4.8e-09; flow-end |grad| max 8.9e-06; finish rel. move max 2.2e-01; max |db| flow->finish 7.5e-04
+  live-Hessian min eig: min -1.20e-10, #<=0: 27
+  purity delta=0.1 : mean #sgn 1.05, #std 8.80, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.083
+
+## m=100 tau=1 lam=0.0001: n=100 {'resolved': 96, 'unresolved': 4, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 3.0s max 73.4s; K used: {np.int64(20): np.int64(35), np.int64(50): np.int64(35), np.int64(100): np.int64(11), np.int64(200): np.int64(5), np.int64(400): np.int64(2), np.int64(800): np.int64(12)}
+  b_sgn          : 0.515 0.515 0.523 0.523 0.536 0.558 0.595
+  b_std          : 0.567 0.728 0.801 0.829 0.852 0.852 0.852
+  min(b_sgn,b_std): 0.515 0.515 0.523 0.523 0.536 0.558 0.577
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 9.000 9.000 10.000 11.000 11.000 11.000; mean #sgn-pure 1.02, #std-pure 9.08, #mixed 0.07 (delta=0.05); runs with a mixed neuron: 7; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.381 10.530 10.594 10.663 10.672 10.707 10.707
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.012
+  gamma=margin/|th|^3: 5.966e-03 6.535e-03 7.287e-03 (min med max)
+  |grad| finish    : max 3.0e-09; flow-end |grad| max 1.3e-06; finish rel. move max 1.2e-01; max |db| flow->finish 9.0e-04
+  live-Hessian min eig: min -8.72e-11, #<=0: 34
+  purity delta=0.1 : mean #sgn 1.02, #std 9.15, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.074
+
+## m=100 tau=1 lam=3e-05: n=100 {'resolved': 94, 'unresolved': 6, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 2.9s max 79.5s; K used: {np.int64(20): np.int64(45), np.int64(50): np.int64(20), np.int64(100): np.int64(14), np.int64(200): np.int64(5), np.int64(400): np.int64(1), np.int64(800): np.int64(15)}
+  b_sgn          : 0.509 0.509 0.512 0.513 0.518 0.533 0.554
+  b_std          : 0.653 0.771 0.817 0.858 0.858 0.858 0.858
+  min(b_sgn,b_std): 0.509 0.509 0.512 0.513 0.518 0.533 0.554
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 9.000 9.000 9.750 11.000 11.000 11.000 11.000; mean #sgn-pure 1.00, #std-pure 9.32, #mixed 0.03 (delta=0.05); runs with a mixed neuron: 3; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 11.028 11.028 11.115 11.167 11.167 11.205 11.205
+  loss L           : 0.004 0.004 0.004 0.004 0.004 0.004 0.004
+  gamma=margin/|th|^3: 6.047e-03 6.613e-03 6.808e-03 (min med max)
+  |grad| finish    : max 2.8e-09; flow-end |grad| max 1.0e-06; finish rel. move max 1.6e-01; max |db| flow->finish 5.5e-04
+  live-Hessian min eig: min -6.10e-11, #<=0: 45
+  purity delta=0.1 : mean #sgn 1.00, #std 9.35, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.079
+
+## m=100 tau=1 lam=1e-05: n=100 {'resolved': 94, 'unresolved': 6, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 4.1s max 168.5s; K used: {np.int64(20): np.int64(51), np.int64(50): np.int64(19), np.int64(100): np.int64(15), np.int64(200): np.int64(2), np.int64(400): np.int64(1), np.int64(800): np.int64(12)}
+  b_sgn          : 0.503 0.503 0.506 0.506 0.512 0.526 0.548
+  b_std          : 0.653 0.773 0.822 0.862 0.862 0.862 0.862
+  min(b_sgn,b_std): 0.503 0.503 0.506 0.506 0.512 0.526 0.548
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 9.000 9.000 10.000 11.000 11.000 11.000 11.000; mean #sgn-pure 1.00, #std-pure 9.46, #mixed 0.03 (delta=0.05); runs with a mixed neuron: 3; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 11.445 11.445 11.541 11.581 11.581 11.622 11.622
+  loss L           : 0.001 0.001 0.001 0.001 0.001 0.001 0.001
+  gamma=margin/|th|^3: 6.326e-03 6.835e-03 6.835e-03 (min med max)
+  |grad| finish    : max 9.1e-10; flow-end |grad| max 1.7e-07; finish rel. move max 1.3e-01; max |db| flow->finish 7.0e-04
+  live-Hessian min eig: min -4.09e-11, #<=0: 52
+  purity delta=0.1 : mean #sgn 1.00, #std 9.49, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.067
+
+## m=100 tau=0.1 lam=0.01: n=100 {'resolved': 99, 'unresolved': 0, 'died': 1, 'solver-fail': 0}  seeds 0..99  runtime/run median 2.2s max 24.0s; K used: {np.int64(20): np.int64(98), np.int64(50): np.int64(1), np.int64(200): np.int64(1)}
+  b_sgn          : 0.000 0.000 0.406 0.457 0.576 0.707 1.000
+  b_std          : 0.000 0.000 0.211 0.340 0.376 0.476 0.584
+  min(b_sgn,b_std): 0.000 0.000 0.158 0.256 0.363 0.419 0.543
+  P(b_sgn < eps):  eps=0.3: 12/100 [0.064,0.200] eps=0.2: 12/100 [0.064,0.200] eps=0.1: 12/100 [0.064,0.200] eps=0.05: 12/100 [0.064,0.200] eps=0.01: 12/100 [0.064,0.200]
+  P(b_std < eps):  eps=0.3: 43/100 [0.331,0.533] eps=0.2: 22/100 [0.143,0.314] eps=0.1: 10/100 [0.049,0.176] eps=0.05: 10/100 [0.049,0.176] eps=0.01: 10/100 [0.049,0.176]
+  P(min   < eps):  eps=0.3: 53/100 [0.428,0.631] eps=0.2: 33/100 [0.239,0.431] eps=0.1: 21/100 [0.135,0.303] eps=0.05: 21/100 [0.135,0.303] eps=0.01: 21/100 [0.135,0.303]
+  exact zeros (b < 1e-8): sgn 5, std 10 (died: 1)
+  live neurons     : 1.000 1.000 2.000 3.000 4.000 5.000 6.000; mean #sgn-pure 0.55, #std-pure 1.44, #mixed 0.97 (delta=0.05); runs with a mixed neuron: 53; runs with 0 sgn-pure neurons: 47
+  ||theta||        : 3.111 3.111 5.832 7.558 7.729 7.812 7.965
+  loss L           : 0.709 0.759 0.876 0.949 1.252 1.563 1.678
+  gamma=margin/|th|^3: -9.045e-03 -8.275e-36 5.675e-03 (min med max)
+  |grad| finish    : max 3.0e-08; flow-end |grad| max 9.6e-05; finish rel. move max 7.9e-03; max |db| flow->finish 5.1e-05
+  live-Hessian min eig: min 1.03e-04, #<=0: 0
+  purity delta=0.1 : mean #sgn 1.14, #std 1.69, #mixed 0.13; runs with 0 sgn-pure: 12, with 0 std-pure: 14; neuron impurity min(f_sgn,1-f_sgn): median 0.029, max 0.142
+
+## m=100 tau=0.1 lam=0.003: n=100 {'resolved': 100, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 3.0s max 35.2s; K used: {np.int64(20): np.int64(33), np.int64(50): np.int64(45), np.int64(100): np.int64(14), np.int64(200): np.int64(6), np.int64(400): np.int64(1), np.int64(800): np.int64(1)}
+  b_sgn          : 0.570 0.578 0.598 0.610 0.646 0.677 0.715
+  b_std          : 0.475 0.518 0.556 0.578 0.609 0.745 0.788
+  min(b_sgn,b_std): 0.475 0.518 0.556 0.574 0.590 0.600 0.623
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 7.000 7.000 7.000 8.000 9.000 10.000; mean #sgn-pure 1.37, #std-pure 5.67, #mixed 0.53 (delta=0.05); runs with a mixed neuron: 29; runs with 0 sgn-pure neurons: 2
+  ||theta||        : 8.597 8.610 8.645 8.686 8.721 8.780 8.841
+  loss L           : 0.254 0.254 0.257 0.259 0.261 0.265 0.267
+  gamma=margin/|th|^3: 4.869e-03 5.964e-03 7.128e-03 (min med max)
+  |grad| finish    : max 1.2e-08; flow-end |grad| max 4.8e-05; finish rel. move max 9.5e-03; max |db| flow->finish 1.0e-03
+  live-Hessian min eig: min -3.83e-10, #<=0: 20
+  purity delta=0.1 : mean #sgn 1.39, #std 6.15, #mixed 0.03; runs with 0 sgn-pure: 1, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.015, max 0.141
+
+## m=100 tau=0.1 lam=0.001: n=100 {'resolved': 99, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 2.8s max 152.6s; K used: {np.int64(20): np.int64(35), np.int64(50): np.int64(37), np.int64(100): np.int64(14), np.int64(200): np.int64(9), np.int64(400): np.int64(2), np.int64(800): np.int64(3)}
+  b_sgn          : 0.537 0.537 0.583 0.603 0.625 0.646 0.714
+  b_std          : 0.490 0.551 0.562 0.597 0.667 0.797 0.831
+  min(b_sgn,b_std): 0.490 0.537 0.554 0.562 0.588 0.613 0.627
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 7.000 8.000 8.000 10.000 11.000; mean #sgn-pure 1.31, #std-pure 6.11, #mixed 0.53 (delta=0.05); runs with a mixed neuron: 30; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.270 9.270 9.347 9.385 9.419 9.497 9.582
+  loss L           : 0.096 0.096 0.097 0.098 0.099 0.100 0.102
+  gamma=margin/|th|^3: 5.496e-03 6.236e-03 7.200e-03 (min med max)
+  |grad| finish    : max 1.1e-08; flow-end |grad| max 2.0e-05; finish rel. move max 2.5e-02; max |db| flow->finish 7.0e-04
+  live-Hessian min eig: min -2.66e-10, #<=0: 24
+  purity delta=0.1 : mean #sgn 1.31, #std 6.63, #mixed 0.01; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.014, max 0.109
+
+## m=100 tau=0.1 lam=0.0003: n=100 {'resolved': 99, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 5.9s max 98.2s; K used: {np.int64(20): np.int64(28), np.int64(50): np.int64(35), np.int64(100): np.int64(23), np.int64(200): np.int64(10), np.int64(400): np.int64(3), np.int64(800): np.int64(1)}
+  b_sgn          : 0.523 0.523 0.548 0.582 0.611 0.637 0.662
+  b_std          : 0.533 0.557 0.581 0.639 0.764 0.819 0.844
+  min(b_sgn,b_std): 0.523 0.523 0.544 0.565 0.582 0.603 0.619
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 8.000 9.000 10.050 11.000; mean #sgn-pure 1.26, #std-pure 6.71, #mixed 0.52 (delta=0.05); runs with a mixed neuron: 32; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.885 9.885 9.996 10.035 10.101 10.173 10.204
+  loss L           : 0.032 0.032 0.033 0.033 0.033 0.034 0.034
+  gamma=margin/|th|^3: 5.702e-03 6.371e-03 7.253e-03 (min med max)
+  |grad| finish    : max 6.4e-09; flow-end |grad| max 8.4e-06; finish rel. move max 1.7e-02; max |db| flow->finish 6.1e-04
+  live-Hessian min eig: min -1.40e-10, #<=0: 23
+  purity delta=0.1 : mean #sgn 1.27, #std 7.19, #mixed 0.03; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.116
+
+## m=100 tau=0.1 lam=0.0001: n=100 {'resolved': 99, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 5.5s max 59.3s; K used: {np.int64(20): np.int64(30), np.int64(50): np.int64(39), np.int64(100): np.int64(24), np.int64(200): np.int64(6), np.int64(800): np.int64(1)}
+  b_sgn          : 0.515 0.515 0.536 0.572 0.595 0.629 0.665
+  b_std          : 0.496 0.558 0.598 0.652 0.801 0.828 0.852
+  min(b_sgn,b_std): 0.496 0.515 0.536 0.561 0.577 0.600 0.619
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 7.000 8.000 8.000 9.000 10.050 11.000; mean #sgn-pure 1.21, #std-pure 6.85, #mixed 0.47 (delta=0.05); runs with a mixed neuron: 32; runs with 0 sgn-pure neurons: 1
+  ||theta||        : 10.381 10.381 10.518 10.550 10.607 10.673 10.707
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.012
+  gamma=margin/|th|^3: 5.825e-03 6.460e-03 7.287e-03 (min med max)
+  |grad| finish    : max 3.0e-09; flow-end |grad| max 2.1e-06; finish rel. move max 1.7e-02; max |db| flow->finish 5.2e-04
+  live-Hessian min eig: min -8.92e-11, #<=0: 21
+  purity delta=0.1 : mean #sgn 1.24, #std 7.26, #mixed 0.03; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.112
+
+## m=100 tau=0.1 lam=3e-05: n=100 {'resolved': 97, 'unresolved': 3, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 3.3s max 82.1s; K used: {np.int64(20): np.int64(29), np.int64(50): np.int64(42), np.int64(100): np.int64(22), np.int64(200): np.int64(4), np.int64(800): np.int64(3)}
+  b_sgn          : 0.509 0.509 0.529 0.562 0.593 0.615 0.630
+  b_std          : 0.538 0.562 0.601 0.689 0.808 0.858 0.858
+  min(b_sgn,b_std): 0.509 0.509 0.529 0.558 0.570 0.599 0.607
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.000 11.000 11.000; mean #sgn-pure 1.17, #std-pure 7.05, #mixed 0.45 (delta=0.05); runs with a mixed neuron: 33; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.872 10.872 11.018 11.058 11.119 11.196 11.219
+  loss L           : 0.004 0.004 0.004 0.004 0.004 0.004 0.004
+  gamma=margin/|th|^3: 5.929e-03 6.523e-03 7.316e-03 (min med max)
+  |grad| finish    : max 2.9e-09; flow-end |grad| max 9.2e-07; finish rel. move max 1.8e-02; max |db| flow->finish 8.5e-04
+  live-Hessian min eig: min -8.49e-07, #<=0: 22
+  purity delta=0.1 : mean #sgn 1.18, #std 7.47, #mixed 0.02; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.109
+
+## m=100 tau=0.1 lam=1e-05: n=100 {'resolved': 98, 'unresolved': 2, 'died': 0, 'solver-fail': 0}  seeds 0..99  runtime/run median 4.7s max 102.7s; K used: {np.int64(20): np.int64(31), np.int64(50): np.int64(43), np.int64(100): np.int64(17), np.int64(200): np.int64(4), np.int64(400): np.int64(2), np.int64(800): np.int64(3)}
+  b_sgn          : 0.503 0.505 0.524 0.555 0.591 0.613 0.628
+  b_std          : 0.539 0.564 0.600 0.690 0.812 0.862 0.862
+  min(b_sgn,b_std): 0.503 0.505 0.524 0.555 0.570 0.588 0.609
+  P(b_sgn < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(b_std < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  P(min   < eps):  eps=0.3: 0/100 [0.000,0.036] eps=0.2: 0/100 [0.000,0.036] eps=0.1: 0/100 [0.000,0.036] eps=0.05: 0/100 [0.000,0.036] eps=0.01: 0/100 [0.000,0.036]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.16, #std-pure 7.14, #mixed 0.44 (delta=0.05); runs with a mixed neuron: 33; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 11.282 11.282 11.413 11.517 11.553 11.622 11.648
+  loss L           : 0.001 0.001 0.001 0.001 0.001 0.001 0.001
+  gamma=margin/|th|^3: 6.004e-03 6.576e-03 7.336e-03 (min med max)
+  |grad| finish    : max 1.5e-09; flow-end |grad| max 1.7e-07; finish rel. move max 2.0e-02; max |db| flow->finish 9.3e-04
+  live-Hessian min eig: min -2.06e-07, #<=0: 26
+  purity delta=0.1 : mean #sgn 1.17, #std 7.55, #mixed 0.02; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.112
+
+## m=128 tau=1 lam=0.01: n=50 {'resolved': 48, 'unresolved': 2, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 4.6s max 91.5s; K used: {np.int64(20): np.int64(7), np.int64(50): np.int64(27), np.int64(100): np.int64(8), np.int64(200): np.int64(5), np.int64(800): np.int64(3)}
+  b_sgn          : 0.605 0.605 0.616 0.631 0.683 0.698 0.708
+  b_std          : 0.491 0.506 0.520 0.561 0.614 0.713 0.733
+  min(b_sgn,b_std): 0.491 0.506 0.520 0.561 0.605 0.611 0.628
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.450 7.000 7.000 8.000 9.000 10.000; mean #sgn-pure 1.44, #std-pure 5.72, #mixed 0.38 (delta=0.05); runs with a mixed neuron: 16; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 7.607 7.652 7.675 7.708 7.754 7.810 7.890
+  loss L           : 0.708 0.713 0.718 0.722 0.728 0.734 0.749
+  gamma=margin/|th|^3: 4.124e-03 5.680e-03 6.988e-03 (min med max)
+  |grad| finish    : max 1.2e-08; flow-end |grad| max 2.5e-04; finish rel. move max 2.1e-01; max |db| flow->finish 5.7e-03
+  live-Hessian min eig: min -2.95e-10, #<=0: 4
+  purity delta=0.1 : mean #sgn 1.44, #std 6.10, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.089
+
+## m=128 tau=1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 4.0s max 58.4s; K used: {np.int64(20): np.int64(7), np.int64(50): np.int64(22), np.int64(100): np.int64(8), np.int64(200): np.int64(9), np.int64(400): np.int64(3), np.int64(800): np.int64(1)}
+  b_sgn          : 0.565 0.570 0.571 0.581 0.609 0.651 0.703
+  b_std          : 0.518 0.550 0.614 0.745 0.766 0.802 0.813
+  min(b_sgn,b_std): 0.518 0.550 0.570 0.578 0.591 0.601 0.638
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.750 10.550 11.000; mean #sgn-pure 1.22, #std-pure 7.46, #mixed 0.20 (delta=0.05); runs with a mixed neuron: 7; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 8.610 8.650 8.715 8.745 8.820 8.869 8.892
+  loss L           : 0.254 0.257 0.261 0.261 0.266 0.268 0.270
+  gamma=margin/|th|^3: 5.487e-03 6.149e-03 7.128e-03 (min med max)
+  |grad| finish    : max 1.0e-08; flow-end |grad| max 5.7e-05; finish rel. move max 1.0e-02; max |db| flow->finish 5.9e-04
+  live-Hessian min eig: min -2.12e-10, #<=0: 6
+  purity delta=0.1 : mean #sgn 1.22, #std 7.66, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.014, max 0.067
+
+## m=128 tau=1 lam=0.001: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.3s max 62.7s; K used: {np.int64(20): np.int64(8), np.int64(50): np.int64(21), np.int64(100): np.int64(9), np.int64(200): np.int64(7), np.int64(400): np.int64(3), np.int64(800): np.int64(2)}
+  b_sgn          : 0.537 0.537 0.550 0.554 0.562 0.626 0.661
+  b_std          : 0.562 0.605 0.757 0.785 0.806 0.831 0.831
+  min(b_sgn,b_std): 0.537 0.537 0.550 0.554 0.562 0.604 0.616
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 8.000 9.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.12, #std-pure 8.20, #mixed 0.14 (delta=0.05); runs with a mixed neuron: 4; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.270 9.377 9.408 9.470 9.497 9.554 9.582
+  loss L           : 0.096 0.098 0.098 0.100 0.100 0.101 0.102
+  gamma=margin/|th|^3: 5.777e-03 6.297e-03 7.200e-03 (min med max)
+  |grad| finish    : max 6.6e-09; flow-end |grad| max 1.5e-05; finish rel. move max 1.9e-02; max |db| flow->finish 8.3e-04
+  live-Hessian min eig: min -4.54e-10, #<=0: 8
+  purity delta=0.1 : mean #sgn 1.12, #std 8.34, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.068
+
+## m=128 tau=1 lam=0.0003: n=50 {'resolved': 47, 'unresolved': 3, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.2s max 103.7s; K used: {np.int64(20): np.int64(15), np.int64(50): np.int64(17), np.int64(100): np.int64(6), np.int64(200): np.int64(4), np.int64(400): np.int64(3), np.int64(800): np.int64(5)}
+  b_sgn          : 0.523 0.531 0.534 0.536 0.543 0.575 0.616
+  b_std          : 0.557 0.627 0.768 0.818 0.844 0.844 0.844
+  min(b_sgn,b_std): 0.523 0.531 0.534 0.536 0.543 0.562 0.582
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 8.000 9.000 10.000 11.000 11.000 11.000; mean #sgn-pure 1.04, #std-pure 8.78, #mixed 0.12 (delta=0.05); runs with a mixed neuron: 3; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.885 10.009 10.029 10.119 10.173 10.204 10.204
+  loss L           : 0.032 0.033 0.033 0.034 0.034 0.034 0.034
+  gamma=margin/|th|^3: 5.914e-03 6.469e-03 7.253e-03 (min med max)
+  |grad| finish    : max 3.8e-09; flow-end |grad| max 3.8e-06; finish rel. move max 3.6e-01; max |db| flow->finish 2.1e-02
+  live-Hessian min eig: min -6.61e-11, #<=0: 16
+  purity delta=0.1 : mean #sgn 1.04, #std 8.90, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.071
+
+## m=128 tau=1 lam=0.0001: n=50 {'resolved': 47, 'unresolved': 3, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.3s max 85.5s; K used: {np.int64(20): np.int64(22), np.int64(50): np.int64(13), np.int64(100): np.int64(7), np.int64(200): np.int64(3), np.int64(400): np.int64(1), np.int64(800): np.int64(4)}
+  b_sgn          : 0.515 0.517 0.523 0.523 0.535 0.562 0.595
+  b_std          : 0.567 0.738 0.804 0.851 0.852 0.852 0.852
+  min(b_sgn,b_std): 0.515 0.517 0.523 0.523 0.535 0.562 0.588
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 9.000 10.000 11.000 11.000 11.000 11.000; mean #sgn-pure 1.04, #std-pure 9.18, #mixed 0.04 (delta=0.05); runs with a mixed neuron: 2; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.381 10.530 10.618 10.672 10.672 10.707 10.707
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.012
+  gamma=margin/|th|^3: 6.106e-03 6.543e-03 7.287e-03 (min med max)
+  |grad| finish    : max 2.8e-09; flow-end |grad| max 1.9e-06; finish rel. move max 1.3e-01; max |db| flow->finish 4.5e-04
+  live-Hessian min eig: min -3.91e-11, #<=0: 22
+  purity delta=0.1 : mean #sgn 1.04, #std 9.22, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.065
+
+## m=128 tau=1 lam=3e-05: n=50 {'resolved': 47, 'unresolved': 3, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.2s max 93.9s; K used: {np.int64(20): np.int64(23), np.int64(50): np.int64(10), np.int64(100): np.int64(7), np.int64(200): np.int64(5), np.int64(400): np.int64(1), np.int64(800): np.int64(4)}
+  b_sgn          : 0.509 0.509 0.513 0.513 0.519 0.533 0.593
+  b_std          : 0.568 0.771 0.817 0.858 0.858 0.858 0.858
+  min(b_sgn,b_std): 0.509 0.509 0.513 0.513 0.519 0.533 0.568
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 9.000 10.000 11.000 11.000 11.000 11.000; mean #sgn-pure 1.00, #std-pure 9.32, #mixed 0.02 (delta=0.05); runs with a mixed neuron: 1; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.872 11.028 11.119 11.167 11.167 11.205 11.205
+  loss L           : 0.004 0.004 0.004 0.004 0.004 0.004 0.004
+  gamma=margin/|th|^3: 6.290e-03 6.613e-03 7.316e-03 (min med max)
+  |grad| finish    : max 3.1e-09; flow-end |grad| max 2.1e-07; finish rel. move max 2.3e-01; max |db| flow->finish 2.3e-04
+  live-Hessian min eig: min -8.26e-11, #<=0: 24
+  purity delta=0.1 : mean #sgn 1.00, #std 9.34, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.066
+
+## m=128 tau=1 lam=1e-05: n=50 {'resolved': 48, 'unresolved': 2, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.1s max 106.7s; K used: {np.int64(20): np.int64(30), np.int64(50): np.int64(10), np.int64(100): np.int64(3), np.int64(200): np.int64(3), np.int64(400): np.int64(1), np.int64(800): np.int64(3)}
+  b_sgn          : 0.503 0.503 0.506 0.506 0.506 0.529 0.591
+  b_std          : 0.570 0.808 0.836 0.862 0.862 0.862 0.862
+  min(b_sgn,b_std): 0.503 0.503 0.506 0.506 0.506 0.529 0.570
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 9.000 10.000 11.000 11.000 11.000 11.000; mean #sgn-pure 1.00, #std-pure 9.56, #mixed 0.02 (delta=0.05); runs with a mixed neuron: 1; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 11.282 11.445 11.549 11.581 11.581 11.622 11.622
+  loss L           : 0.001 0.001 0.001 0.001 0.001 0.001 0.001
+  gamma=margin/|th|^3: 6.335e-03 6.835e-03 7.336e-03 (min med max)
+  |grad| finish    : max 1.1e-09; flow-end |grad| max 5.8e-08; finish rel. move max 2.4e-01; max |db| flow->finish 4.5e-04
+  live-Hessian min eig: min -3.60e-11, #<=0: 29
+  purity delta=0.1 : mean #sgn 1.00, #std 9.58, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.067
+
+## m=128 tau=0.1 lam=0.01: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.9s max 8.0s; K used: {np.int64(20): np.int64(47), np.int64(50): np.int64(2), np.int64(200): np.int64(1)}
+  b_sgn          : 0.000 0.000 0.395 0.459 0.529 0.665 1.000
+  b_std          : 0.000 0.185 0.335 0.369 0.423 0.518 0.574
+  min(b_sgn,b_std): 0.000 0.000 0.191 0.340 0.376 0.454 0.488
+  P(b_sgn < eps):  eps=0.3: 9/50 [0.086,0.314] eps=0.2: 9/50 [0.086,0.314] eps=0.1: 9/50 [0.086,0.314] eps=0.05: 9/50 [0.086,0.314] eps=0.01: 9/50 [0.086,0.314]
+  P(b_std < eps):  eps=0.3: 10/50 [0.100,0.337] eps=0.2: 4/50 [0.022,0.192] eps=0.1: 1/50 [0.001,0.106] eps=0.05: 1/50 [0.001,0.106] eps=0.01: 1/50 [0.001,0.106]
+  P(min   < eps):  eps=0.3: 19/50 [0.247,0.528] eps=0.2: 13/50 [0.146,0.403] eps=0.1: 10/50 [0.100,0.337] eps=0.05: 10/50 [0.100,0.337] eps=0.01: 10/50 [0.100,0.337]
+  exact zeros (b < 1e-8): sgn 1, std 1 (died: 0)
+  live neurons     : 2.000 2.000 3.000 3.500 4.000 5.000 6.000; mean #sgn-pure 0.56, #std-pure 1.92, #mixed 1.06 (delta=0.05); runs with a mixed neuron: 29; runs with 0 sgn-pure neurons: 23
+  ||theta||        : 4.400 5.832 7.172 7.664 7.760 7.904 8.115
+  loss L           : 0.719 0.727 0.783 0.880 1.085 1.268 1.334
+  gamma=margin/|th|^3: -4.987e-03 1.228e-03 5.076e-03 (min med max)
+  |grad| finish    : max 2.3e-08; flow-end |grad| max 1.7e-04; finish rel. move max 9.7e-03; max |db| flow->finish 7.1e-05
+  live-Hessian min eig: min 1.20e-04, #<=0: 0
+  purity delta=0.1 : mean #sgn 1.04, #std 2.42, #mixed 0.08; runs with 0 sgn-pure: 10, with 0 std-pure: 1; neuron impurity min(f_sgn,1-f_sgn): median 0.027, max 0.240
+
+## m=128 tau=0.1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.7s max 59.5s; K used: {np.int64(20): np.int64(10), np.int64(50): np.int64(23), np.int64(100): np.int64(10), np.int64(200): np.int64(4), np.int64(400): np.int64(1), np.int64(800): np.int64(2)}
+  b_sgn          : 0.570 0.571 0.584 0.602 0.643 0.656 0.703
+  b_std          : 0.518 0.541 0.564 0.591 0.665 0.745 0.788
+  min(b_sgn,b_std): 0.518 0.541 0.564 0.581 0.591 0.600 0.612
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 7.000 8.000 8.000 9.000 10.000; mean #sgn-pure 1.28, #std-pure 5.70, #mixed 0.86 (delta=0.05); runs with a mixed neuron: 26; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 8.610 8.621 8.674 8.710 8.724 8.785 8.825
+  loss L           : 0.254 0.255 0.258 0.261 0.261 0.264 0.266
+  gamma=margin/|th|^3: 5.057e-03 5.962e-03 7.128e-03 (min med max)
+  |grad| finish    : max 1.0e-08; flow-end |grad| max 5.6e-05; finish rel. move max 9.2e-03; max |db| flow->finish 9.7e-04
+  live-Hessian min eig: min -4.77e-11, #<=0: 4
+  purity delta=0.1 : mean #sgn 1.28, #std 6.56, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.015, max 0.092
+
+## m=128 tau=0.1 lam=0.001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.5s max 59.9s; K used: {np.int64(20): np.int64(8), np.int64(50): np.int64(21), np.int64(100): np.int64(11), np.int64(200): np.int64(8), np.int64(400): np.int64(1), np.int64(800): np.int64(1)}
+  b_sgn          : 0.537 0.551 0.555 0.575 0.596 0.643 0.668
+  b_std          : 0.528 0.547 0.589 0.679 0.757 0.821 0.831
+  min(b_sgn,b_std): 0.528 0.539 0.552 0.562 0.575 0.590 0.596
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.000 10.550 11.000; mean #sgn-pure 1.20, #std-pure 6.76, #mixed 0.62 (delta=0.05); runs with a mixed neuron: 19; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.270 9.349 9.372 9.409 9.463 9.535 9.554
+  loss L           : 0.096 0.097 0.098 0.099 0.100 0.101 0.101
+  gamma=margin/|th|^3: 5.358e-03 6.177e-03 7.200e-03 (min med max)
+  |grad| finish    : max 8.1e-09; flow-end |grad| max 7.0e-06; finish rel. move max 8.7e-03; max |db| flow->finish 5.1e-04
+  live-Hessian min eig: min -1.56e-10, #<=0: 7
+  purity delta=0.1 : mean #sgn 1.20, #std 7.38, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.014, max 0.086
+
+## m=128 tau=0.1 lam=0.0003: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.5s max 74.4s; K used: {np.int64(20): np.int64(13), np.int64(50): np.int64(17), np.int64(100): np.int64(8), np.int64(200): np.int64(5), np.int64(400): np.int64(6), np.int64(800): np.int64(1)}
+  b_sgn          : 0.523 0.527 0.541 0.565 0.596 0.633 0.662
+  b_std          : 0.544 0.557 0.598 0.692 0.804 0.843 0.844
+  min(b_sgn,b_std): 0.523 0.527 0.541 0.557 0.565 0.596 0.600
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.750 11.000 11.000; mean #sgn-pure 1.18, #std-pure 7.26, #mixed 0.40 (delta=0.05); runs with a mixed neuron: 15; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.885 9.885 10.021 10.076 10.115 10.173 10.204
+  loss L           : 0.032 0.032 0.033 0.033 0.033 0.034 0.034
+  gamma=margin/|th|^3: 5.866e-03 6.408e-03 7.253e-03 (min med max)
+  |grad| finish    : max 2.6e-09; flow-end |grad| max 3.1e-06; finish rel. move max 2.0e-02; max |db| flow->finish 7.9e-04
+  live-Hessian min eig: min -1.23e-10, #<=0: 10
+  purity delta=0.1 : mean #sgn 1.18, #std 7.66, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.085
+
+## m=128 tau=0.1 lam=0.0001: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.7s max 86.8s; K used: {np.int64(20): np.int64(15), np.int64(50): np.int64(18), np.int64(100): np.int64(10), np.int64(200): np.int64(6), np.int64(800): np.int64(1)}
+  b_sgn          : 0.515 0.517 0.526 0.540 0.590 0.615 0.640
+  b_std          : 0.544 0.560 0.617 0.771 0.816 0.852 0.852
+  min(b_sgn,b_std): 0.515 0.517 0.526 0.540 0.560 0.595 0.614
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.16, #std-pure 7.66, #mixed 0.34 (delta=0.05); runs with a mixed neuron: 12; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.381 10.427 10.530 10.609 10.641 10.672 10.707
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.012
+  gamma=margin/|th|^3: 5.966e-03 6.530e-03 7.287e-03 (min med max)
+  |grad| finish    : max 4.2e-09; flow-end |grad| max 8.7e-07; finish rel. move max 8.3e-02; max |db| flow->finish 3.1e-04
+  live-Hessian min eig: min -1.71e-10, #<=0: 14
+  purity delta=0.1 : mean #sgn 1.16, #std 7.96, #mixed 0.04; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.102
+
+## m=128 tau=0.1 lam=3e-05: n=50 {'resolved': 48, 'unresolved': 2, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 4.3s max 107.4s; K used: {np.int64(20): np.int64(15), np.int64(50): np.int64(19), np.int64(100): np.int64(11), np.int64(200): np.int64(3), np.int64(800): np.int64(2)}
+  b_sgn          : 0.509 0.510 0.518 0.533 0.558 0.606 0.627
+  b_std          : 0.562 0.562 0.647 0.805 0.821 0.858 0.858
+  min(b_sgn,b_std): 0.509 0.510 0.518 0.533 0.558 0.588 0.603
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.14, #std-pure 7.68, #mixed 0.42 (delta=0.05); runs with a mixed neuron: 14; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.872 10.923 11.028 11.116 11.151 11.167 11.205
+  loss L           : 0.004 0.004 0.004 0.004 0.004 0.004 0.004
+  gamma=margin/|th|^3: 6.047e-03 6.533e-03 7.316e-03 (min med max)
+  |grad| finish    : max 1.9e-09; flow-end |grad| max 5.5e-07; finish rel. move max 2.4e-01; max |db| flow->finish 6.7e-04
+  live-Hessian min eig: min -6.39e-11, #<=0: 13
+  purity delta=0.1 : mean #sgn 1.14, #std 8.10, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.081
+
+## m=128 tau=0.1 lam=1e-05: n=50 {'resolved': 48, 'unresolved': 2, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 3.3s max 96.5s; K used: {np.int64(20): np.int64(14), np.int64(50): np.int64(21), np.int64(100): np.int64(11), np.int64(200): np.int64(2), np.int64(800): np.int64(2)}
+  b_sgn          : 0.503 0.505 0.506 0.524 0.553 0.603 0.603
+  b_std          : 0.564 0.564 0.695 0.819 0.836 0.862 0.862
+  min(b_sgn,b_std): 0.503 0.505 0.506 0.524 0.553 0.570 0.578
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 9.000 10.000 10.000 11.000 11.000; mean #sgn-pure 1.12, #std-pure 7.90, #mixed 0.38 (delta=0.05); runs with a mixed neuron: 13; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 11.282 11.337 11.445 11.537 11.573 11.604 11.628
+  loss L           : 0.001 0.001 0.001 0.001 0.001 0.001 0.001
+  gamma=margin/|th|^3: 6.234e-03 6.607e-03 7.336e-03 (min med max)
+  |grad| finish    : max 7.5e-10; flow-end |grad| max 1.3e-07; finish rel. move max 2.3e-01; max |db| flow->finish 6.5e-04
+  live-Hessian min eig: min -2.69e-11, #<=0: 15
+  purity delta=0.1 : mean #sgn 1.12, #std 8.28, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.012, max 0.082
+
+## m=8 tau=1 lam=0.01: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.1s max 4.1s; K used: {np.int64(20): np.int64(16), np.int64(50): np.int64(24), np.int64(100): np.int64(8), np.int64(200): np.int64(2)}
+  b_sgn          : 0.000 0.000 0.609 0.625 0.646 0.694 0.706
+  b_std          : 0.439 0.479 0.516 0.543 0.597 0.949 0.968
+  min(b_sgn,b_std): 0.000 0.000 0.495 0.522 0.568 0.608 0.608
+  P(b_sgn < eps):  eps=0.3: 7/50 [0.058,0.267] eps=0.2: 7/50 [0.058,0.267] eps=0.1: 7/50 [0.058,0.267] eps=0.05: 7/50 [0.058,0.267] eps=0.01: 7/50 [0.058,0.267]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 7/50 [0.058,0.267] eps=0.2: 7/50 [0.058,0.267] eps=0.1: 7/50 [0.058,0.267] eps=0.05: 7/50 [0.058,0.267] eps=0.01: 7/50 [0.058,0.267]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 5.000 6.000 6.000 7.000 7.000 8.000 8.000; mean #sgn-pure 1.04, #std-pure 5.10, #mixed 0.60 (delta=0.05); runs with a mixed neuron: 24; runs with 0 sgn-pure neurons: 7
+  ||theta||        : 7.607 7.622 7.638 7.680 7.700 7.971 8.018
+  loss L           : 0.708 0.711 0.715 0.719 0.724 0.782 0.791
+  gamma=margin/|th|^3: 3.513e-03 5.117e-03 6.988e-03 (min med max)
+  |grad| finish    : max 1.0e-08; flow-end |grad| max 1.2e-04; finish rel. move max 8.5e-03; max |db| flow->finish 2.8e-04
+  live-Hessian min eig: min -2.04e-05, #<=0: 3
+  purity delta=0.1 : mean #sgn 1.08, #std 5.62, #mixed 0.04; runs with 0 sgn-pure: 7, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.017, max 0.226
+
+## m=8 tau=1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.8s max 13.3s; K used: {np.int64(20): np.int64(18), np.int64(50): np.int64(19), np.int64(100): np.int64(7), np.int64(200): np.int64(3), np.int64(400): np.int64(3)}
+  b_sgn          : 0.000 0.002 0.591 0.602 0.621 0.672 0.703
+  b_std          : 0.441 0.510 0.552 0.580 0.612 0.900 0.968
+  min(b_sgn,b_std): 0.000 0.002 0.527 0.561 0.581 0.598 0.611
+  P(b_sgn < eps):  eps=0.3: 5/50 [0.033,0.218] eps=0.2: 5/50 [0.033,0.218] eps=0.1: 5/50 [0.033,0.218] eps=0.05: 5/50 [0.033,0.218] eps=0.01: 4/50 [0.022,0.192]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 5/50 [0.033,0.218] eps=0.2: 5/50 [0.033,0.218] eps=0.1: 5/50 [0.033,0.218] eps=0.05: 5/50 [0.033,0.218] eps=0.01: 4/50 [0.022,0.192]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 5.000 6.000 7.000 7.000 7.000 8.000 8.000; mean #sgn-pure 1.06, #std-pure 5.00, #mixed 1.02 (delta=0.05); runs with a mixed neuron: 32; runs with 0 sgn-pure neurons: 6
+  ||theta||        : 8.610 8.616 8.654 8.678 8.720 9.010 9.092
+  loss L           : 0.254 0.255 0.258 0.259 0.262 0.280 0.286
+  gamma=margin/|th|^3: 4.407e-03 5.590e-03 7.128e-03 (min med max)
+  |grad| finish    : max 8.2e-09; flow-end |grad| max 5.8e-05; finish rel. move max 9.1e-03; max |db| flow->finish 9.8e-04
+  live-Hessian min eig: min -2.16e-10, #<=0: 3
+  purity delta=0.1 : mean #sgn 1.10, #std 5.90, #mixed 0.08; runs with 0 sgn-pure: 5, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.017, max 0.230
+
+## m=8 tau=1 lam=0.001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.8s max 17.0s; K used: {np.int64(20): np.int64(24), np.int64(50): np.int64(14), np.int64(100): np.int64(8), np.int64(200): np.int64(1), np.int64(400): np.int64(3)}
+  b_sgn          : 0.000 0.257 0.578 0.601 0.619 0.654 0.690
+  b_std          : 0.519 0.526 0.561 0.593 0.641 0.816 0.966
+  min(b_sgn,b_std): 0.000 0.234 0.553 0.569 0.585 0.598 0.613
+  P(b_sgn < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 3/50 [0.013,0.165]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 3/50 [0.013,0.165]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.450 7.000 7.000 8.000 8.000 8.000; mean #sgn-pure 1.12, #std-pure 5.40, #mixed 0.84 (delta=0.05); runs with a mixed neuron: 24; runs with 0 sgn-pure neurons: 3
+  ||theta||        : 9.270 9.270 9.352 9.383 9.421 9.595 9.840
+  loss L           : 0.096 0.096 0.097 0.098 0.099 0.103 0.108
+  gamma=margin/|th|^3: 4.863e-03 5.974e-03 7.200e-03 (min med max)
+  |grad| finish    : max 7.6e-09; flow-end |grad| max 3.6e-05; finish rel. move max 9.3e-03; max |db| flow->finish 8.6e-04
+  live-Hessian min eig: min -1.74e-11, #<=0: 3
+  purity delta=0.1 : mean #sgn 1.14, #std 6.16, #mixed 0.06; runs with 0 sgn-pure: 3, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.018, max 0.141
+
+## m=8 tau=1 lam=0.0003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.2s max 20.1s; K used: {np.int64(20): np.int64(25), np.int64(50): np.int64(13), np.int64(100): np.int64(8), np.int64(200): np.int64(3), np.int64(400): np.int64(1)}
+  b_sgn          : 0.000 0.252 0.571 0.597 0.617 0.655 0.688
+  b_std          : 0.483 0.523 0.565 0.596 0.640 0.828 0.965
+  min(b_sgn,b_std): 0.000 0.218 0.547 0.565 0.584 0.598 0.619
+  P(b_sgn < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 3/50 [0.013,0.165]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 3/50 [0.013,0.165]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 7.000 7.000 7.000 8.000 8.000 8.000; mean #sgn-pure 1.06, #std-pure 5.26, #mixed 1.06 (delta=0.05); runs with a mixed neuron: 27; runs with 0 sgn-pure neurons: 5
+  ||theta||        : 9.885 9.885 9.995 10.040 10.084 10.285 10.509
+  loss L           : 0.032 0.032 0.033 0.033 0.033 0.035 0.036
+  gamma=margin/|th|^3: 5.015e-03 6.065e-03 7.253e-03 (min med max)
+  |grad| finish    : max 2.8e-09; flow-end |grad| max 7.6e-06; finish rel. move max 9.4e-03; max |db| flow->finish 6.0e-04
+  live-Hessian min eig: min -4.62e-05, #<=0: 5
+  purity delta=0.1 : mean #sgn 1.14, #std 6.12, #mixed 0.12; runs with 0 sgn-pure: 3, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.019, max 0.149
+
+## m=8 tau=1 lam=0.0001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.5s max 20.0s; K used: {np.int64(20): np.int64(26), np.int64(50): np.int64(13), np.int64(100): np.int64(7), np.int64(200): np.int64(2), np.int64(400): np.int64(2)}
+  b_sgn          : 0.000 0.552 0.568 0.594 0.616 0.651 0.684
+  b_std          : 0.484 0.523 0.567 0.598 0.631 0.688 0.964
+  min(b_sgn,b_std): 0.000 0.495 0.552 0.567 0.579 0.600 0.619
+  P(b_sgn < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 2/50 [0.005,0.137]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 2/50 [0.005,0.137]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.450 7.000 7.000 8.000 8.000 8.000; mean #sgn-pure 1.08, #std-pure 5.18, #mixed 1.12 (delta=0.05); runs with a mixed neuron: 28; runs with 0 sgn-pure neurons: 4
+  ||theta||        : 10.381 10.381 10.509 10.550 10.602 10.684 10.944
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.013
+  gamma=margin/|th|^3: 5.302e-03 6.169e-03 7.287e-03 (min med max)
+  |grad| finish    : max 3.2e-09; flow-end |grad| max 4.2e-06; finish rel. move max 1.0e-02; max |db| flow->finish 7.2e-04
+  live-Hessian min eig: min -1.55e-05, #<=0: 7
+  purity delta=0.1 : mean #sgn 1.16, #std 6.12, #mixed 0.10; runs with 0 sgn-pure: 2, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.019, max 0.152
+
+## m=8 tau=0.1 lam=0.01: n=50 {'resolved': 10, 'unresolved': 0, 'died': 40, 'solver-fail': 0}  seeds 0..49  runtime/run median 0.1s max 0.6s; K used: {np.int64(20): np.int64(50)}
+  b_sgn          : 0.000 0.000 0.000 0.000 0.000 0.707 1.000
+  b_std          : 0.000 0.000 0.000 0.000 0.000 0.236 0.236
+  min(b_sgn,b_std): 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  P(b_sgn < eps):  eps=0.3: 45/50 [0.782,0.967] eps=0.2: 45/50 [0.782,0.967] eps=0.1: 45/50 [0.782,0.967] eps=0.05: 45/50 [0.782,0.967] eps=0.01: 45/50 [0.782,0.967]
+  P(b_std < eps):  eps=0.3: 50/50 [0.929,1.000] eps=0.2: 45/50 [0.782,0.967] eps=0.1: 45/50 [0.782,0.967] eps=0.05: 45/50 [0.782,0.967] eps=0.01: 45/50 [0.782,0.967]
+  P(min   < eps):  eps=0.3: 50/50 [0.929,1.000] eps=0.2: 50/50 [0.929,1.000] eps=0.1: 50/50 [0.929,1.000] eps=0.05: 50/50 [0.929,1.000] eps=0.01: 50/50 [0.929,1.000]
+  exact zeros (b < 1e-8): sgn 45, std 45 (died: 40)
+  live neurons     : 1.000 1.000 1.000 1.000 1.000 1.550 2.000; mean #sgn-pure 0.60, #std-pure 0.50, #mixed 0.00 (delta=0.05); runs with a mixed neuron: 0; runs with 0 sgn-pure neurons: 5
+  ||theta||        : 3.111 3.111 3.111 3.244 3.244 3.880 4.400
+  loss L           : 1.334 1.437 1.563 1.620 1.678 1.678 1.678
+  gamma=margin/|th|^3: -1.274e-10 -1.738e-11 -7.374e-18 (min med max)
+  |grad| finish    : max 9.6e-10; flow-end |grad| max 3.3e-08; finish rel. move max 1.4e-08; max |db| flow->finish 2.2e-16
+  live-Hessian min eig: min 2.00e-02, #<=0: 0
+  purity delta=0.1 : mean #sgn 0.60, #std 0.50, #mixed 0.00; runs with 0 sgn-pure: 5, with 0 std-pure: 5; neuron impurity min(f_sgn,1-f_sgn): median 0.000, max 0.000
+
+## m=8 tau=0.1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.7s max 15.0s; K used: {np.int64(20): np.int64(36), np.int64(50): np.int64(10), np.int64(100): np.int64(2), np.int64(200): np.int64(2)}
+  b_sgn          : 0.000 0.001 0.100 0.564 0.642 0.688 0.721
+  b_std          : 0.350 0.359 0.408 0.467 0.539 0.726 0.849
+  min(b_sgn,b_std): 0.000 0.001 0.097 0.405 0.464 0.521 0.540
+  P(b_sgn < eps):  eps=0.3: 13/50 [0.146,0.403] eps=0.2: 13/50 [0.146,0.403] eps=0.1: 13/50 [0.146,0.403] eps=0.05: 13/50 [0.146,0.403] eps=0.01: 11/50 [0.115,0.360]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 13/50 [0.146,0.403] eps=0.2: 13/50 [0.146,0.403] eps=0.1: 13/50 [0.146,0.403] eps=0.05: 13/50 [0.146,0.403] eps=0.01: 11/50 [0.115,0.360]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 3.000 4.000 5.000 5.000 6.000 6.000 7.000; mean #sgn-pure 0.70, #std-pure 3.14, #mixed 1.40 (delta=0.05); runs with a mixed neuron: 37; runs with 0 sgn-pure neurons: 18
+  ||theta||        : 8.616 8.630 8.702 8.878 9.273 9.679 10.207
+  loss L           : 0.256 0.258 0.264 0.276 0.303 0.334 0.388
+  gamma=margin/|th|^3: 1.567e-03 4.284e-03 6.176e-03 (min med max)
+  |grad| finish    : max 1.0e-08; flow-end |grad| max 7.2e-05; finish rel. move max 8.2e-03; max |db| flow->finish 7.7e-04
+  live-Hessian min eig: min 4.39e-05, #<=0: 0
+  purity delta=0.1 : mean #sgn 0.90, #std 4.16, #mixed 0.18; runs with 0 sgn-pure: 13, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.028, max 0.129
+
+## m=8 tau=0.1 lam=0.001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.2s max 10.3s; K used: {np.int64(20): np.int64(35), np.int64(50): np.int64(8), np.int64(100): np.int64(7)}
+  b_sgn          : 0.001 0.002 0.370 0.612 0.638 0.664 0.696
+  b_std          : 0.349 0.384 0.439 0.511 0.560 0.826 0.942
+  min(b_sgn,b_std): 0.001 0.002 0.348 0.442 0.511 0.536 0.562
+  P(b_sgn < eps):  eps=0.3: 12/50 [0.131,0.382] eps=0.2: 12/50 [0.131,0.382] eps=0.1: 12/50 [0.131,0.382] eps=0.05: 12/50 [0.131,0.382] eps=0.01: 7/50 [0.058,0.267]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 12/50 [0.131,0.382] eps=0.2: 12/50 [0.131,0.382] eps=0.1: 12/50 [0.131,0.382] eps=0.05: 12/50 [0.131,0.382] eps=0.01: 7/50 [0.058,0.267]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 4.000 4.450 5.000 6.000 6.000 7.000 8.000; mean #sgn-pure 0.60, #std-pure 3.42, #mixed 1.76 (delta=0.05); runs with a mixed neuron: 44; runs with 0 sgn-pure neurons: 20
+  ||theta||        : 9.270 9.326 9.428 9.484 9.885 10.170 10.348
+  loss L           : 0.096 0.097 0.100 0.102 0.111 0.117 0.121
+  gamma=margin/|th|^3: 3.196e-03 4.880e-03 7.200e-03 (min med max)
+  |grad| finish    : max 8.4e-09; flow-end |grad| max 3.5e-05; finish rel. move max 9.5e-03; max |db| flow->finish 4.4e-04
+  live-Hessian min eig: min -2.97e-11, #<=0: 1
+  purity delta=0.1 : mean #sgn 0.84, #std 4.62, #mixed 0.32; runs with 0 sgn-pure: 12, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.032, max 0.153
+
+## m=8 tau=0.1 lam=0.0003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.2s max 13.1s; K used: {np.int64(20): np.int64(33), np.int64(50): np.int64(14), np.int64(100): np.int64(3)}
+  b_sgn          : 0.001 0.003 0.469 0.603 0.631 0.659 0.698
+  b_std          : 0.348 0.378 0.462 0.512 0.542 0.845 0.940
+  min(b_sgn,b_std): 0.001 0.003 0.357 0.470 0.517 0.540 0.589
+  P(b_sgn < eps):  eps=0.3: 10/50 [0.100,0.337] eps=0.2: 10/50 [0.100,0.337] eps=0.1: 10/50 [0.100,0.337] eps=0.05: 10/50 [0.100,0.337] eps=0.01: 6/50 [0.045,0.243]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 10/50 [0.100,0.337] eps=0.2: 10/50 [0.100,0.337] eps=0.1: 10/50 [0.100,0.337] eps=0.05: 10/50 [0.100,0.337] eps=0.01: 6/50 [0.045,0.243]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 4.000 4.450 6.000 6.000 6.000 7.000 8.000; mean #sgn-pure 0.66, #std-pure 3.48, #mixed 1.82 (delta=0.05); runs with a mixed neuron: 44; runs with 0 sgn-pure neurons: 18
+  ||theta||        : 9.885 9.987 10.083 10.166 10.533 10.882 11.153
+  loss L           : 0.032 0.033 0.034 0.034 0.037 0.039 0.041
+  gamma=margin/|th|^3: 3.661e-03 5.239e-03 7.253e-03 (min med max)
+  |grad| finish    : max 6.0e-09; flow-end |grad| max 1.1e-05; finish rel. move max 9.5e-03; max |db| flow->finish 5.9e-04
+  live-Hessian min eig: min -6.20e-11, #<=0: 1
+  purity delta=0.1 : mean #sgn 0.84, #std 4.62, #mixed 0.50; runs with 0 sgn-pure: 11, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.029, max 0.171
+
+## m=8 tau=0.1 lam=0.0001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.9s max 9.1s; K used: {np.int64(20): np.int64(38), np.int64(50): np.int64(11), np.int64(100): np.int64(1)}
+  b_sgn          : 0.001 0.004 0.453 0.602 0.630 0.663 0.699
+  b_std          : 0.348 0.392 0.471 0.513 0.567 0.842 0.939
+  min(b_sgn,b_std): 0.001 0.004 0.383 0.485 0.521 0.567 0.595
+  P(b_sgn < eps):  eps=0.3: 10/50 [0.100,0.337] eps=0.2: 10/50 [0.100,0.337] eps=0.1: 10/50 [0.100,0.337] eps=0.05: 10/50 [0.100,0.337] eps=0.01: 5/50 [0.033,0.218]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 10/50 [0.100,0.337] eps=0.2: 10/50 [0.100,0.337] eps=0.1: 10/50 [0.100,0.337] eps=0.05: 10/50 [0.100,0.337] eps=0.01: 5/50 [0.033,0.218]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 4.000 5.000 6.000 6.000 7.000 7.000 8.000; mean #sgn-pure 0.62, #std-pure 3.54, #mixed 1.90 (delta=0.05); runs with a mixed neuron: 44; runs with 0 sgn-pure neurons: 19
+  ||theta||        : 10.381 10.485 10.597 10.709 11.048 11.445 11.658
+  loss L           : 0.012 0.012 0.012 0.012 0.013 0.014 0.015
+  gamma=margin/|th|^3: 3.933e-03 5.433e-03 7.287e-03 (min med max)
+  |grad| finish    : max 5.1e-09; flow-end |grad| max 2.1e-06; finish rel. move max 9.2e-03; max |db| flow->finish 8.8e-04
+  live-Hessian min eig: min -3.30e-14, #<=0: 2
+  purity delta=0.1 : mean #sgn 0.84, #std 4.62, #mixed 0.60; runs with 0 sgn-pure: 11, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.030, max 0.182
+
+## m=18 tau=1 lam=0.01: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.2s max 4.1s; K used: {np.int64(20): np.int64(10), np.int64(50): np.int64(24), np.int64(100): np.int64(13), np.int64(200): np.int64(3)}
+  b_sgn          : 0.000 0.595 0.607 0.621 0.632 0.683 0.688
+  b_std          : 0.506 0.518 0.545 0.582 0.638 0.752 0.974
+  min(b_sgn,b_std): 0.000 0.518 0.543 0.579 0.605 0.608 0.627
+  P(b_sgn < eps):  eps=0.3: 1/50 [0.001,0.106] eps=0.2: 1/50 [0.001,0.106] eps=0.1: 1/50 [0.001,0.106] eps=0.05: 1/50 [0.001,0.106] eps=0.01: 1/50 [0.001,0.106]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 1/50 [0.001,0.106] eps=0.2: 1/50 [0.001,0.106] eps=0.1: 1/50 [0.001,0.106] eps=0.05: 1/50 [0.001,0.106] eps=0.01: 1/50 [0.001,0.106]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 7.000 7.000 7.000 8.000 9.000 11.000; mean #sgn-pure 1.20, #std-pure 5.84, #mixed 0.52 (delta=0.05); runs with a mixed neuron: 16; runs with 0 sgn-pure neurons: 1
+  ||theta||        : 7.620 7.671 7.679 7.691 7.751 7.838 8.029
+  loss L           : 0.710 0.711 0.715 0.720 0.728 0.740 0.786
+  gamma=margin/|th|^3: 4.569e-03 5.662e-03 6.988e-03 (min med max)
+  |grad| finish    : max 3.8e-08; flow-end |grad| max 1.3e-04; finish rel. move max 8.4e-03; max |db| flow->finish 8.5e-04
+  live-Hessian min eig: min -6.12e-10, #<=0: 6
+  purity delta=0.1 : mean #sgn 1.20, #std 6.36, #mixed 0.00; runs with 0 sgn-pure: 1, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.018, max 0.090
+
+## m=18 tau=1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.9s max 22.8s; K used: {np.int64(20): np.int64(14), np.int64(50): np.int64(18), np.int64(100): np.int64(10), np.int64(200): np.int64(5), np.int64(400): np.int64(2), np.int64(800): np.int64(1)}
+  b_sgn          : 0.548 0.561 0.571 0.583 0.607 0.639 0.648
+  b_std          : 0.544 0.549 0.599 0.671 0.767 0.790 0.813
+  min(b_sgn,b_std): 0.544 0.546 0.570 0.578 0.583 0.601 0.638
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.000 8.000 9.000 9.000 10.000 11.000; mean #sgn-pure 1.16, #std-pure 7.04, #mixed 0.42 (delta=0.05); runs with a mixed neuron: 15; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 8.610 8.621 8.686 8.745 8.816 8.841 8.892
+  loss L           : 0.254 0.255 0.258 0.261 0.266 0.267 0.270
+  gamma=margin/|th|^3: 5.468e-03 6.065e-03 7.128e-03 (min med max)
+  |grad| finish    : max 2.1e-08; flow-end |grad| max 3.2e-05; finish rel. move max 9.3e-03; max |db| flow->finish 6.9e-04
+  live-Hessian min eig: min -6.89e-10, #<=0: 9
+  purity delta=0.1 : mean #sgn 1.16, #std 7.46, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.015, max 0.099
+
+## m=18 tau=1 lam=0.001: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.3s max 24.6s; K used: {np.int64(20): np.int64(12), np.int64(50): np.int64(21), np.int64(100): np.int64(12), np.int64(200): np.int64(3), np.int64(400): np.int64(1), np.int64(800): np.int64(1)}
+  b_sgn          : 0.530 0.540 0.553 0.565 0.597 0.629 0.634
+  b_std          : 0.552 0.556 0.648 0.752 0.799 0.831 0.831
+  min(b_sgn,b_std): 0.530 0.540 0.552 0.558 0.572 0.612 0.627
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.450 8.000 9.000 10.000 11.000 11.000; mean #sgn-pure 1.22, #std-pure 7.50, #mixed 0.32 (delta=0.05); runs with a mixed neuron: 13; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.270 9.335 9.376 9.452 9.497 9.554 9.582
+  loss L           : 0.096 0.097 0.098 0.099 0.100 0.101 0.102
+  gamma=margin/|th|^3: 5.709e-03 6.236e-03 7.200e-03 (min med max)
+  |grad| finish    : max 5.3e-09; flow-end |grad| max 1.4e-05; finish rel. move max 2.6e-02; max |db| flow->finish 7.4e-04
+  live-Hessian min eig: min -1.19e-10, #<=0: 11
+  purity delta=0.1 : mean #sgn 1.22, #std 7.82, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.082
+
+## m=18 tau=1 lam=0.0003: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.2s max 29.8s; K used: {np.int64(20): np.int64(15), np.int64(50): np.int64(21), np.int64(100): np.int64(5), np.int64(200): np.int64(6), np.int64(400): np.int64(2), np.int64(800): np.int64(1)}
+  b_sgn          : 0.518 0.523 0.534 0.541 0.565 0.616 0.625
+  b_std          : 0.557 0.560 0.681 0.800 0.820 0.844 0.844
+  min(b_sgn,b_std): 0.518 0.523 0.534 0.541 0.558 0.590 0.618
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 7.450 8.250 9.500 10.000 11.000 11.000; mean #sgn-pure 1.12, #std-pure 8.06, #mixed 0.20 (delta=0.05); runs with a mixed neuron: 7; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 9.885 9.966 10.029 10.115 10.131 10.173 10.204
+  loss L           : 0.032 0.033 0.033 0.033 0.034 0.034 0.034
+  gamma=margin/|th|^3: 6.039e-03 6.484e-03 7.253e-03 (min med max)
+  |grad| finish    : max 2.5e-09; flow-end |grad| max 3.5e-06; finish rel. move max 5.4e-02; max |db| flow->finish 5.8e-04
+  live-Hessian min eig: min -1.49e-10, #<=0: 14
+  purity delta=0.1 : mean #sgn 1.12, #std 8.26, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.083
+
+## m=18 tau=1 lam=0.0001: n=50 {'resolved': 49, 'unresolved': 1, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.7s max 29.5s; K used: {np.int64(20): np.int64(17), np.int64(50): np.int64(22), np.int64(100): np.int64(6), np.int64(200): np.int64(4), np.int64(800): np.int64(1)}
+  b_sgn          : 0.510 0.515 0.523 0.527 0.539 0.611 0.619
+  b_std          : 0.560 0.563 0.768 0.813 0.827 0.852 0.852
+  min(b_sgn,b_std): 0.510 0.515 0.523 0.527 0.539 0.582 0.614
+  P(b_sgn < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 7.000 8.000 9.000 10.000 10.000 11.000 11.000; mean #sgn-pure 1.12, #std-pure 8.26, #mixed 0.18 (delta=0.05); runs with a mixed neuron: 6; runs with 0 sgn-pure neurons: 0
+  ||theta||        : 10.381 10.491 10.531 10.618 10.672 10.684 10.707
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.012
+  gamma=margin/|th|^3: 5.734e-03 6.530e-03 7.287e-03 (min med max)
+  |grad| finish    : max 3.4e-09; flow-end |grad| max 1.1e-06; finish rel. move max 4.3e-02; max |db| flow->finish 7.0e-04
+  live-Hessian min eig: min -1.13e-10, #<=0: 14
+  purity delta=0.1 : mean #sgn 1.12, #std 8.44, #mixed 0.00; runs with 0 sgn-pure: 0, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.013, max 0.085
+
+## m=18 tau=0.1 lam=0.01: n=50 {'resolved': 23, 'unresolved': 0, 'died': 27, 'solver-fail': 0}  seeds 0..49  runtime/run median 0.1s max 2.9s; K used: {np.int64(20): np.int64(50)}
+  b_sgn          : 0.000 0.000 0.000 0.000 0.457 0.707 0.707
+  b_std          : 0.000 0.000 0.000 0.000 0.211 0.351 0.399
+  min(b_sgn,b_std): 0.000 0.000 0.000 0.000 0.000 0.211 0.346
+  P(b_sgn < eps):  eps=0.3: 35/50 [0.554,0.821] eps=0.2: 35/50 [0.554,0.821] eps=0.1: 35/50 [0.554,0.821] eps=0.05: 35/50 [0.554,0.821] eps=0.01: 35/50 [0.554,0.821]
+  P(b_std < eps):  eps=0.3: 46/50 [0.808,0.978] eps=0.2: 35/50 [0.554,0.821] eps=0.1: 35/50 [0.554,0.821] eps=0.05: 35/50 [0.554,0.821] eps=0.01: 35/50 [0.554,0.821]
+  P(min   < eps):  eps=0.3: 49/50 [0.894,0.999] eps=0.2: 43/50 [0.733,0.942] eps=0.1: 43/50 [0.733,0.942] eps=0.05: 43/50 [0.733,0.942] eps=0.01: 43/50 [0.733,0.942]
+  exact zeros (b < 1e-8): sgn 33, std 35 (died: 27)
+  live neurons     : 1.000 1.000 1.000 1.000 2.000 2.900 3.000; mean #sgn-pure 0.39, #std-pure 0.61, #mixed 0.52 (delta=0.05); runs with a mixed neuron: 6; runs with 0 sgn-pure neurons: 14
+  ||theta||        : 3.111 3.111 3.111 3.244 5.832 6.926 7.708
+  loss L           : 0.876 1.049 1.252 1.563 1.563 1.678 1.678
+  gamma=margin/|th|^3: -6.507e-04 -8.257e-12 1.408e-03 (min med max)
+  |grad| finish    : max 1.4e-08; flow-end |grad| max 4.5e-07; finish rel. move max 4.2e-08; max |db| flow->finish 1.0e-09
+  live-Hessian min eig: min 1.73e-02, #<=0: 0
+  purity delta=0.1 : mean #sgn 0.70, #std 0.83, #mixed 0.00; runs with 0 sgn-pure: 8, with 0 std-pure: 8; neuron impurity min(f_sgn,1-f_sgn): median 0.005, max 0.077
+
+## m=18 tau=0.1 lam=0.003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.5s max 26.1s; K used: {np.int64(20): np.int64(29), np.int64(50): np.int64(13), np.int64(100): np.int64(4), np.int64(200): np.int64(1), np.int64(400): np.int64(3)}
+  b_sgn          : 0.000 0.165 0.600 0.616 0.639 0.689 0.718
+  b_std          : 0.366 0.418 0.502 0.527 0.561 0.769 0.968
+  min(b_sgn,b_std): 0.000 0.165 0.489 0.523 0.552 0.588 0.600
+  P(b_sgn < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 2/50 [0.005,0.137]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 3/50 [0.013,0.165] eps=0.2: 3/50 [0.013,0.165] eps=0.1: 3/50 [0.013,0.165] eps=0.05: 3/50 [0.013,0.165] eps=0.01: 2/50 [0.005,0.137]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 4.000 5.000 6.000 6.000 7.000 8.000 8.000; mean #sgn-pure 1.00, #std-pure 3.98, #mixed 1.36 (delta=0.05); runs with a mixed neuron: 38; runs with 0 sgn-pure neurons: 6
+  ||theta||        : 8.602 8.615 8.659 8.674 8.717 9.014 9.103
+  loss L           : 0.254 0.256 0.258 0.261 0.263 0.281 0.291
+  gamma=margin/|th|^3: 3.803e-03 5.138e-03 7.128e-03 (min med max)
+  |grad| finish    : max 9.9e-09; flow-end |grad| max 6.6e-05; finish rel. move max 9.9e-03; max |db| flow->finish 5.0e-04
+  live-Hessian min eig: min -1.95e-10, #<=0: 2
+  purity delta=0.1 : mean #sgn 1.08, #std 5.00, #mixed 0.26; runs with 0 sgn-pure: 4, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.023, max 0.159
+
+## m=18 tau=0.1 lam=0.001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.9s max 12.6s; K used: {np.int64(20): np.int64(24), np.int64(50): np.int64(20), np.int64(100): np.int64(4), np.int64(200): np.int64(1), np.int64(400): np.int64(1)}
+  b_sgn          : 0.005 0.419 0.584 0.602 0.619 0.651 0.697
+  b_std          : 0.377 0.464 0.529 0.562 0.613 0.679 0.880
+  min(b_sgn,b_std): 0.005 0.382 0.524 0.562 0.574 0.592 0.613
+  P(b_sgn < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 1/50 [0.001,0.106]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 1/50 [0.001,0.106]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 5.000 6.000 6.000 7.000 7.000 8.000 8.000; mean #sgn-pure 1.10, #std-pure 4.76, #mixed 1.06 (delta=0.05); runs with a mixed neuron: 29; runs with 0 sgn-pure neurons: 3
+  ||theta||        : 9.270 9.270 9.345 9.373 9.419 9.734 9.884
+  loss L           : 0.096 0.096 0.098 0.098 0.099 0.107 0.110
+  gamma=margin/|th|^3: 4.518e-03 5.833e-03 7.200e-03 (min med max)
+  |grad| finish    : max 8.1e-09; flow-end |grad| max 1.3e-05; finish rel. move max 6.7e-03; max |db| flow->finish 2.3e-04
+  live-Hessian min eig: min -1.27e-10, #<=0: 4
+  purity delta=0.1 : mean #sgn 1.10, #std 5.74, #mixed 0.08; runs with 0 sgn-pure: 3, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.024, max 0.146
+
+## m=18 tau=0.1 lam=0.0003: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 1.8s max 30.6s; K used: {np.int64(20): np.int64(25), np.int64(50): np.int64(14), np.int64(100): np.int64(5), np.int64(200): np.int64(3), np.int64(400): np.int64(3)}
+  b_sgn          : 0.012 0.547 0.584 0.598 0.612 0.644 0.698
+  b_std          : 0.487 0.505 0.557 0.565 0.610 0.760 0.856
+  min(b_sgn,b_std): 0.012 0.489 0.553 0.565 0.573 0.588 0.611
+  P(b_sgn < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.000 7.000 7.000 8.000 8.000 10.000; mean #sgn-pure 1.10, #std-pure 4.88, #mixed 1.22 (delta=0.05); runs with a mixed neuron: 30; runs with 0 sgn-pure neurons: 3
+  ||theta||        : 9.885 9.885 9.981 10.013 10.072 10.129 10.604
+  loss L           : 0.032 0.032 0.033 0.033 0.033 0.034 0.037
+  gamma=margin/|th|^3: 4.832e-03 6.242e-03 7.253e-03 (min med max)
+  |grad| finish    : max 1.1e-08; flow-end |grad| max 8.1e-06; finish rel. move max 6.5e-03; max |db| flow->finish 8.0e-04
+  live-Hessian min eig: min -4.65e-11, #<=0: 9
+  purity delta=0.1 : mean #sgn 1.14, #std 5.98, #mixed 0.08; runs with 0 sgn-pure: 2, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.024, max 0.107
+
+## m=18 tau=0.1 lam=0.0001: n=50 {'resolved': 50, 'unresolved': 0, 'died': 0, 'solver-fail': 0}  seeds 0..49  runtime/run median 2.7s max 22.6s; K used: {np.int64(20): np.int64(22), np.int64(50): np.int64(18), np.int64(100): np.int64(6), np.int64(200): np.int64(3), np.int64(400): np.int64(1)}
+  b_sgn          : 0.013 0.527 0.576 0.595 0.611 0.640 0.713
+  b_std          : 0.482 0.505 0.559 0.572 0.626 0.765 0.854
+  min(b_sgn,b_std): 0.013 0.485 0.552 0.561 0.576 0.592 0.608
+  P(b_sgn < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 0/50 [0.000,0.071]
+  P(b_std < eps):  eps=0.3: 0/50 [0.000,0.071] eps=0.2: 0/50 [0.000,0.071] eps=0.1: 0/50 [0.000,0.071] eps=0.05: 0/50 [0.000,0.071] eps=0.01: 0/50 [0.000,0.071]
+  P(min   < eps):  eps=0.3: 2/50 [0.005,0.137] eps=0.2: 2/50 [0.005,0.137] eps=0.1: 2/50 [0.005,0.137] eps=0.05: 2/50 [0.005,0.137] eps=0.01: 0/50 [0.000,0.071]
+  exact zeros (b < 1e-8): sgn 0, std 0 (died: 0)
+  live neurons     : 6.000 6.000 7.000 7.000 8.000 8.000 10.000; mean #sgn-pure 1.10, #std-pure 4.96, #mixed 1.18 (delta=0.05); runs with a mixed neuron: 30; runs with 0 sgn-pure neurons: 3
+  ||theta||        : 10.381 10.381 10.485 10.536 10.584 10.678 11.169
+  loss L           : 0.012 0.012 0.012 0.012 0.012 0.012 0.014
+  gamma=margin/|th|^3: 5.001e-03 6.317e-03 7.287e-03 (min med max)
+  |grad| finish    : max 2.5e-09; flow-end |grad| max 1.2e-06; finish rel. move max 8.9e-03; max |db| flow->finish 6.3e-04
+  live-Hessian min eig: min -5.40e-11, #<=0: 8
+  purity delta=0.1 : mean #sgn 1.14, #std 5.94, #mixed 0.16; runs with 0 sgn-pure: 2, with 0 std-pure: 0; neuron impurity min(f_sgn,1-f_sgn): median 0.023, max 0.112
+
+# lambda trend per (m, tau): Spearman(log lam, b_sgn) over all runs; medians and P(b_sgn<0.3) per lam
+m=8 tau=1:  lam=0.01: med 0.625, min 0.000, #<0.3 7/50; lam=0.003: med 0.602, min 0.000, #<0.3 5/50; lam=0.001: med 0.601, min 0.000, #<0.3 3/50; lam=0.0003: med 0.597, min 0.000, #<0.3 3/50; lam=0.0001: med 0.594, min 0.000, #<0.3 2/50;  Spearman rho=0.299 (p=1.4e-06)
+m=8 tau=0.1:  lam=0.01: med 0.000, min 0.000, #<0.3 45/50; lam=0.003: med 0.564, min 0.000, #<0.3 13/50; lam=0.001: med 0.612, min 0.001, #<0.3 12/50; lam=0.0003: med 0.603, min 0.001, #<0.3 10/50; lam=0.0001: med 0.602, min 0.001, #<0.3 10/50;  Spearman rho=-0.400 (p=5.3e-11)
+m=18 tau=1:  lam=0.01: med 0.621, min 0.000, #<0.3 1/50; lam=0.003: med 0.583, min 0.548, #<0.3 0/50; lam=0.001: med 0.565, min 0.530, #<0.3 0/50; lam=0.0003: med 0.541, min 0.518, #<0.3 0/50; lam=0.0001: med 0.527, min 0.510, #<0.3 0/50;  Spearman rho=0.716 (p=1.3e-40)
+m=18 tau=0.1:  lam=0.01: med 0.000, min 0.000, #<0.3 35/50; lam=0.003: med 0.616, min 0.000, #<0.3 3/50; lam=0.001: med 0.602, min 0.005, #<0.3 2/50; lam=0.0003: med 0.598, min 0.012, #<0.3 2/50; lam=0.0001: med 0.595, min 0.013, #<0.3 2/50;  Spearman rho=-0.205 (p=0.0011)
+m=100 tau=1:  lam=0.01: med 0.635, min 0.605, #<0.3 0/100; lam=0.003: med 0.583, min 0.565, #<0.3 0/100; lam=0.001: med 0.554, min 0.537, #<0.3 0/100; lam=0.0003: med 0.536, min 0.518, #<0.3 0/100; lam=0.0001: med 0.523, min 0.515, #<0.3 0/100; lam=3e-05: med 0.513, min 0.509, #<0.3 0/100; lam=1e-05: med 0.506, min 0.503, #<0.3 0/100;  Spearman rho=0.927 (p=1.2e-299)
+m=100 tau=0.1:  lam=0.01: med 0.457, min 0.000, #<0.3 12/100; lam=0.003: med 0.610, min 0.570, #<0.3 0/100; lam=0.001: med 0.603, min 0.537, #<0.3 0/100; lam=0.0003: med 0.582, min 0.523, #<0.3 0/100; lam=0.0001: med 0.572, min 0.515, #<0.3 0/100; lam=3e-05: med 0.562, min 0.509, #<0.3 0/100; lam=1e-05: med 0.555, min 0.503, #<0.3 0/100;  Spearman rho=0.149 (p=7.3e-05)
+m=128 tau=1:  lam=0.01: med 0.631, min 0.605, #<0.3 0/50; lam=0.003: med 0.581, min 0.565, #<0.3 0/50; lam=0.001: med 0.554, min 0.537, #<0.3 0/50; lam=0.0003: med 0.536, min 0.523, #<0.3 0/50; lam=0.0001: med 0.523, min 0.515, #<0.3 0/50; lam=3e-05: med 0.513, min 0.509, #<0.3 0/50; lam=1e-05: med 0.506, min 0.503, #<0.3 0/50;  Spearman rho=0.923 (p=6.1e-146)
+m=128 tau=0.1:  lam=0.01: med 0.459, min 0.000, #<0.3 9/50; lam=0.003: med 0.602, min 0.570, #<0.3 0/50; lam=0.001: med 0.575, min 0.537, #<0.3 0/50; lam=0.0003: med 0.565, min 0.523, #<0.3 0/50; lam=0.0001: med 0.540, min 0.515, #<0.3 0/50; lam=3e-05: med 0.533, min 0.509, #<0.3 0/50; lam=1e-05: med 0.524, min 0.503, #<0.3 0/50;  Spearman rho=0.164 (p=0.0021)

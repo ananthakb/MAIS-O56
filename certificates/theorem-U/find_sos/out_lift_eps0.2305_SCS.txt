@@ -1,0 +1,6 @@
+residual before projection: 2.225019876789247e-05
+residual after projection: 1.3203721447146771e-14
+min eigenvalue of the projected Gram matrix (symmetric basis): 0.00012721102779259574
+eigenvalues of the span(x0,T0) block of Khat - eps0 I: [ 0.7695  3.8734  3.8734  3.8734  3.8734  3.8734 20.2892 20.2892]
+F: 4 x 516 x 210; float residual vs Khat - eps0 I: max entry 6.75e-14, sum of Frobenius norms 4.80e-12
+saved find_sos/sos_factors_eps0.2305.npz

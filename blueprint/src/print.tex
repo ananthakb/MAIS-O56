@@ -1,0 +1,21 @@
+% Printable version of the blueprint: `leanblueprint pdf` (needs xelatex).
+\documentclass[a4paper]{report}
+
+\usepackage{geometry}
+\usepackage{expl3}
+\usepackage{amssymb, amsthm, mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=magenta,citecolor=blue]{hyperref}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+
+\input{macros-common.tex}
+\input{macros-print.tex}
+
+\title{Conjecture 5.6 (O56) is false}
+\author{Blueprint of the Lean formalization}
+
+\sloppy
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content.tex}
+\end{document}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0001.html" title="Overview and trust base" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles/bt-theme.css" />
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Overview and trust base</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The problem statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<div class="bt-hero">
+  <div class="bt-hero-text">
+  <span class="bt-meta">MAIS-A5 Conjecture 5.6: a computer-assisted refutation, formalized in Lean 4 up to one certified finite computation</span>
+  <h1>Conjecture 5.6 (O56) is false</h1>
+  <p class="bt-lead">Conjecture 5.6 of the MAIS-A5 agenda says that training a quadratic network on S₃ selects both nontrivial classes {sgn, std} with probability tending to 1. It is false: an open set of initializations never learns sgn. Lean proves ¬O56 from SOSCert, a finite statement about the 169 samples of an explicit 210 × 210 matrix family; one fail-closed Arb computation establishes SOSCert. Every node is linked to the Lean declarations that state it, and edges are computed from the Lean code.</p>
+  <div class="bt-actions">
+    <a class="bt-button primary" href="dep_graph_document.html">Dependency graph</a>
+    <a class="bt-button" href="sect0001.html">Trust base</a>
+    <a class="bt-button" href="https://github.com/ananthakb/MAIS-O56/blob/main/proof/o56-refutation-proof.pdf" target="_blank" rel="noopener">Proof (PDF)</a>
+    <a class="bt-button" href="https://github.com/ananthakb/MAIS-O56/tree/main/notes/audits-2026-12-06" target="_blank" rel="noopener">Audits</a>
+    <a class="bt-button" href="https://github.com/ananthakb/MAIS-O56/tree/main" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+  </div>
+  <div class="bt-figs">
+    <div class="bt-fig dark"><span class="n">45</span><span class="l">results proved in Lean</span></div>
+    <div class="bt-fig"><span class="n">27</span><span class="l">definitions stated in Lean</span></div>
+    <div class="bt-fig"><span class="n">2</span><span class="l">results resting on the one Arb computation</span></div>
+    <div class="bt-fig"><span class="n">77</span><span class="l">nodes in the graph</span></div>
+  </div>
+</div>
+<div class="bt-section-head"><h2>Chapters</h2>
+<span class="bt-key"><span><i class="bt-cell proved"></i>proved</span><span><i class="bt-cell stated"></i>stated</span><span><i class="bt-cell informal"></i>not in Lean</span></span></div>
+<div class="bt-cards">
+<a class="bt-card c0" href="sect0001.html">
+  <span class="bt-meta">Overview</span>
+  <h2>Overview and trust base</h2>
+  <p>The claim, the one-line argument, what Lean checks, what Arb checks, the axioms and the audits.</p>
+  <span class="bt-count">Read this first</span>
+  <span class="bt-tally" aria-hidden="true"></span>
+</a>
+<a class="bt-card c1" href="sect0002.html">
+  <span class="bt-meta">MAIS05/Defs.lean, Agenda.lean</span>
+  <h2>The problem statement</h2>
+  <p>Parameters, logits, class weights, key sets, the selection law, and Conjecture 5.6 as the Lean proposition O56.</p>
+  <span class="bt-count">4 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell stated" title="Parameters and logits"></span><span class="bt-cell stated" title="Class weights and key sets"></span><span class="bt-cell stated" title="Training selections and the selection law"></span><span class="bt-cell stated" title="Conjecture 5.6, Lean form"></span></span>
+</a>
+<a class="bt-card c2" href="sect0003.html">
+  <span class="bt-meta">Proof §3–§4</span>
+  <h2>Margins and uniform capture</h2>
+  <p>The smoothed margin is monotone along rays (L2); a margin barrier captures an open set of initializations uniformly in λ (Theorem T) and refutes O56At.</p>
+  <span class="bt-count">6 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="L2: radial monotonicity of the smoothed margin"></span><span class="bt-cell proved" title="Theorem T: uniform capture"></span><span class="bt-cell proved" title="A barrier refutes O56At"></span><span class="bt-cell stated" title="Margins, normalized margin, smoothed margin"></span><span class="bt-cell stated" title="Margin barrier (W_ε)"></span><span class="bt-cell stated" title="The sign class"></span></span>
+</a>
+<a class="bt-card c3" href="sect0004.html">
+  <span class="bt-meta">Proof §5–§6</span>
+  <h2>The abstract second-order layer</h2>
+  <p>Finsler, Lemma 1, the exact cubic expansion, the one-sided Morse–Bott lemma and padding: a trap family refutes O56 at every larger width.</p>
+  <span class="bt-count">15 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="Finsler&#x27;s lemma, uniform version"></span><span class="bt-cell proved" title="Lemma 1: variance-penalty bound"></span><span class="bt-cell proved" title="Barrier from a strict maximum"></span><span class="bt-cell proved" title="Margins are cubic: exact expansion"></span><span class="bt-cell proved" title="Expansion of F_C with a uniform cubic remainder"></span><span class="bt-cell proved" title="Lemma 1 for margins"></span><span class="bt-cell proved" title="One-sided Morse–Bott lemma on a sphere"></span><span class="bt-cell proved" title="Second-order condition implies a strict maximum"></span><span class="bt-cell proved" title="R3: padding"></span><span class="bt-cell proved" title="A trap family refutes O56"></span><span class="bt-cell stated" title="Strict local maximum modulo a compact set"></span><span class="bt-cell stated" title="Linear and quadratic parts of the margins"></span><span class="bt-cell stated" title="Penalized Lagrangian and second variation"></span><span class="bt-cell stated" title="Padding map"></span><span class="bt-cell stated" title="Trap family"></span></span>
+</a>
+<a class="bt-card c4" href="sect0005.html">
+  <span class="bt-meta">Proof §5</span>
+  <h2>The S3 trap family</h2>
+  <p>The seven-parameter family Φ: ℝ⁷ → Θ₁₀ for S₃ (Prop. F, Lemma K, b_sgn = 0), and the second-order condition S3SOSC.</p>
+  <span class="bt-count">7 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="Prop. F: exact logits and margins"></span><span class="bt-cell proved" title="Lemma K: KKT with one multiplier"></span><span class="bt-cell proved" title="The trap ignores sgn"></span><span class="bt-cell proved" title="Regularity and compactness"></span><span class="bt-cell proved" title="The second-order condition refutes O56"></span><span class="bt-cell stated" title="The representation, κ, the family Φ, the active set"></span><span class="bt-cell stated" title="The trap family, given the second-order condition"></span></span>
+</a>
+<a class="bt-card c5" href="sect0006.html">
+  <span class="bt-meta">Proof §6.6</span>
+  <h2>The bridge to normal-space positivity</h2>
+  <p>K_C Φ = −2Φ, so positivity on the normal spaces (S3SOSCN) suffices.</p>
+  <span class="bt-count">5 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="K_CΦ=-2Φ: the radial direction"></span><span class="bt-cell proved" title="A constant-norm family is tangent to its sphere"></span><span class="bt-cell proved" title="Bridge: normal-space positivity gives the TrapFamily form"></span><span class="bt-cell proved" title="Normal-space positivity refutes O56"></span><span class="bt-cell stated" title="Normal-space positivity S3SOSCN"></span></span>
+</a>
+<a class="bt-card c6" href="sect0007.html">
+  <span class="bt-meta">Proof §6.2–6.3</span>
+  <h2>The extended pair model and Prop. R</h2>
+  <p>The extended pair model, pair rotations, frame maps and Prop. R: S3SOSCN on 𝕋⁷ follows from ExtPos on a fixed normal space, for all frame angles.</p>
+  <span class="bt-count">14 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="Exact cubic expansion of the extended margins"></span><span class="bt-cell proved" title="Pair rotations are exact symmetries"></span><span class="bt-cell proved" title="Frame maps compose and commute with pair rotations"></span><span class="bt-cell proved" title="The slice ε=0 is the true model"></span><span class="bt-cell proved" title="Convention check: the family in the extended model"></span><span class="bt-cell proved" title="Transport of the normal space"></span><span class="bt-cell proved" title="Prop. R: the reduction T⁷toT²"></span><span class="bt-cell proved" title="Trigonometric structure of the frame map"></span><span class="bt-cell stated" title="The extended pair model"></span><span class="bt-cell stated" title="Extended second variation"></span><span class="bt-cell stated" title="Pair rotations"></span><span class="bt-cell stated" title="The frame map L(α,β)"></span><span class="bt-cell stated" title="Base point, tangent vectors and the fixed normal space"></span><span class="bt-cell stated" title="The extended-model statement ExtPos"></span></span>
+</a>
+<a class="bt-card c7" href="sect0008.html">
+  <span class="bt-meta">Proof §6.4</span>
+  <h2>Trigonometric polynomials, DFT and SOS</h2>
+  <p>Exact sampling of trigonometric polynomials by the 13 × 13 DFT, and the sum-of-Hermitian-squares bound.</p>
+  <span class="bt-count">11 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="Closure properties"></span><span class="bt-cell proved" title="Orthogonality of roots of unity"></span><span class="bt-cell proved" title="Exact sampling"></span><span class="bt-cell proved" title="Algebraic SOS identity"></span><span class="bt-cell proved" title="SOS bound"></span><span class="bt-cell proved" title="Fourier decomposition"></span><span class="bt-cell proved" title="Uniform bound from finitely many samples"></span><span class="bt-cell stated" title="Two-variable trigonometric polynomials"></span><span class="bt-cell stated" title="Sample points and the 2-D DFT"></span><span class="bt-cell stated" title="SOS data"></span><span class="bt-cell stated" title="Affine and off-affine Fourier coefficients"></span></span>
+</a>
+<a class="bt-card c8" href="sect0009.html">
+  <span class="bt-meta">Proof §6.3–6.5</span>
+  <h2>The certified matrix family and the finite hypothesis</h2>
+  <p>The explicit matrix family Kfam, Prop. F′, the finite hypothesis SOSCert, and the one certified computation that establishes it; older cross-checks.</p>
+  <span class="bt-count">13 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="The frame map has degree one"></span><span class="bt-cell proved" title="Degrees of the margin terms"></span><span class="bt-cell proved" title="Prop. F&#x27;: exact Fourier structure"></span><span class="bt-cell proved" title="Kfam on the normal space"></span><span class="bt-cell proved" title="From the SOS data to ExtPos"></span><span class="bt-cell proved" title="0&lt;μ₀≤1/2"></span><span class="bt-cell proved" title="SOSCert gives normal-space positivity"></span><span class="bt-cell stated" title="The certified matrix family Kfam"></span><span class="bt-cell stated" title="The finite hypothesis SOSCert"></span><span class="bt-cell stated" title="SOSCert holds (certified computation)"></span><span class="bt-cell informal" title="Certificate U, paper form (cross-check, not used)"></span><span class="bt-cell informal" title="Certificate U, Gershgorin form (cross-check, not used)"></span><span class="bt-cell informal" title="Certificate A: Theorem A at p=0 (cross-check, not used)"></span></span>
+</a>
+<a class="bt-card c9" href="sect0010.html">
+  <span class="bt-meta">Proof §7</span>
+  <h2>Main theorem</h2>
+  <p>SOSCert ⟹ ¬O56 in Lean, and the main theorem: Lean plus the certified computation.</p>
+  <span class="bt-count">2 nodes</span>
+  <span class="bt-tally" aria-hidden="true"><span class="bt-cell proved" title="SOSCert refutes O56 (Lean)"></span><span class="bt-cell stated" title="Conjecture 5.6 is false"></span></span>
+</a>
+</div>
+<p class="bt-source">Built from <code>blueprint/src/content.tex</code> at commit
+<a href="https://github.com/ananthakb/MAIS-O56/tree/main" target="_blank" rel="noopener"><code>38c2e81</code></a>.
+Every <code>\lean{…}</code> name is checked by <code>checkdecls</code>.</p></div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0001.html" title="Overview and trust base"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

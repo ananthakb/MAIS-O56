@@ -1,0 +1,4 @@
+eps0 = 0.2305, monomials [(0, 0), (0, 1), (1, 0), (1, 1)], d = 102, Gram size 408 complex, blocks [36, 44, 36, 36, 44, 44, 44, 44, 44, 36]
+  cvxpy compile time 0.1s, solver time 9.5s
+solver SCS: status optimal, value 0.0007083929674644789, time 9.7s
+t = 0.0007083929674644789, delta = None, min eig of blocks = -4.150e-05, max abs residual = 2.23e-05

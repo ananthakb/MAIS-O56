@@ -1,0 +1,17 @@
+.lake/
+__pycache__/
+runs/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+# blueprint build intermediates (regenerate with scripts/build-blueprint.sh; see docs/BLUEPRINT.md)
+blueprint/deps.jsonl
+blueprint/decl_locations.tsv
+blueprint/src/*.paux
+blueprint/print/
