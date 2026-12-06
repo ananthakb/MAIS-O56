@@ -51,7 +51,8 @@
 
 \title{Conjecture 5.6 of MAIS-A5 is false: the proof\\
 \large a $\lambda$-uniform margin trap for quadratic networks on $S_3$}
-\author{MAIS-O56 project (AI-written; see ``Nature of the proof'')}
+\author{Anantha Krishna B\\ \small Department of Mathematics, Indian Institute of Science, Bengaluru, India\\
+\small\texttt{ananthakb@iisc.ac.in}\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Who did what'' before the references.}}
 \date{Write-up of 6 December 2026}
 
 \begin{document}
@@ -1466,6 +1467,44 @@ Paths relative to the repository root.
 \end{itemize}
 
 %======================================================================
+
+\section*{Who did what}
+\addcontentsline{toc}{section}{Who did what}
+\begin{itemize}
+\item \emph{Anantha Krishna B} (Department of Mathematics, IISc) chose the problem, the refutation of Conjecture~5.6
+  of~\cite{A5}, and directed the project throughout. He set its goals and standards:
+  \begin{itemize}
+  \item simplify and abstract the proof;
+  \item reduce the reliance on computer code;
+  \item formalize every mathematical step in Lean~4, with no \texttt{sorry} and no added axioms;
+  \item check every citation against its primary source;
+  \item ask what the result means for general groups and for the MAIS program;
+  \item write the paper for the Math for AI Safety audience.
+  \end{itemize}
+  He supplied reference material, decided the scope and form of the public release, commissioned the independent
+  reviews, and is responsible for the content of this paper.
+\item \emph{Claude} (Anthropic), working under his direction, produced:
+  \begin{itemize}
+  \item the mathematical content: the capture theorem, the trap construction, the second-order theory and the
+    certificate design;
+  \item the Lean~4 formalization;
+  \item the interval-arithmetic certificates, including the semidefinite search for the factor $Y$, which is not
+    part of the trust base;
+  \item the numerical experiments;
+  \item the text, figures and blueprint.
+  \end{itemize}
+  Claude also ran internal reviews by separate instances: a mathematical referee report, audits of the Lean
+  statements and of the certificates, and the citation check.
+\item \emph{Verification} does not rest on either author's word. Lean~4/Mathlib checks every mathematical step of the
+  main theorem from one finite inequality, and that inequality is checked in Arb ball arithmetic by a program that
+  rebuilds the matrices from the Lean definitions (Section~\ref{sec:lean}). Results outside this chain are labelled
+  pen and paper or numerical evidence.
+\end{itemize}
+
+
+\subsection*{Acknowledgments}
+We thank OpenMathModel (\url{https://www.openmathmodel.org/}) for providing access to open-source models.
+
 \begin{thebibliography}{99}
 \bibitem[A5]{A5} MAIS-A5 (Math for AI Safety, agenda A5), \emph{Which irreducible representations
   does training select? A companion to the open problem ``Representation theory of learned

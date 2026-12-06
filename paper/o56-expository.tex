@@ -81,9 +81,10 @@
 representation:\\ uniform margin traps for quadratic networks on finite groups\\ and a counterexample to
 Conjecture~5.6 of MAIS-A5}
 
-\author{MAIS-O56 project}
-\address{AI-written expository research document. The verification status of every result is stated
-where the result appears and summarized in Table~\ref{tab:glance} and Appendix~\ref{app:lean}.}
+\author{Anantha Krishna B}
+\address{Department of Mathematics, Indian Institute of Science, Bengaluru, India}
+\email{ananthakb@iisc.ac.in}
+\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Who did what'' before the references.}
 \date{6 December 2026}
 
 \begin{abstract}
@@ -2824,6 +2825,44 @@ use the $p$-dependent, aliased constraints, and the statement is genuinely a two
 \end{observation}
 
 
+
+\section*{Who did what}
+\addcontentsline{toc}{section}{Who did what}
+\begin{itemize}
+\item \emph{Anantha Krishna B} (Department of Mathematics, IISc) chose the problem, the refutation of Conjecture~5.6
+  of~\cite{A5}, and directed the project throughout. He set its goals and standards:
+  \begin{itemize}
+  \item simplify and abstract the proof;
+  \item reduce the reliance on computer code;
+  \item formalize every mathematical step in Lean~4, with no \texttt{sorry} and no added axioms;
+  \item check every citation against its primary source;
+  \item ask what the result means for general groups and for the MAIS program;
+  \item write the paper for the Math for AI Safety audience.
+  \end{itemize}
+  He supplied reference material, decided the scope and form of the public release, commissioned the independent
+  reviews, and is responsible for the content of this paper.
+\item \emph{Claude} (Anthropic), working under his direction, produced:
+  \begin{itemize}
+  \item the mathematical content: the capture theorem, the trap construction, the second-order theory and the
+    certificate design;
+  \item the Lean~4 formalization;
+  \item the interval-arithmetic certificates, including the semidefinite search for the factor $Y$, which is not
+    part of the trust base;
+  \item the numerical experiments;
+  \item the text, figures and blueprint.
+  \end{itemize}
+  Claude also ran internal reviews by separate instances: a mathematical referee report, audits of the Lean
+  statements and of the certificates, and the citation check.
+\item \emph{Verification} does not rest on either author's word. Lean~4/Mathlib checks every mathematical step of the
+  main theorem from one finite inequality, and that inequality is checked in Arb ball arithmetic by a program that
+  rebuilds the matrices from the Lean definitions (Appendix~\ref{app:lean}). Results outside this chain are labelled
+  pen and paper or numerical evidence.
+\end{itemize}
+
+
+\subsection*{Acknowledgments}
+We thank OpenMathModel (\url{https://www.openmathmodel.org/}) for providing access to open-source models.
+
 \begin{thebibliography}{99}
 \bibitem[A5]{A5} Claude Fable 5, audited by GPT 5.6 Sol, \emph{Which irreducible representations does training
   select? A companion to the open problem ``Representation theory of learned circuits''}, MAIS agenda A5, July 2026.
@@ -2886,7 +2925,7 @@ use the $p$-dependent, aliased constraints, and the statement is genuinely a two
   maximization and simplicity bias}, NeurIPS 2021, arXiv:2110.13905 v2.
 \bibitem[MEOZK24]{MEOZK24} D.~Morwani, B.~L.~Edelman, C.-A.~Oncescu, R.~Zhao, S.~Kakade, \emph{Feature emergence via
   margin maximization: case studies in algebraic tasks}, arXiv:2311.07568 v2 (ICLR 2024).
-\bibitem[O56P]{O56proof} MAIS-O56 project, \emph{Conjecture 5.6 of MAIS-A5 is false: the proof},
+\bibitem[O56P]{O56proof} A.~K.~B, \emph{Conjecture 5.6 of MAIS-A5 is false: the proof},
   companion write-up specific to $S_3$, \texttt{paper/companion/o56-refutation-proof.tex} in \url{https://github.com/ananthakb/MAIS-O56}
   (6 December 2026).
 \bibitem[PT07]{PT07} I.~P\'olik, T.~Terlaky, \emph{A survey of the S-lemma}, SIAM Rev.\ 49 (2007) 371--418.
