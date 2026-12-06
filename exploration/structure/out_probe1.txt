@@ -1,0 +1,7 @@
+min 0.230945855 max 0.365153
+argmin (s,t)/pi: [(np.float64(0.0), np.float64(0.0)), (np.float64(0.0), np.float64(1.0)), (np.float64(1.0), np.float64(0.0)), (np.float64(1.0), np.float64(1.0))]
+lam(conj z1, conj z2) - lam: 4.3576253716537394e-14  conj z1 only: 0.09677444586111411  conj z2 only: 0.09677444586110173
+concavity in cos(s) at fixed t: violations 1496 / 2520
+z=[1 1] lowest eigenvalues (mult): [(np.float64(0.230946), 2), (np.float64(0.511726), 1), (np.float64(0.524701), 2), (np.float64(0.524783), 2), (np.float64(0.539184), 1), (np.float64(0.649289), 2), (np.float64(0.684413), 2), (np.float64(1.000788), 2)]
+z=[-1  1] lowest eigenvalues (mult): [(np.float64(0.230946), 2), (np.float64(0.511726), 1), (np.float64(0.524701), 2), (np.float64(0.524783), 2), (np.float64(0.539184), 1), (np.float64(0.649289), 2), (np.float64(0.684413), 2), (np.float64(1.000788), 2)]
+z=[ 0.76+0.64j -0.32+0.95j] lowest eigenvalues (mult): [(np.float64(0.232336), 2), (np.float64(0.511726), 1), (np.float64(0.519043), 2), (np.float64(0.524701), 2), (np.float64(0.539184), 1), (np.float64(0.651401), 2), (np.float64(0.683148), 2), (np.float64(1.004307), 2)]

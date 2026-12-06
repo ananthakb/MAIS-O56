@@ -3,7 +3,7 @@
     L(theta) = |G|^-2 sum_{a,b} [ logsumexp_c f(a,b)(c) - f(a,b)(ab) ] + lam * ||theta||^2   (no 1/2)
     f(a,b)(c) = sum_i (u_i(a) + v_i(b))^2 w_i(c).
 
-Layout (same as research/numerics/phase5-certify/model.py): theta flat of length 3*m*n,
+Layout (same as numerics/phase5-certify/model.py): theta flat of length 3*m*n,
 index (i, t, g) -> i*3n + t*n + g, t = 0 (u), 1 (v), 2 (w).  Group S3 with the element order and
 multiplication (ab)(x) = a(b(x)) of phase5-certify/model.py.
 """

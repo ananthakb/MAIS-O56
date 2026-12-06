@@ -1,11 +1,12 @@
 # Phase 8, `o56-numerics`: gradient-flow endpoints for O56 (S₃, x², Euclidean decay, λ → 0)
 
-Evidence only, never proof. Written by the Phase 8 `o56-numerics` worker, 2026-12-05.
-Note: `research/literature/notes/P8-o56-numerics.md`. Graph fragment:
-`research/graph/fragments/phase8-o56-numerics.jsonl`.
+Evidence only, never proof. Written by the Phase 8 `o56-numerics` worker, 2026-12-05. (The project's internal
+research note and graph fragment for this phase are not part of this repository; the data, scripts and summaries
+below are complete.)
 
-Requirements: `numpy` 2.5.3, `scipy` 1.18.1 (Python 3.13). `check_grad.py` also imports
-`../phase5-certify/model.py`, which needs `python-flint`. Run everything from this folder with `python3 -I`.
+Requirements: `numpy` 2.5.3, `scipy` 1.18.1 (Python 3.13). `check_grad.py` also imports the
+independent implementation `../phase5-certify/model.py` (included), which needs `python-flint`; it fails with a
+nonzero exit status if that comparison cannot run. Run everything from this folder with `python3 -I`.
 Hardware: 4 cores, 15 GB; every script uses at most 4 worker processes with BLAS threads set to 1.
 
 ## Setting (exactly MAIS-A5 `def:arch`, `def:ensemble`)
@@ -41,8 +42,11 @@ Hardware: 4 cores, 15 GB; every script uses at most 4 worker processes with BLAS
 * **Finish.** After each chunk, L-BFGS-B (gtol 1e-12, ftol 1e-16, maxcor 30) from the flow point. The finish
   is accepted (`resolved`) if it stays in the same basin: relative move `< 1e-2`, `|Δb_sgn|, |Δb_std| < 1e-3`,
   the same number of live neurons. Otherwise the flow continues. A run that reaches K = 800 without acceptance
-  is `unresolved`; its finish values are still recorded (in every unresolved run so far `|Δb| < 5e-4` and
-  the live count matched; only the move test failed, through near-flat directions, see the note).
+  is `unresolved`; its finish values are still recorded. In all 52 unresolved runs of the archive the live-neuron count of the
+  finish matched the flow endpoint; in 50 of them `|Δb_sgn|, |Δb_std| < 5e-4` and only the move test failed. Two
+  runs differ more: `cell_m128_tau1_lam0.0003.jsonl` line 48 (seed 29: `|Δb_sgn| = 0.0211`, `|Δb_std| = 0.0145`,
+  relative move 0.360) and `cell_m128_tau1_lam0.01.jsonl` line 50 (seed 46: `|Δb_sgn| = 0.0016`, `|Δb_std| = 0.0057`,
+  relative move 0.209). The largest class-weight change over all unresolved runs is 0.0211.
 * **Recorded:** b_sgn, b_std (flow end and finish); died; live neurons (`‖θ_i‖ > 1e-3 · max_j ‖θ_j‖`);
   per live neuron its norm and sgn fraction `f_sgn = ‖Π_sgn θ_i°‖² / E_i`; counts of sgn-pure / std-pure /
   mixed neurons at δ = 0.05 (and δ = 0.1 in `analyze.py`); loss; ‖θ‖; normalized margin
@@ -53,7 +57,7 @@ Hardware: 4 cores, 15 GB; every script uses at most 4 worker processes with BLAS
 
 `results/summary.txt` (full per-cell table), `results/summary_table.md` (`python3 -I analyze.py --md`),
 `results/audit_*.txt`, `results/continuation_*.txt`,
-`results/grid.log`, `results/extra.log`. The interpretation, tables and audit are in the note.
+`results/grid.log`, `results/extra.log`.
 Runtimes: grid runs median 2.8 s, max 168 s (5.95 core-hours for 3100 runs); a 50-seed cell takes 0.3–5 min
 on 4 cores. Audits: 2–9 min per seed (the t = 1600/λ pure flow dominates). Continuation: several minutes per
 seed (flows of length 20/λ down to λ = 1e-12).

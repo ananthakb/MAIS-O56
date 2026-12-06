@@ -1,6 +1,6 @@
 """PRIMARY certificate for Theorem U: a sum-of-squares identity checked in arb ball arithmetic (python-flint).
 
-Mathematics (proof/o56-refutation-proof.tex, Section 6, Theorem U and Certificate U):
+Mathematics (paper/companion/o56-refutation-proof.tex, Section 6, Theorem U and Certificate U):
   K_ext(alpha, beta) := H~ + c G~(alpha, beta) on N~ = span(x0, T0)^perp in E = R^210 (Props. R and F').  If
   lambda_min(K_ext(a,b)|N~) >= m > 0 for all (a,b), then lambda_min(K_C(p)|N_p) >= m for every p in T^7,
   with C = 2 mu0 / c  (Prop. R).

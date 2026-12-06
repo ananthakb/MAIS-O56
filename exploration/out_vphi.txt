@@ -1,0 +1,9 @@
+H block structure wrt ker Gbar / range Gbar: |H_{K0,R0}| = 5.29e+00
+spectrum H on K0 (unique, 4dp): [1.1281 1.6    2.     3.7542 4.    ]
+spectrum H on R0 (unique, 4dp): [-2.     -1.8998 -1.6804  0.      0.0368  0.8975  1.4193  2.      3.1829
+  3.5613  4.    ]
+(a,b)=(0.0,0.0): H on V(phi): min 0.6852 max 3.6385 ; |H(K0,V)| = 2.13e+00 ; V inside range Gbar: 2.7e-14
+(a,b)=(0.7,2.1): H on V(phi): min 0.8099 max 3.6667 ; |H(K0,V)| = 2.15e+00 ; V inside range Gbar: 2.7e-14
+(a,b)=(1.9,0.4): H on V(phi): min 0.6880 max 3.6389 ; |H(K0,V)| = 2.13e+00 ; V inside range Gbar: 2.7e-14
+(a,b)=(2.6,2.6): H on V(phi): min 0.6434 max 3.6340 ; |H(K0,V)| = 2.16e+00 ; V inside range Gbar: 2.6e-14
+principal angles V(0) vs V(other) (deg, max): [np.float64(86.4), np.float64(60.0), np.float64(85.0)]

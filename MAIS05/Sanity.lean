@@ -25,7 +25,7 @@ omit [Group G] [Fintype G] in
     logit σ (0 : Param G m) a b c = 0 := by
   simp [logit, w]
 
-/-- The loss at the origin is `log |G|` (MAIS-A5 §4: `L_λ(θ) = log|G| + λ‖θ‖² + O(‖θ‖³)`). -/
+/-- The loss at the origin is `log |G|` (MAIS-A5 §5: `L_λ(θ) = log|G| + λ‖θ‖² + O(‖θ‖³)`). -/
 lemma loss_zero (σ : Activation) (m : ℕ) (lam : ℝ) :
     loss G σ m lam 0 = Real.log (Fintype.card G) := by
   have hG : (Fintype.card G : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero

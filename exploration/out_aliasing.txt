@@ -1,0 +1,8 @@
+Fourier support (m, n, |coef|): [(-3, -3, np.float64(7.071)), (-3, 0, np.float64(7.616)), (-3, 3, np.float64(7.071)), (0, -3, np.float64(7.616)), (0, 0, np.float64(40.577)), (0, 3, np.float64(7.616)), (3, -3, np.float64(7.071)), (3, 0, np.float64(7.616)), (3, 3, np.float64(7.071))]
+c=    10  lam_min(H + c Gbar)=1.0324   lam_min(H + c G_low)=-32.1479
+c=    30  lam_min(H + c Gbar)=1.0940   lam_min(H + c G_low)=-100.4438
+c=   100  lam_min(H + c Gbar)=1.1176   lam_min(H + c G_low)=-339.4792
+c=   300  lam_min(H + c Gbar)=1.1246   lam_min(H + c G_low)=-1022.4376
+c=  1000  lam_min(H + c Gbar)=1.1271   lam_min(H + c G_low)=-3412.7920
+c= 10000  lam_min(H + c Gbar)=1.1280   lam_min(H + c G_low)=-34145.9200
+check: min over grid of lam_min(H + 200 Gt) = 0.3714

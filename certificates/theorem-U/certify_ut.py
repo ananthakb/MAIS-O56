@@ -3,7 +3,7 @@
 The primary certificate is certify_ut_sos.py (sum-of-squares identity, bound 0.2304...); this script is kept for
 cross-checking.  Both share step (1) through ucoeffs.py.
 
-Mathematics (proof/o56-refutation-proof.tex, Theorem U):
+Mathematics (paper/companion/o56-refutation-proof.tex, Theorem U):
   K_ext(alpha, beta) := H~ + c G~(alpha, beta) on N~ = span(x0, T0)^perp in E = R^210, with
     H~ = 2I - Hess F^(x0),  G~(a,b) = L(a,b)^T J_ext(a,b)^T J_ext(a,b) L(a,b)  (centred active margins, frame-pulled back).
   If lambda_min(K_ext(a,b)|N~) >= m > 0 for all (a,b), then for every p in T^7 the true K_C(p) = H + (2/C) G

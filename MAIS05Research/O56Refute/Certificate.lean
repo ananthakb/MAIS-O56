@@ -6,7 +6,7 @@ public import MAIS05Research.O56Refute.FourierSOS
 /-!
 # O56 refutation, part 13: the certified matrix family and the final finite hypothesis
 
-`proof/o56-refutation-proof.tex` §6.3–6.5 (Prop. F′, Certificate U). This file closes the last
+`paper/companion/o56-refutation-proof.tex` §6.3–6.5 (Prop. F′, Certificate U). This file closes the last
 pen-and-paper gap: the hypothesis of the refutation becomes a **finite arithmetic statement** about
 explicitly defined matrices.
 

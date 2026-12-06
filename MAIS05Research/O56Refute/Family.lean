@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.Expansion
 /-!
 # O56 refutation, part 8: the concrete trap family `𝓜 = Φ(ℝ⁷)` (Prop. F and Lemma K)
 
-`proof/o56-refutation-proof.tex` §5. For `p = (α, β, t₀, …, t₄) ∈ ℝ⁷` the width-10 parameter
+`paper/companion/o56-refutation-proof.tex` §5. For `p = (α, β, t₀, …, t₄) ∈ ℝ⁷` the width-10 parameter
 `Φ(p) = fam p` has, for the pair `(j, s)` (neuron `i`, `j = i / 2`, `s = i % 2`),
 `u(a) = κ p_jᵀρ(a)q`, `v(b) = κ qᵀρ(b)r_j`, `w(c) = κ p_jᵀρ(c)r_j`, with `κ = 5^{-1/3}`,
 `p_j = e(α + jπ/5)`, `r_j = e(β + 3jπ/5)`, `q = e(t_j + sπ/2)`, `e(x) = (cos x, sin x)`, and `ρ` the

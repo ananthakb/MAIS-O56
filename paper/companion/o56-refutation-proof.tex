@@ -52,7 +52,7 @@
 \title{Conjecture 5.6 of MAIS-A5 is false: the proof\\
 \large a $\lambda$-uniform margin trap for quadratic networks on $S_3$}
 \author{Anantha Krishna B\\ \small Department of Mathematics, Indian Institute of Science, Bengaluru, India\\
-\small\texttt{ananthakb@iisc.ac.in}\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Who did what'' before the references.}}
+\small\texttt{ananthakb@iisc.ac.in}\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Use of AI'' before the references.}}
 \date{Write-up of 6 December 2026}
 
 \begin{document}
@@ -109,9 +109,7 @@ computer-assisted: Lean checks every mathematical step, and Arb checks one finit
 but is used neither by the proof of Theorem~\ref{thm:main} nor by the Lean theorem. Three independent
 audits (a mathematical referee report, an audit of the Lean statements and an audit of the SOS
 certificate, 6 December 2026) verified the result; the issues they raised are fixed in this
-version. An earlier version of this write-up was externally reviewed by AI agents (see branch
-\texttt{o56-refutation-review} of the repository). All results are labelled \textbf{Own} (this
-research program) unless credited.
+version. Results not attributed to a cited source are new in this work.
 
 \tableofcontents
 
@@ -291,9 +289,9 @@ cross term survives. For $\sgn$, $\psi_\sgn(a,b,c)=\sgn(a)\sgn(b)\sgn(c)$. For $
 $\mathcal T=\tr\left((\sum_a u(a)\rho(a))(\sum_b v(b)\rho(b))(\sum_c w(c)\rho(c))^{\top}\right)
 =27\tr(A(u)A(v)A(w)^\top)$.
 \end{proof}
-Credit: ``We use Schur orthogonality (Serre, \S2.2--2.3) in the form of character templates
+We use Schur orthogonality (Serre, \S2.2--2.3) in the form of character templates
 $\chi_\rho(abc^{-1})$, as in Chughtai et al.\ 2023 (\S4, App.~D), Morwani et al.\ 2024 (Lemmas
-16--18) and He et al.\ 2026 (Lemma B.3)''~\cite{Serre,CCN23,MEOZK24,HWZCY26}.
+16--18) and He et al.\ 2026 (Lemma B.3)~\cite{Serre,CCN23,MEOZK24,HWZCY26}.
 
 \subsection{Quantifier conventions}\label{sec:quant}
 \begin{itemize}
@@ -367,10 +365,10 @@ $x\mapsto e^x-1$ on $[0,\log2]$, $Z\le\Lsum/\log2\le2\Lsum$, and
 $\Lsum\le\sum_{ab}E_{ab}\le180e^{-\qmin}$, so $Z\le360e^{-\qmin}$.
 \end{proof}
 
-\begin{remark}[Credit]
-``L2 is the radial inequality $\nu\ge(g/g')L$ of Lyu--Li (2020, Lemma B.5; for cross-entropy,
+\begin{remark}[Related results]
+L2 is the radial inequality $\nu\ge(g/g')L$ of Lyu--Li (2020, Lemma B.5; for cross-entropy,
 App.~G, proof of Lemma G.2), stated there along trajectories after $L<\log2$; we prove it at every
-$\theta$, by a different argument''~\cite{LyuLi20}. The Lean proof (\texttt{radial\_mono})
+$\theta$, by a different argument~\cite{LyuLi20}. The Lean proof (\texttt{radial\_mono})
 replaces the expansion over $J$ by a closure property of pairs $(v,d)$ with $v\ge0$,
 $d\le v\log v$ under sums and products.
 \end{remark}
@@ -533,16 +531,16 @@ any $\eps_0$, the set $(0,\min(\eps_0,\eps_1))$ of failures has positive measure
 \end{itemize}
 \end{remark}
 
-\begin{remark}[Credit]
-``Phase 1 is Lyu--Li's radial/tangential decomposition (Lemma 5.1), using that weight decay is
+\begin{remark}[Related results]
+Phase 1 is Lyu--Li's radial/tangential decomposition (Lemma 5.1), using that weight decay is
 radial. The $\lambda=0$ analogue of capture near a local-max-margin direction is
 Lyu--Li--Wang--Arora (2021, Thm 5.6). For small $\lambda>0$, Lyu et al.\ (2024, Thm 3.5, Lemma
-C.11) obtain KKT directions by a similar $L_\lambda$-sandwich, without a capture statement''
-\cite{LyuLi20,LLWA21,LJLDLH24}. ``In regression with a bounded unregularized flow,
+C.11) obtain KKT directions by a similar $L_\lambda$-sandwich, without a capture statement
+\cite{LyuLi20,LLWA21,LJLDLH24}. In regression with a bounded unregularized flow,
 Boursier--Pesme--Dragomir (2025, arXiv 2505.20172 v2, Props.~1--4) show that the $\lambda\to0$
 limit of the regularized flow from a fixed initialization is the unregularized limit followed by
 Riemannian norm minimization. They exclude classification, where the critical set lies at
-infinity; Theorem T concerns that case''~\cite{BPD25}.
+infinity; Theorem T concerns that case~\cite{BPD25}.
 \end{remark}
 
 %======================================================================
@@ -602,22 +600,22 @@ $\tr(R_\alpha AR_t^\top\,R_tBR_\beta^\top\,(R_\alpha CR_\beta^\top)^\top)=\tr(AB
 parts are fixed (Lemma~\ref{lem:Kkt} below writes $F$ through the templates). Individual margins
 are \emph{not} $L_p$-invariant.
 
-\begin{remark}[Credit and provenance]
-``The neurons of $d$ are single-irrep, rank-one, balanced neurons, the class that maximizes the
+\begin{remark}[Related constructions]
+The neurons of $d$ are single-irrep, rank-one, balanced neurons, the class that maximizes the
 single-neuron margin in Morwani et al.\ [MEOZK24, Lemma 18]; their Lemma 20 realizes the std
 character with $2d^3=16$ neurons in $\pm$ pairs. Our $d$ uses 10 neurons: the cross term is a
 10-term nuclear (not diagonal-SVD, cf.\ Derksen [Thm 1.9]) decomposition of $2\times2$ matrix
 multiplication indexed by a regular simplex of rank-one matrices, and the square terms cancel
-across the frame rather than within pairs''~\cite{MEOZK24,Derksen}. ``The $O(2)^3$ action is the
+across the frame rather than within pairs~\cite{MEOZK24,Derksen}. The $O(2)^3$ action is the
 orthogonal part of the isotropy group of the matrix-multiplication tensor (de Groote 1978; see
 Chiantini et al.\ 2016, Prop.~4.1, and Burichenko 2014); as there, a continuous symmetry produces
-positive-dimensional families of optimal decompositions (Chiantini et al., \S3)''
-\cite{deGroote,CILO,Burichenko}. ``The hidden rotation of a pair is the familiar invariance of
+positive-dimensional families of optimal decompositions (Chiantini et al., \S3)
+\cite{deGroote,CILO,Burichenko}. The hidden rotation of a pair is the familiar invariance of
 quadratic networks, whose output depends only on $\sum_ia_iw_iw_i^\top$ (e.g.\ Sarao Mannelli et
-al.\ 2020, \S2; Dong--Cheng 2026, \S5.5), here with equal output vectors''~\cite{SMVZ,DongCheng}.
+al.\ 2020, \S2; Dong--Cheng 2026, \S5.5), here with equal output vectors~\cite{SMVZ,DongCheng}.
 The construction of $d$, its use of the pair rotation to cancel the square terms across a tight
-frame, and its local-maximum status are \textbf{Own}; within the scope of our literature search
-no source constructs them.
+frame, and its local-maximum status are, as far as we know, new: our literature search found no source
+constructing them.
 \end{remark}
 
 \subsection{KKT along the family with one multiplier}
@@ -672,9 +670,9 @@ neighbourhood of $\varphi$; then $\gb(\theta)\le\max(\gb(c),0)N^{3/2}+C_sR^3\le\
 $\le\gb(\varphi)-R^2(\gb(\varphi)-C_sR)<\gb(\varphi)$ for $0<R<\gb(\varphi)/C_s$, while for $R=0$ we
 are in $S_{n}$.
 \end{proof}
-Credit: ``Contrast with Vardi--Shamir--Srebro (2022, Thms 3.2, 4.1), where a zero neuron makes a
-ReLU KKT direction non-optimal; for $x^2$ the gain is cubic and the cost quadratic''~\cite{VSS22}.
-R3 is \textbf{Own}, not found in the literature within the scope of our search.
+Contrast with Vardi--Shamir--Srebro (2022, Thms 3.2, 4.1), where a zero neuron makes a
+ReLU KKT direction non-optimal; for $x^2$ the gain is cubic and the cost quadratic~\cite{VSS22}.
+We did not find Lemma R3 in the literature.
 
 \subsection{Theorem A at \texorpdfstring{$d$}{d}}
 Let $S=\{\theta\in\Th_{10}:\nrm\theta=\nrm d\}$. Fix $C\in(0,\frac{1}{2}]$ and put
@@ -759,10 +757,9 @@ Certificate~\ref{cert:A}) and $\qmin(d)=1$,
 $|\mu|\qmin(\theta_S)\le F_C(\theta_S)\le|\mu|$, so $\gb(\theta)=\qmin(\theta_S)/\nrm d^3\le\gamma^*$;
 equality forces $F_C(\theta_S)=|\mu|$, i.e.\ $\theta_S\in\cM_{\mathrm{loc}}$.
 \end{proof}
-Credit: ``Positivity of $H+(2/C)G$ is the Finsler-lemma form of the second-order sufficient
-condition (Finsler 1937; see P\'olik--Terlaky 2007, \S1.2)''~\cite{Finsler,PT07}. Lemma~\ref{lem:1}
-as an upper bound on the nonsmooth margin without LICQ is \textbf{Own}; no source was found for
-this exact inequality. Lemma~\ref{lem:4} is the easy one-sided case of Morse--Bott theory.
+Positivity of $H+(2/C)G$ is the Finsler-lemma form of the second-order sufficient
+condition (Finsler 1937; see P\'olik--Terlaky 2007, \S1.2)~\cite{Finsler,PT07}. We found no source for Lemma~\ref{lem:1}
+as an upper bound on the nonsmooth margin without LICQ. Lemma~\ref{lem:4} is the easy one-sided case of Morse--Bott theory.
 
 \paragraph{Role of Theorem~A.} Theorem~A is not used in the proof of Theorem~\ref{thm:main}, nor
 by the Lean theorem (Section~\ref{sec:lean}): Theorem~U at $C=\mu_0$ (Section~\ref{sec:UT}) covers
@@ -1312,8 +1309,9 @@ directions are often not local optima for ReLU networks; Theorem~A goes the othe
 \paragraph{Traps.} ``Positive-measure traps for gradient methods are known in landscape form
 (Venturi--Bandeira--Bruna 2019, Thm~13; Safran--Shamir 2018). For $\ell_2$-regularized square-loss
 ReLU networks on orthogonal data, Boursier--Bowditch--Englert--Lazi\'c (2025, arXiv 2505.22578 v2,
-Thm~3) show that for every $\lambda\in(0,\lambda^\star]$ gradient flow misses the global minimum with
-probability bounded away from 0, uniformly in $\lambda$. New here is a $\lambda$-uniform trap for
+Thm~3) show, for independent rotation-invariant initializations of the inner weights and under that theorem's width
+and data hypotheses, that gradient flow misses the global minimum with probability bounded away from 0, uniformly
+in $\lambda\in(0,\lambda^\star]$. New here is a $\lambda$-uniform trap for
 cross-entropy classification: an open set of initializations held by a margin barrier around a
 local maximum of the normalized margin''~\cite{VBB19,SafranShamir18,BBEL25}. Stationary-point
 versions of the vanishing-regularization limit exist for univariate two-layer ReLU classification
@@ -1468,42 +1466,23 @@ Paths relative to the repository root.
 
 %======================================================================
 
-\section*{Who did what}
-\addcontentsline{toc}{section}{Who did what}
-\begin{itemize}
-\item \emph{Anantha Krishna B} (Department of Mathematics, IISc) chose the problem, the refutation of Conjecture~5.6
-  of~\cite{A5}, and directed the project throughout. He set its goals and standards:
-  \begin{itemize}
-  \item simplify and abstract the proof;
-  \item reduce the reliance on computer code;
-  \item formalize every mathematical step in Lean~4, with no \texttt{sorry} and no added axioms;
-  \item check every citation against its primary source;
-  \item ask what the result means for general groups and for the MAIS program;
-  \item write the paper for the Math for AI Safety audience.
-  \end{itemize}
-  He supplied reference material, decided the scope and form of the public release, commissioned the independent
-  reviews, and is responsible for the content of this paper.
-\item \emph{Claude} (Anthropic), working under his direction, produced:
-  \begin{itemize}
-  \item the mathematical content: the capture theorem, the trap construction, the second-order theory and the
-    certificate design;
-  \item the Lean~4 formalization;
-  \item the interval-arithmetic certificates, including the semidefinite search for the factor $Y$, which is not
-    part of the trust base;
-  \item the numerical experiments;
-  \item the text, figures and blueprint.
-  \end{itemize}
-  Claude also ran internal reviews by separate instances: a mathematical referee report, audits of the Lean
-  statements and of the certificates, and the citation check.
-\item \emph{Verification} does not rest on either author's word. Lean~4/Mathlib checks every mathematical step of the
-  main theorem from one finite inequality, and that inequality is checked in Arb ball arithmetic by a program that
-  rebuilds the matrices from the Lean definitions (Section~\ref{sec:lean}). Results outside this chain are labelled
-  pen and paper or numerical evidence.
-\end{itemize}
+\section*{Use of AI}
+\addcontentsline{toc}{section}{Use of AI}
+This paper, its Lean~4 formalization, the interval-arithmetic certificates and the numerical experiments were
+produced by Claude (Anthropic), a large language model, working under the author's direction. The author chose the
+problem, set the standards (every mathematical step of the main theorem formalized, every citation checked against
+its primary source, an exposition written for the Math for AI Safety audience), reviewed the results, and is
+responsible for the content. Internal reviews were carried out by separate Claude instances. An independent
+adversarial audit of the public repository was carried out with Kimi K3.1 Pro on Open Math OS
+(\url{https://os.openmathmodel.org/app/}); its findings, all in documentation and side claims, have been addressed.
 
+No step of the main theorem rests on trust in any model: Lean~4/Mathlib checks it from one finite inequality, and that
+inequality is verified in interval arithmetic by a program that rebuilds the matrices from the Lean definitions
+(Section~\ref{sec:lean}). Results outside this chain are marked as pen-and-paper arguments or numerical evidence.
 
 \subsection*{Acknowledgments}
-We thank OpenMathModel (\url{https://www.openmathmodel.org/}) for providing access to open-source models.
+We thank the SAIR Foundation's Open Math Model initiative (\url{https://www.openmathmodel.org/}) for access to
+open-weight models through Open Math OS, which was used for the independent audit.
 
 \begin{thebibliography}{99}
 \bibitem[A5]{A5} MAIS-A5 (Math for AI Safety, agenda A5), \emph{Which irreducible representations

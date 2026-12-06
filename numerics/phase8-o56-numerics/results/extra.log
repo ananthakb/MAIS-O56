@@ -1,0 +1,19 @@
+cell m=100 tau=1 lam=1e-05: 50 runs in 289s
+cell m=100 tau=0.1 lam=1e-05: 50 runs in 163s
+cell m=128 tau=1 lam=1e-05: 50 runs in 154s
+cell m=128 tau=0.1 lam=1e-05: 50 runs in 135s
+cell m=100 tau=1 lam=0.01: 50 runs in 29s
+cell m=100 tau=1 lam=0.003: 50 runs in 51s
+cell m=100 tau=1 lam=0.001: 50 runs in 75s
+cell m=100 tau=1 lam=0.0003: 50 runs in 118s
+cell m=100 tau=1 lam=0.0001: 50 runs in 156s
+cell m=100 tau=1 lam=3e-05: 50 runs in 181s
+cell m=100 tau=1 lam=1e-05: 50 runs in 200s
+cell m=100 tau=0.1 lam=0.01: 50 runs in 20s
+cell m=100 tau=0.1 lam=0.003: 50 runs in 53s
+cell m=100 tau=0.1 lam=0.001: 50 runs in 65s
+cell m=100 tau=0.1 lam=0.0003: 50 runs in 91s
+cell m=100 tau=0.1 lam=0.0001: 50 runs in 89s
+cell m=100 tau=0.1 lam=3e-05: 50 runs in 126s
+cell m=100 tau=0.1 lam=1e-05: 50 runs in 118s
+Terminated

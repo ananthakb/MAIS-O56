@@ -84,7 +84,7 @@ Conjecture~5.6 of MAIS-A5}
 \author{Anantha Krishna B}
 \address{Department of Mathematics, Indian Institute of Science, Bengaluru, India}
 \email{ananthakb@iisc.ac.in}
-\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Who did what'' before the references.}
+\thanks{Prepared with Claude (Anthropic) under the author's direction; see ``Use of AI'' before the references.}
 \date{6 December 2026}
 
 \begin{abstract}
@@ -156,8 +156,9 @@ network detectably uses.
 \subsection{Conjecture 5.6}
 For $G=S_3$ the question has a particularly simple form. Up to isomorphism $S_3$ has three irreducible
 representations: the trivial one, the sign character $\sgn$, and the two-dimensional standard
-representation $\std$ (the symmetries of an equilateral triangle). The trivial representation plays no
-role in multiplication, so a trained network can use $\sgn$, $\std$, both, or neither. Conjecture~5.6
+representation $\std$ (the symmetries of an equilateral triangle). Centering the output logits removes the
+trivial representation from the observable (constant components inside the network still act as biases), so the
+question is whether a trained network uses $\sgn$, $\std$, both, or neither. Conjecture~5.6
 of~\cite{A5} predicts that, for wide networks and vanishing regularization, it uses both, almost surely:
 \begin{quote}
 ``In $\mathcal{T}(S_3, x^2, m, \lambda, \tau)$ with $m \geq 100$, in the double limit $t \to
@@ -612,8 +613,8 @@ The logits $f_\theta$ are a function on $G^3$. The functions that detect a repre
 \]
 for an irreducible character $\chi$. The template $\psi_\chi$ is the logit table of the ``ideal''
 algorithm that scores the candidate $c$ by how close $abc^{-1}$ is to the identity, as measured by
-$\chi$; the maximum $\chi(e)=d_\chi$ is attained at $c=ab$, and it is the only maximizer exactly when
-$\rho$ is faithful. On $L^2(G^3)$ use the inner product $\ip FH=\sum_{x\in G^3}F(x)\overline{H(x)}$. For
+$\chi$: since $\rho$ is unitary, $\operatorname{Re}\chi(g)\le\chi(e)=d_\chi$, with equality exactly when $g\in\ker\rho$, so
+the maximum of $\operatorname{Re}\chi(abc^{-1})$ over $c$ is attained at $c=ab$, uniquely exactly when $\rho$ is faithful. On $L^2(G^3)$ use the inner product $\ip FH=\sum_{x\in G^3}F(x)\overline{H(x)}$. For
 $u,v,w\in\R^G$ and an irreducible character $\chi=\chi_\rho$ put
 \[
 \Lambda_\chi(u,v,w)=\sum_{a,b,c}u(a)v(b)w(c)\overline{\chi(abc^{-1})}.
@@ -2417,8 +2418,9 @@ by the capture theorem.
 \paragraph{Traps.} Positive-measure traps for gradient methods are known in landscape form: spurious valleys
 (Venturi, Bandeira and Bruna~\cite[Thm.~13]{VBB19}) and spurious local minima of two-layer ReLU networks (Safran and
 Shamir~\cite{SafranShamir18}). For $\ell_2$-regularized square-loss ReLU networks on orthogonal data, Boursier,
-Bowditch, Englert and Lazi\'c~\cite[Thm.~3]{BBEL25} show that for every $\lam\in(0,\lam^\star]$ gradient flow misses the
-global minimum with probability bounded away from $0$, uniformly in $\lam$. What is new here is a $\lam$-uniform
+Bowditch, Englert and Lazi\'c~\cite[Thm.~3]{BBEL25} show that, for independent rotation-invariant initializations of the inner
+weights and under the width and data hypotheses of that theorem, gradient flow misses the global minimum with
+probability bounded away from $0$, uniformly in $\lam\in(0,\lam^\star]$. What is new here is a $\lam$-uniform
 trap for cross-entropy classification: an open set of initializations held by a margin barrier around a local
 maximum of the normalized margin. Stationary-point versions of the vanishing-regularization limit exist for univariate
 two-layer ReLU classification (Drabik et al.~\cite[Cor.~1]{DLPBHEL26}) and, via global minimizers, for continual
@@ -2748,14 +2750,15 @@ repository). They are evidence only; none is used in a proof.
 \subsection{Constraint qualification and kernel dimensions}
 At $\theta_\star$ the $108$ active gradients have rank $99$: nine singular values are at most $2.1\times10^{-15}$, and the next is
 $0.38$. So LICQ fails. On the normal space, $\dim(N_p\cap\ker \Gamma(p))$ is $74$ at $p=0$ and $69$ at generic $p$. At $30$
-random points the true second-order constant of Proposition~\ref{prop:R} minus the extended one was at least
-$+6\times10^{-14}$, with equality at $t=0$.
+random points the true second-order constant of Proposition~\ref{prop:R} minus the extended one was nonnegative: the two agree
+up to rounding (difference about $5\times10^{-14}$) at the two points with $t=0$, and elsewhere the true constant is
+larger by at least $0.05$.
 
 \subsection{The frequency-\texorpdfstring{$3$}{3} coefficients}
 The frequency-$3$ coefficients are not small: certified Frobenius norms are $\nrm{\Gamma_{00}}_F\le223.86$,
 $\nrm{\mathrm{Re}\,\Gamma_{30}}_F=\nrm{\mathrm{Im}\,\Gamma_{30}}_F\approx32.87$ (the same for $\Gamma_{03}$), and $\approx27.85$ for the
-real and imaginary parts of $\Gamma_{33}$ and $\Gamma_{3,-3}$. In coordinates adapted to the $\Z_{10}$ symmetry of
-Appendix~\ref{app:cert}, the oscillating modes have rank $32$ (pure) and $16$ (mixed), with top singular values
+real and imaginary parts of $\Gamma_{33}$ and $\Gamma_{3,-3}$. Restricted to the normal space (ranks and singular values do not depend on
+the orthonormal basis), the oscillating modes have rank $32$ (pure) and $16$ (mixed), with top singular values
 $2.1607$ and $4$.
 
 \begin{observation}[No phase locking]
@@ -2773,7 +2776,7 @@ $\lmin(H+c\bar\Gamma)\to1.128$ as $c\to\infty$, compared with a worst case of ab
 the stratum below); $\ker\bar\Gamma=:V_0$ has dimension $52$ on the stratum ($47$ at generic $t$), and $H|_{V_0}$ has
 spectrum $\{1.128,1.6,2,3.754,4\}$. So the averaged problem is uniformly nondegenerate, and all the difficulty is
 aliasing. The crude bound $\tilde\Gamma\succeq\bar\Gamma-\sum_k(|E_k|+|E_k^*|)$ over the oscillating modes $E_k$ gives
-$\lmin\approx-34c$, far too lossy. The critical subspace splits as $\ker\tilde\Gamma(\varphi)\cap N_{\theta_\star}=V_0\oplus V(\varphi)$
+$\lmin\approx-3.4\,c$, far too lossy. The critical subspace splits as $\ker\tilde\Gamma(\varphi)\cap N_{\theta_\star}=V_0\oplus V(\varphi)$
 with $\dim V(\varphi)=22$ everywhere tested, $V(\varphi)$ contained in $\mathrm{range}\,\bar\Gamma$ (dimension $120$) as the
 complement of the row span of the sampled constraint gradients (dimension $98$). $V(\varphi)$ does not move by a
 symmetry of $H$ (principal angles up to $86^\circ$, $\lmin(H|_{V(\varphi)})$ between $0.64$ and $0.81$) and is not
@@ -2792,17 +2795,19 @@ follows:
 \toprule
 $t$-pattern & $\rank J_{\cA}$ & $\dim\ker J_{\cA}$ & $m(p)$\\
 \midrule
-all $t_j$ equal (any $\alpha,\beta$) & $99$ & $81$ & varies, $0.372$--$0.464$\\
+all $t_j$ equal (any $\alpha,\beta$) & $99$ & $81$ & varies, $0.372$--$0.465$\\
 exactly one $t_j$ different & $103$ & $77$ & $0.531310$, constant\\
 generic $t$ & $104$ & $76$ & $0.581322$, constant\\
 \bottomrule
 \end{tabular}
 \end{center}
-A common shift of all $t_j$, and $t_j\mapsto t_j+\pi/2$, are realized by true symmetries (a swap within a pair and
-$(u,v,w)\mapsto(-u,-v,w)$). The essential stratum is the $2$-torus $\{t_j\text{ all equal}\}$, in agreement with
+A common shift of all $t_j$ is realized by a true symmetry, and so is $t_j\mapsto t_j+\pi/2$: it maps the hidden basis
+$\{e(t_j),e(t_j+\pi/2)\}$ to $\{e(t_j+\pi/2),-e(t_j)\}$, which is undone by a swap within the pair and
+$(u,v,w)\mapsto(-u,-v,w)$ on one neuron (an exact argument, not a computation). The essential stratum is the $2$-torus $\{t_j\text{ all equal}\}$, in agreement with
 Proposition~\ref{prop:R}. A generalized Schur complement onto the danger space reduces the second-order condition
 to a quadratic form on a $26$-dimensional subspace at every point tested; its minimum is about $0.60$--$0.67$ on
-the stratum and $0.813$ at generic $t$, and the minimizer is about one third radial.
+the stratum and $0.813$ at generic $t$; on the stratum the minimizer is about one third radial (at generic $t$ the
+radial share is about $0.014$).
 \end{observation}
 
 \subsection{The kernel bundle of the constraint pencil}
@@ -2826,42 +2831,23 @@ use the $p$-dependent, aliased constraints, and the statement is genuinely a two
 
 
 
-\section*{Who did what}
-\addcontentsline{toc}{section}{Who did what}
-\begin{itemize}
-\item \emph{Anantha Krishna B} (Department of Mathematics, IISc) chose the problem, the refutation of Conjecture~5.6
-  of~\cite{A5}, and directed the project throughout. He set its goals and standards:
-  \begin{itemize}
-  \item simplify and abstract the proof;
-  \item reduce the reliance on computer code;
-  \item formalize every mathematical step in Lean~4, with no \texttt{sorry} and no added axioms;
-  \item check every citation against its primary source;
-  \item ask what the result means for general groups and for the MAIS program;
-  \item write the paper for the Math for AI Safety audience.
-  \end{itemize}
-  He supplied reference material, decided the scope and form of the public release, commissioned the independent
-  reviews, and is responsible for the content of this paper.
-\item \emph{Claude} (Anthropic), working under his direction, produced:
-  \begin{itemize}
-  \item the mathematical content: the capture theorem, the trap construction, the second-order theory and the
-    certificate design;
-  \item the Lean~4 formalization;
-  \item the interval-arithmetic certificates, including the semidefinite search for the factor $Y$, which is not
-    part of the trust base;
-  \item the numerical experiments;
-  \item the text, figures and blueprint.
-  \end{itemize}
-  Claude also ran internal reviews by separate instances: a mathematical referee report, audits of the Lean
-  statements and of the certificates, and the citation check.
-\item \emph{Verification} does not rest on either author's word. Lean~4/Mathlib checks every mathematical step of the
-  main theorem from one finite inequality, and that inequality is checked in Arb ball arithmetic by a program that
-  rebuilds the matrices from the Lean definitions (Appendix~\ref{app:lean}). Results outside this chain are labelled
-  pen and paper or numerical evidence.
-\end{itemize}
+\section*{Use of AI}
+\addcontentsline{toc}{section}{Use of AI}
+This paper, its Lean~4 formalization, the interval-arithmetic certificates and the numerical experiments were
+produced by Claude (Anthropic), a large language model, working under the author's direction. The author chose the
+problem, set the standards (every mathematical step of the main theorem formalized, every citation checked against
+its primary source, an exposition written for the Math for AI Safety audience), reviewed the results, and is
+responsible for the content. Internal reviews were carried out by separate Claude instances. An independent
+adversarial audit of the public repository was carried out with Kimi K3.1 Pro on Open Math OS
+(\url{https://os.openmathmodel.org/app/}); its findings, all in documentation and side claims, have been addressed.
 
+No step of the main theorem rests on trust in any model: Lean~4/Mathlib checks it from one finite inequality, and that
+inequality is verified in interval arithmetic by a program that rebuilds the matrices from the Lean definitions
+(Appendix~\ref{app:lean}). Results outside this chain are marked as pen-and-paper arguments or numerical evidence.
 
 \subsection*{Acknowledgments}
-We thank OpenMathModel (\url{https://www.openmathmodel.org/}) for providing access to open-source models.
+We thank the SAIR Foundation's Open Math Model initiative (\url{https://www.openmathmodel.org/}) for access to
+open-weight models through Open Math OS, which was used for the independent audit.
 
 \begin{thebibliography}{99}
 \bibitem[A5]{A5} Claude Fable 5, audited by GPT 5.6 Sol, \emph{Which irreducible representations does training

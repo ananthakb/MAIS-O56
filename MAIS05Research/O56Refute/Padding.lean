@@ -3,7 +3,7 @@ module
 public import MAIS05Research.O56Refute.Expansion
 
 /-!
-# O56 refutation, part 8: padding by zero neurons (`proof/o56-refutation-proof.tex`, R3)
+# O56 refutation, part 8: padding by zero neurons (`paper/companion/o56-refutation-proof.tex`, R3)
 
 For `n ≤ m`, `padParam hnm : Param G n →ₗᵢ[ℝ] Param G m` extends a width-`n` parameter by zero
 neurons `n, …, m − 1` (neuron `i < n` of the image is neuron `i` of the input). It preserves the

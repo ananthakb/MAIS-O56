@@ -1,0 +1,4 @@
+active constraints: 108 of 180; J_A is 108 x 180
+rank (singular values > 1e-7): 99
+smallest 12 singular values (ascending): 8.272e-16 1.186e-15 1.293e-15 1.436e-15 1.597e-15 1.616e-15 1.734e-15 1.802e-15 1.809e-15 3.802e-01 3.969e-01 4.623e-01
+9 singular values <= 1e-7, the largest of them 1.81e-15; next singular value 0.3802

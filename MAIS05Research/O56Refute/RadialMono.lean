@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.SmoothedMargin
 /-!
 # O56 refutation, part 2: radial monotonicity of the smoothed margin (Lemma L2)
 
-`proof/o56-refutation-proof.tex` §3 (Lemma L2). The main result is `O56.radial_mono`:
+`paper/companion/o56-refutation-proof.tex` §3 (Lemma L2). The main result is `O56.radial_mono`:
 `e^{ℒ(θ)} · (−Dℒ(θ)θ) ≥ −3 Z log Z` with `Z = e^ℒ − 1`, i.e. `r ∂_r S ≥ 0`.
 
 Instead of expanding `Z = ∑_J x_J` over partial choice functions, we use the equivalent closure

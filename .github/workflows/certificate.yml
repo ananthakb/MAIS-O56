@@ -1,7 +1,7 @@
-name: Certificate
+name: Certificates and numerical checks
 on: [push, workflow_dispatch]
 jobs:
-  sos:
+  certificates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,6 +9,23 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r certificates/requirements.txt
-      - name: Check SOSCert
+      - name: Advertised files exist
+        run: python3 -I scripts/check_artifacts.py
+      - name: certkit self-test
+        working-directory: certificates/certkit
+        run: python3 -I test_certkit.py
+      - name: SOSCert (the Lean hypothesis; primary)
         working-directory: certificates/theorem-U
-        run: python3 -I certify_lean_hyp.py --out "$RUNNER_TEMP/run"
+        run: python3 -I certify_lean_hyp.py --out "$RUNNER_TEMP/lean_hyp"
+      - name: Theorem U, paper form (cross-check)
+        working-directory: certificates/theorem-U
+        run: python3 -I certify_ut_sos.py --out "$RUNNER_TEMP/ut_sos"
+      - name: Theorem U, vertex grid (cross-check)
+        working-directory: certificates/theorem-U
+        run: python3 -I certify_ut.py 32 2 --out "$RUNNER_TEMP/ut"
+      - name: Theorem A (cross-check)
+        working-directory: certificates/theorem-A
+        run: python3 -I certify_std.py --out "$RUNNER_TEMP/std"
+      - name: Numerical model gradient checks (fail closed)
+        working-directory: numerics/phase8-o56-numerics
+        run: python3 -I check_grad.py

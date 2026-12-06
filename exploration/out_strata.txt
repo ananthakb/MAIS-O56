@@ -1,0 +1,8 @@
+alpha,beta=0; t random               rk=104 m=0.581322 rk=104 m=0.581322 rk=104 m=0.581322 rk=104 m=0.581322
+t=0; alpha,beta random               rk=99 m=0.418742 rk=99 m=0.415037 rk=99 m=0.372431 rk=99 m=0.464729
+alpha random; beta=0,t=0             rk=99 m=0.414104 rk=99 m=0.392528 rk=99 m=0.390454 rk=99 m=0.426395
+beta random; alpha=0,t=0             rk=99 m=0.383120 rk=99 m=0.438054 rk=99 m=0.391754 rk=99 m=0.450186
+one t_j random, rest 0               rk=103 m=0.531310 rk=103 m=0.531310 rk=103 m=0.531310 rk=103 m=0.531310
+all t_j equal random; a,b=0          rk=99 m=0.380726 rk=99 m=0.380726 rk=99 m=0.380726 rk=99 m=0.380726
+alpha=pi/3 multiples                 rk=99 m=0.380726 rk=99 m=0.380726 rk=99 m=0.380726 rk=99 m=0.380726
+alpha in pi/15 Z, beta in pi/15 Z    rk=99 m=0.412864 rk=99 m=0.412864 rk=99 m=0.412864 rk=99 m=0.441484

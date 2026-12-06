@@ -18,7 +18,7 @@ activations; for `σ = x²` the Clarke trajectory is the unique gradient-flow so
 the same as the classical statement (see `MAIS05.IsClarkeTrajectory`).
 
 Each "for every selection" statement carries the conjunct `∃ Φ, TrainingSelection …`. MAIS-A5
-§2.2 asserts (with a proof sketch via Kuratowski–Ryll-Nardzewski, not a proof) that measurable
+§3.2 asserts (with a proof sketch via Kuratowski–Ryll-Nardzewski, not a proof) that measurable
 selections exist; without this conjunct every universally quantified statement would be vacuously
 true if they did not.
 -/
@@ -33,7 +33,7 @@ namespace MAIS05
 variable (G : Type) [Group G] [Fintype G]
 
 /-- Measurable selections of Clarke trajectories exist for `𝒯(G, σ, m, λ, ·)` — the background
-claim of MAIS-A5 §2.2, made explicit so that the "every selection" statements are not vacuous. -/
+claim of MAIS-A5 §3.2, made explicit so that the "every selection" statements are not vacuous. -/
 def SelectionsExist (σ : Activation) (m : ℕ) (lam : ℝ) : Prop :=
   ∃ Φ : ℝ → Param G m → Param G m, TrainingSelection G σ m lam Φ
 
@@ -43,7 +43,7 @@ def SelectionsExist (σ : Activation) (m : ℕ) (lam : ℝ) : Prop :=
 Lebesgue-a.e. sufficiently small `ε`, the limiting selection law `μ_∞ = lim_{t→∞} μ_t` exists.
 
 Quantifier order: `∀ Φ, ∃ ε₀, ∀ᵐ ε`, so `ε₀` and the exceptional null set may depend on the
-selection. This is the literal reading of MAIS-A5 §2.2 ("every formal statement … is asserted for
+selection. This is the literal reading of MAIS-A5 §3.2 ("every formal statement … is asserted for
 every measurable assignment"); a uniform reading `∃ ε₀, ∀ Φ` would be stronger. -/
 def O5aAt (σ : Activation) (m : ℕ) (lam τ : ℝ) : Prop :=
   SelectionsExist G σ m lam ∧
@@ -52,7 +52,7 @@ def O5aAt (σ : Activation) (m : ℕ) (lam τ : ℝ) : Prop :=
 /-- **MAIS-O5(a), uniform reading.** For every finite group `G`, activation `σ`, width `m ≥ 1`
 and `λ, τ > 0`, the limiting selection law exists (in the sense of `O5aAt`).
 
-This is *stronger* than MAIS-A5's own acceptance criterion: §4 says that displayed parameters
+This is *stronger* than MAIS-A5's own acceptance criterion: §5 says that displayed parameters
 are "fixed but arbitrary, and a proof for a single explicit choice is a full solution", and
 (a)/(b) "are posed for each fixed tuple separately". By that criterion the per-instance target is
 `O5aAt` at one explicit tuple. Note that the source criterion admits degenerate tuples: for the
@@ -110,7 +110,7 @@ the problem is degenerate. For `G = S₃` and `m = 1` the centered logits factor
 with a balanced `±1` vector) and `b_std ≤ 1/2`, so `K_{0.9}(θ) = ∅` for *every* `θ`. Then
 `μ_∞ = δ_∅`, and "computing" it needs no dynamics: see `MAIS05.O5cAt_of_forall_keySet_eq_empty`.
 The bound itself is checked by hand and numerically, not in Lean. We therefore read (c) under
-the §4 convention ("each statement is asserted for Lebesgue-almost every sufficiently small `ε`"),
+the §5 convention ("each statement is asserted for Lebesgue-almost every sufficiently small `ε`"),
 with the answer `p ε` allowed to depend on `ε`: `O5cAtSmallEps`, and `O5c` built from it. The
 fixed-`ε` template `O5cAt` is kept, because it is the literal wording. -/
 
@@ -179,7 +179,7 @@ page). For `G = C_p` (realised as `Multiplicative (ZMod p)`) with `p` an odd pri
 `P([ρ_ζ] ∈ K_ε(θ(t))) = 2/(p−1) · E|K_ε(θ(t))|` for every class `[ρ_ζ] ∈ 𝓡(C_p)`.
 
 `p` must be odd. For `p = 2`, `𝓡(C₂) = {sign}` and the formula would read `P = 2P`, which is false
-whenever `P > 0`. MAIS-A5 sets up `C_p` with `p` an odd prime in §2.1. Stated only, not proved. -/
+whenever `P > 0`. MAIS-A5 sets up `C_p` with `p` an odd prime in §3.1. Stated only, not proved. -/
 def SymmetryCpStatement : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (m : ℕ) (lam τ : ℝ), 0 ≤ lam → 0 < τ →
     ∀ Φ, TrainingSelection (Multiplicative (ZMod p)) .quad m lam Φ →

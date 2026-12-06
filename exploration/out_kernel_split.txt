@@ -1,0 +1,8 @@
+stratum t=0 : dim N=172  rank Gbar=120  dim ker Gbar=52  lam_min(H on ker Gbar)=1.1281
+   (a,b)=(0.0,0.0): dim W~=74  dim V=22  m=lam_min(H on W~)=0.3807
+   (a,b)=(0.7,2.1): dim W~=74  dim V=22  m=lam_min(H on W~)=0.4632
+   (a,b)=(1.9,0.4): dim W~=74  dim V=22  m=lam_min(H on W~)=0.3828
+generic t : dim N=172  rank Gbar=125  dim ker Gbar=47  lam_min(H on ker Gbar)=1.1281
+   (a,b)=(0.0,0.0): dim W~=69  dim V=22  m=lam_min(H on W~)=0.5813
+   (a,b)=(0.7,2.1): dim W~=69  dim V=22  m=lam_min(H on W~)=0.5813
+   (a,b)=(1.9,0.4): dim W~=69  dim V=22  m=lam_min(H on W~)=0.5813

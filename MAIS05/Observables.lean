@@ -7,7 +7,7 @@ public import MAIS05.Exclusive
 
 * `def:keyset`, last clause: the **spectral count** `N_δ(θ)`, the smallest cardinality of a set
   `S ⊆ 𝓡(G)` carrying a `(1 − δ)` fraction of the spectral mass `∑_{[ρ]} b_{[ρ]}(θ)²`.
-* §2.1: the **isotypic projection** `P_ρ` (convolution with the central idempotent
+* §3.1: the **isotypic projection** `P_ρ` (convolution with the central idempotent
   `z_ρ = (d_ρ/|G|) ∑_g conj(χ_ρ(g)) g`), and `Π_{[ρ]} = ∑_{ρ' ∈ [ρ]} P_{ρ'}`.
 * `def:purity`: centered vectors `x°`, the **centered energy** `E_i(θ)`, **`(δ, [ρ])`-purity** (with the
   dead-neuron convention), and the **multiplicity** `ν_{[ρ], δ}(θ)`.
@@ -39,7 +39,7 @@ source, `S = 𝓡(G)` qualifies, so the infimum is attained: `spectralCount_mem`
 def spectralCount (σ : Activation) {m : ℕ} (θ : Param G m) (δ : ℝ) : ℕ :=
   sInf (spectralCountSet σ θ δ)
 
-/-! ## Isotypic projections (§2.1) -/
+/-! ## Isotypic projections (§3.1) -/
 
 /-- The isotypic projection `P_ρ f = z_ρ * f`, `z_ρ = (d_ρ/|G|) ∑_g conj(χ_ρ(g)) g`, written with the
 character (`d_ρ = χ_ρ(1)`): `(P_ρ f)(x) = (χ(1)/|G|) ∑_g conj(χ(g)) f(g⁻¹ x)`. -/

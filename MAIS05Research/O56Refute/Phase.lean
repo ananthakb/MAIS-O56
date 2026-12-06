@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.RadialMono
 /-!
 # O56 refutation, part 3: the two phases of Theorem T
 
-`proof/o56-refutation-proof.tex` §4 (Theorem T). Along a gradient trajectory `θ' = −∇L_λ(θ) = −∇CE(θ) − 2λθ`:
+`paper/companion/o56-refutation-proof.tex` §4 (Theorem T). Along a gradient trajectory `θ' = −∇L_λ(θ) = −∇CE(θ) − 2λθ`:
 
 * **Phase 1** (`O56.phase1`): on an interval `[0, T]` where `r' ≥ 0` (`radialRate ≥ 0`), the norm
   and the smoothed margin `S` are nondecreasing. The time derivative of `S ∘ θ` is

@@ -1,0 +1,19 @@
+mode (1,0): |A|=7.616  |Im A|=5.39e+00  |A - A^T|=6.14e-15
+mode (0,1): |A|=7.616  |Im A|=5.39e+00  |A - A^T|=5.95e-15
+mode (1,1): |A|=7.071  |Im A|=5.00e+00  |A - A^T|=6.39e-15
+mode (1,-1): |A|=7.071  |Im A|=5.00e+00  |A - A^T|=6.47e-15
+|c(1,1) - c(1,-1)| = 1.00e+01  (equal => only cos3a*cos3b mixed term)
+evenness: |G(a,b) - G(-a,-b)| = 3.14e+01, |G(a,b) - G(-a,b)| = 2.78e+01
+--- phases ---
+(1, 0) phase 1.7235 (deg 98.75), residual imag 5.39e+00
+(0, 1) phase 0.1222 (deg 7.00), residual imag 5.39e+00
+(1, 1) phase 0.0698 (deg 4.00), residual imag 5.00e+00
+(1, -1) phase 0.0079 (deg 0.45), residual imag 5.00e+00
+consistency mod pi: (1,1) - (pa+pb) = 1.3657 ; (1,-1) - (pa-pb) = 1.5481
+after shift: |Im A11|=5.00e+00 |Im A1-1|=5.00e+00  |A11 - A1-1|=1.00e+01  |A11|=7.071
+--- ranks of oscillating modes ---
+(1, 0) rank 32 ; top singular values [2.1607 2.1607 2.1607 2.1607 1.9365 1.9365 1.5    1.5   ]
+(0, 1) rank 32 ; top singular values [2.1607 2.1607 2.1607 2.1607 1.9365 1.9365 1.5    1.5   ]
+(1, 1) rank 16 ; top singular values [4.     4.     1.8693 1.4142 1.4142 1.3693 1.3693 1.    ]
+(1, -1) rank 16 ; top singular values [4.     4.     1.8693 1.4142 1.4142 1.3693 1.3693 1.    ]
+(0,0) rank 120

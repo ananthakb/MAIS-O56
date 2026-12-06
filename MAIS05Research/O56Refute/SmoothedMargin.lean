@@ -3,7 +3,7 @@ module
 public import MAIS05Research.Existence
 
 /-!
-# O56 refutation, part 1: margins and the smoothed margin (`proof/o56-refutation-proof.tex` §2–3)
+# O56 refutation, part 1: margins and the smoothed margin (`paper/companion/o56-refutation-proof.tex` §2–3)
 
 For a finite group `G` and `σ = x²`:
 

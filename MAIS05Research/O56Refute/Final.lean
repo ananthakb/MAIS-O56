@@ -13,8 +13,8 @@ sufficient condition `S3SOSC C` along the family.
 The **only hypothesis** of `not_O56_of_S3SOSC` is `S3SOSC C` for some `C ∈ (0, 1/2]`:
 `hᵀ K_C(p) h ≥ m₀‖h‖² − B⟪Φ(p), h⟫²` for every `p ∈ ℝ⁷` and every `h ⟂ range DΦ(p)`, where `Qform`
 is the second variation `hᵀ K_C h` of the paper. It is discharged by **Theorem U** together with
-Prop. R (pen and paper) along the whole family. Theorem U is certified by the sum-of-squares
-certificate `certificates/theorem-U/certify_ut_sos.py` at `C = μ₀ = 5^{1/3}/9 ≈ 0.19`
+Prop. R (`S3SOSCN_of_ExtPos`, Lean) along the whole family; `Certificate.lean` derives it from the finite
+statement `SOSCert`, checked by `certificates/theorem-U/certify_lean_hyp.py` at `C = μ₀ = 5^{1/3}/9 ≈ 0.19`
 (i.e. `c = 2`), giving `m₀ ≥ 0.2304999999948583` on `N_p = span(Φ p, DΦ(p))^⟂`. Theorem A, which is
 certified at `C = 1/100`, is not needed for this hypothesis.
 

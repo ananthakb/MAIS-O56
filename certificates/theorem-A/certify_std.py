@@ -1,4 +1,4 @@
-"""Certificate (arb ball arithmetic, python-flint) for the std-only family point d (proof/o56-refutation-proof.tex, Theorem A)
+"""Certificate (arb ball arithmetic, python-flint) for the std-only family point d (paper/companion/o56-refutation-proof.tex, Theorem A)
 (alpha = beta = 0, t = 0, kap = 5^(-1/3)), S3, x^2, width 10.
 
 Checked in arb (every number is a ball containing the exact value):

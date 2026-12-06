@@ -1,0 +1,2 @@
+dim span of transported critical subspaces: 145 of 172
+lambda_min(H) on that span: -2.0000

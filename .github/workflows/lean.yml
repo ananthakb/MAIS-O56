@@ -8,8 +8,13 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-      - name: Axioms of the final theorems
+      - name: Forbidden primitives (text scan; the axiom check below is authoritative)
         run: |
-          printf 'import MAIS05Research\n#print axioms MAIS05.O56.not_O56_of_SOSCert\n#print axioms MAIS05.O56.not_O56At_of_SOSCert\n' > Axioms.lean
+          ! grep -rnE "^\s*(axiom|@\[(implemented_by|extern|csimp))|\b(sorry|native_decide)\b" --include=*.lean MAIS05 MAIS05Research
+      - name: Axioms of the final theorems (must be exactly propext, Classical.choice, Quot.sound)
+        run: |
+          printf 'import MAIS05Research\n#print axioms MAIS05.O56.not_O56_of_SOSCert\n#print axioms MAIS05.O56.not_O56At_of_SOSCert\n#print axioms MAIS05.O56.not_tendsto_liminf_of_S3SOSCN\n' > Axioms.lean
           lake env lean Axioms.lean | tee axioms.txt
-          ! grep -q "sorryAx" axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 3
+      - name: Every blueprint Lean name exists
+        run: lake exe checkdecls blueprint/lean_decls

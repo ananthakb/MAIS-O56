@@ -17,7 +17,7 @@ matrices of an explicitly defined 210 × 210 matrix family. `SOSCert` is checked
 (Arb, python-flint 0.9.0) by a program that rebuilds the matrices from the Lean definitions. The refutation is
 therefore computer-assisted: Lean checks every mathematical step; Arb checks one finite inequality.
 
-**Author.** Anantha Krishna B (Department of Mathematics, IISc). The mathematics, Lean code, certificates and text were produced with Claude (Anthropic) under his direction; see "Who did what" in the papers. We thank [OpenMathModel](https://www.openmathmodel.org/) for providing access to open-source models.
+**Author.** Anantha Krishna B (Department of Mathematics, IISc). The mathematics, Lean code, certificates and text were produced by Claude (Anthropic) under his direction; an independent audit was carried out with Kimi K3.1 Pro on [Open Math OS](https://os.openmathmodel.org/app/). See "Use of AI" in the papers. We thank the SAIR Foundation's [Open Math Model](https://www.openmathmodel.org/) initiative for access to open-weight models.
 
 ## Contents
 
@@ -30,7 +30,9 @@ therefore computer-assisted: Lean checks every mathematical step; Arb checks one
 | `certificates/` | Interval-arithmetic certificates; `certificates/theorem-U/certify_lean_hyp.py` checks `SOSCert` |
 | `blueprint/` | Blueprint (leanblueprint) with dependency graph; `blueprint/web/` is published via GitHub Pages; `blueprint/blueprint.pdf` |
 | `numerics/phase8-o56-numerics/` | Gradient-flow simulations cited in the paper (numerical evidence only, not part of the proof) |
-| `scripts/`, `docs/BLUEPRINT.md` | Blueprint build pipeline |
+| `exploration/` | Floating-point scripts behind the numerical observations of §9 and Appendix E of the paper (evidence only; `exploration/README.md` maps every number to a script and output) |
+| `numerics/phase5-certify/model.py` | Independent loop implementation used by `numerics/phase8-o56-numerics/check_grad.py` |
+| `scripts/`, `docs/BLUEPRINT.md` | Blueprint build pipeline; `scripts/check_artifacts.py` checks that every advertised file is present |
 
 ## Verify
 
@@ -58,7 +60,9 @@ function that mirrors it.
 
 Code (Lean, Python, scripts): Apache-2.0 (`LICENSE`). Papers, blueprint text and data: CC BY 4.0 (`LICENSE-CC-BY-4.0`).
 
-## Not yet in this repository
+## Continuous integration
 
-`exploration/` (the floating-point scripts behind the numerical observations in §9 and Appendix E of the paper) is
-being curated and will be added with a table mapping each observation to its script and output.
+`.github/workflows/lean.yml`: build, forbidden-primitive scan, exact axiom list of the final theorems, `checkdecls`.
+`.github/workflows/certificate.yml`: artifact check, certkit self-test, `certify_lean_hyp.py` (primary), the three
+cross-check certificates, and the gradient checks of the numerical model. `.github/workflows/pages.yml` deploys the
+prebuilt blueprint site `blueprint/web/`. CI checks reproducibility; it does not replace reading the definitions.

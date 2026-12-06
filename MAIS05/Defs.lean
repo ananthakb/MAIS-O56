@@ -10,12 +10,12 @@ This file formalizes the *objects* that MAIS-A5 uses to state Open Problem MAIS-
 
 * `def:arch`      → `Activation`, `Param`, `u`, `v`, `w`, `logit`;
 * `def:ensemble`  → `crossEntropy`, `loss`, `initLaw`;
-* Clarke-trajectory convention of §2.2 → `clarkeDirDeriv`, `clarkeSubdiff`,
+* Clarke-trajectory convention of §3.2 → `clarkeDirDeriv`, `clarkeSubdiff`,
   `IsClarkeTrajectory`, `IsMeasurableSelection`, `TrainingSelection`;
-* §2.1 + §3 (`\Rcl(G)`) → `IrrChar`, `NontrivIrrChar`, `conjClass`, `RG`;
+* §3.1 (`\Rcl(G)`) → `IrrChar`, `NontrivIrrChar`, `conjClass`, `RG`;
 * `def:keyset`    → `centeredLogit`, `psi`, `l2inner`, `l2norm`, `beta`, `classWeight`, `keySet`;
 * `def:law`       → `selectionLaw`;
-* the "Lebesgue-a.e. sufficiently small `ε`" convention opening §4 → `ForAeSmallEps`.
+* the "Lebesgue-a.e. sufficiently small `ε`" convention opening §5 → `ForAeSmallEps`.
 
 Nothing in this file asserts anything about training; the problem statements are in
 `MAIS05.Problem` and the sanity lemmas are in `MAIS05.Sanity`.
@@ -92,7 +92,7 @@ product of the one-dimensional laws `N(0, τ²)`, transported to `Θ`. -/
 def initLaw (m : ℕ) (τ : ℝ) : Measure (Param G m) :=
   (stdGaussian (Param G m)).map (fun x ↦ τ • x)
 
-/-! ## Clarke trajectories (the convention of MAIS-A5 §2.2)
+/-! ## Clarke trajectories (the convention of MAIS-A5 §3.2)
 
 Mathlib has no Clarke subdifferential, so we define it from first principles. -/
 
@@ -111,7 +111,7 @@ def clarkeDirDeriv (f : E → ℝ) (x v : E) : EReal :=
 def clarkeSubdiff (f : E → ℝ) (x : E) : Set E :=
   {ξ | ∀ v, ((inner ℝ ξ v : ℝ) : EReal) ≤ clarkeDirDeriv f x v}
 
-/-- A **Clarke trajectory** of `f` (MAIS-A5 §2.2): an absolutely continuous path
+/-- A **Clarke trajectory** of `f` (MAIS-A5 §3.2): an absolutely continuous path
 `γ : [0, ∞) → E` with `γ'(t) ∈ −∂f(γ(t))` for a.e. `t ≥ 0`.
 
 Absolute continuity is encoded in integral form: `γ(t) = γ(0) + ∫₀ᵗ g` for a function `g`
@@ -129,7 +129,7 @@ def IsClarkeTrajectory (f : E → ℝ) (γ : ℝ → E) : Prop :=
     (∀ t, 0 ≤ t → γ t = γ 0 + ∫ s in (0 : ℝ)..t, g s) ∧
     ∀ᵐ t ∂(volume.restrict (Ici (0 : ℝ))), -g t ∈ clarkeSubdiff f (γ t)
 
-/-- A **measurable selection of Clarke trajectories** (MAIS-A5 §2.2): one complete Clarke
+/-- A **measurable selection of Clarke trajectories** (MAIS-A5 §3.2): one complete Clarke
 trajectory `t ↦ Φ t θ₀` from each initial condition `θ₀`, depending measurably on `θ₀`.
 
 Measurability is required of each time-`t` map `θ₀ ↦ Φ t θ₀`. For continuous paths this is
@@ -153,7 +153,7 @@ def TrainingSelection (σ : Activation) (m : ℕ) (lam : ℝ) (Φ : ℝ → Para
     Prop :=
   IsMeasurableSelection (loss G σ m lam) Φ
 
-/-! ## Irreducible characters and conjugation classes (MAIS-A5 §2.1) -/
+/-! ## Irreducible characters and conjugation classes (MAIS-A5 §3.1) -/
 
 variable (G) in
 /-- Characters of irreducible complex representations of `G`.
@@ -219,7 +219,7 @@ def selectionLaw (σ : Activation) (m : ℕ) (τ : ℝ) (Φ : ℝ → Param G m 
     (ε t : ℝ) (S : Set (Set (G → ℂ))) : ℝ≥0∞ :=
   initLaw G m τ {θ₀ | keySet σ (Φ t θ₀) ε = S}
 
-/-- "For Lebesgue-almost every sufficiently small `ε`" (opening of MAIS-A5 §4): there is
+/-- "For Lebesgue-almost every sufficiently small `ε`" (opening of MAIS-A5 §5): there is
 `ε₀ ∈ (0, 1]` such that `P ε` holds for a.e. `ε ∈ (0, ε₀)`. (`ε₀ ≤ 1` reflects `ε ∈ (0, 1)` in
 `def:keyset`; it is harmless because shrinking `ε₀` preserves the statement.) -/
 def ForAeSmallEps (P : ℝ → Prop) : Prop :=
@@ -231,5 +231,12 @@ selection `Φ`): each `μ_t({S})`, `S ⊆ 𝓡(G)`, converges as `t → ∞`. -/
 def LimitLawExists (σ : Activation) (m : ℕ) (τ : ℝ) (Φ : ℝ → Param G m → Param G m)
     (ε : ℝ) : Prop :=
   ∀ S ⊆ RG G, ∃ p : ℝ≥0∞, Tendsto (fun t ↦ selectionLaw G σ m τ Φ ε t S) atTop (𝓝 p)
+
+/-- The network's **prediction** (`def:arch`): `c` is an answer of the network on input `(a, b)` if
+its logit is maximal, `f_θ(a,b)(c') ≤ f_θ(a,b)(c)` for all `c'`. Ties are allowed (no tie-break is
+chosen). Key sets and the selection law are computed from the logits themselves, not from this
+predicate; it is recorded for completeness of the architecture. -/
+def IsPrediction (σ : Activation) {m : ℕ} (θ : Param G m) (a b c : G) : Prop :=
+  ∀ c', logit σ θ a b c' ≤ logit σ θ a b c
 
 end MAIS05

@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.Phase
 /-!
 # O56 refutation, part 4: uniform capture (Theorem T)
 
-`proof/o56-refutation-proof.tex` §4 (Theorem T), for any nontrivial finite group `G`, width `m` and set of characters `T`.
+`paper/companion/o56-refutation-proof.tex` §4 (Theorem T), for any nontrivial finite group `G`, width `m` and set of characters `T`.
 
 * `O56.MarginBarrier G m T ε` is the barrier hypothesis (W_ε): a closed set `N`, a point `φ*` of
   the unit sphere with a sphere-neighbourhood inside `N`, a bound `γ_∂` with

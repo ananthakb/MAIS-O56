@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.Bridge
 /-!
 # O56 refutation, part 12: the extended pair model and Prop. R (the reduction `𝕋⁷ → 𝕋²`)
 
-`proof/o56-refutation-proof.tex` §6.2–6.3. This file reduces the certified statement `S3SOSCN C`
+`paper/companion/o56-refutation-proof.tex` §6.2–6.3. This file reduces the certified statement `S3SOSCN C`
 (positivity of the second variation on the normal spaces of the whole 7-parameter family) to the
 statement `ExtPos C m₀` about a **fixed** extended model at the base point, depending only on the
 two frame angles `(α, β)`; this is what the sum-of-squares certificate of Theorem U verifies.

@@ -1,0 +1,9 @@
+alpha-frequency support of J~ (freq, norm): [(-3, np.float64(5.13)), (-2, np.float64(13.179)), (-1, np.float64(19.331)), (0, np.float64(20.0)), (1, np.float64(19.331)), (2, np.float64(13.179)), (3, np.float64(5.13))]
+M=0: dim of degree-<=M kernel sections = 56
+M=1: dim of degree-<=M kernel sections = 112
+M=2: dim of degree-<=M kernel sections = 168
+M=3: dim of degree-<=M kernel sections = 240
+M=4: dim of degree-<=M kernel sections = 312
+M=5: dim of degree-<=M kernel sections = 384
+M=6: dim of degree-<=M kernel sections = 458
+generic kernel rank (should be 74): 74

@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.Refute
 /-!
 # O56 refutation, part 6: the abstract layer of the margin barrier
 
-The proof (`proof/o56-refutation-proof.tex`, §5–§7) obtains the margin barrier (W_ε) from a
+The proof (`paper/companion/o56-refutation-proof.tex`, §5–§7) obtains the margin barrier (W_ε) from a
 second-order analysis around a compact family `𝓜` of maximizers. This file proves the **abstract,
 problem-independent** parts of that argument, so that what remains outside Lean is a single
 concrete statement about `S₃`.

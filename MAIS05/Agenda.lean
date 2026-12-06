@@ -4,14 +4,14 @@ public import MAIS05.Observables
 public import MAIS05.Readings
 
 /-!
-# MAIS-A5 §§4–5: the remaining open problems, conjectures and questions
+# MAIS-A5 §§4–6: the remaining open problems, conjectures and questions
 
 Each item is stated as a `def … : Prop`; **nothing is claimed**. Line numbers refer to
 `agendas/A5/MAIS-A5.tex` (MAIS commit `8f6a4a6`). The conventions of MAIS-O5 carry over:
 
 * statements are asserted for Lebesgue-a.e. sufficiently small thresholds `ε` (and `δ`) where the
-  source leaves them free (§4, line 231), via `ForAeSmallEps`;
-* "for every measurable selection of Clarke trajectories" (§2.2), with an explicit conjunct that
+  source leaves them free (§5, line 231), via `ForAeSmallEps`;
+* "for every measurable selection of Clarke trajectories" (§3.2), with an explicit conjunct that
   selections exist so that no statement is vacuous;
 * "prove or refute" and "decide whether" become the positive proposition (its negation is the
   other answer); "compute / determine" becomes an answer template with the answer as a parameter.
@@ -186,7 +186,7 @@ def O55aAt (m : ℕ) (lam τ : ℝ) : Prop :=
       (∀ᶠ t in atTop, Inactive (Φ t θ₀) i) ∨
         ∃ T ∈ RG S3, ∀ δ ∈ Ioo (0 : ℝ) (1 / 2), ∀ᶠ t in atTop, IsPure (Φ t θ₀) i δ T
 
-/-- **O55(a)** for all `m ≥ 100`, `λ, τ > 0`. (By MAIS-A5 §4, one explicit choice already
+/-- **O55(a)** for all `m ≥ 100`, `λ, τ > 0`. (By MAIS-A5 §5, one explicit choice already
 counts as a solution; that is `O55aAt`.) -/
 def O55a : Prop := ∀ m ≥ 100, ∀ lam > 0, ∀ τ > 0, O55aAt m lam τ
 

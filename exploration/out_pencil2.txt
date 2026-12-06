@@ -1,0 +1,8 @@
+bivariate support size 33  max |f1|,|f2|: 3 3
+reconstruction error: 2.669978733624029
+alpha only, powers {0,3}: 108  (expect 2*56+16 = 128 if sections are polys in z1)
+alpha only, powers {0,3,6}: 164  (expect 3*56+2*16+2 = 202)
+bidegree <= (0,0) in (z1,z2): dim sections = 52
+bidegree <= (0,1) in (z1,z2): dim sections = 108
+bidegree <= (1,0) in (z1,z2): dim sections = 108
+bidegree <= (1,1) in (z1,z2): dim sections = 232

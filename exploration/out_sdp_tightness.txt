@@ -1,0 +1,6 @@
+built K and the Schur reduction in 2s: dim V = 102, dim W = 100, lambda_min(D) = 1.0621
+eps0 = 0.2: min over 96x96 grid of lambda_min(S(z)) = 0.0483366 at (3alpha, 3beta)/pi = (1.0000, 1.0000)
+Gram blocks [36, 44, 36, 36, 44, 44, 44, 44, 44, 36], charge leak 3.2e-13
+  cvxpy compile time 0.1s, solver time 387.2s
+solver CLARABEL: status optimal, t* = 0.0483363, time 387s, max abs residual 3.1e-12
+|grid min - t*| = 2.8e-07

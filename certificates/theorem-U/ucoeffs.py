@@ -1,7 +1,7 @@
 """Step (1) of the Theorem U certificates, shared by certify_ut_sos.py (primary) and certify_ut.py (alternative):
 exact (arb ball) construction of H~, x0, T0 and of the Fourier coefficients of G~, and the remainder bound eps_E.
 
-Mathematics (proof/o56-refutation-proof.tex, Section 6, Props. R and F'):
+Mathematics (paper/companion/o56-refutation-proof.tex, Section 6, Props. R and F'):
   E = R^210 (extended pair model), x0 = Phi(0), T0 = the 7 tangent vectors at x0, N~ = span(x0, T0)^perp,
     H~ = 2I - Hess F^(x0),   G~(a, b) = L(a,b)^T J_ext(a,b)^T J_ext(a,b) L(a,b)
   (J_ext: centred active-margin Jacobian at L(a,b) x0; L(a,b): frame matrix).  Every entry of J_ext L is a
