@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class="">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class="">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -89,14 +96,14 @@
 
 <div class="main-text">
 <h1 id="a0000000003">2 The problem statement</h1>
-<p> The Lean statement of Conjecture&#160;5.6, in <span class="ttfamily">MAIS05/Defs.lean</span> and <span class="ttfamily">MAIS05/Agenda.lean</span>. These definitions are the problem; the refutation does not change them. </p>
+<p> How can one tell, from the output table alone, which representation a network uses? Schur orthogonality answers this: the centred logits correlate with one character template per representation, and these correlations are the class weights of the conjecture. This chapter gives the Lean statement of Conjecture&#160;5.6, in <span class="ttfamily">MAIS05/Defs.lean</span> and <span class="ttfamily">MAIS05/Agenda.lean</span> (paper §§2–3). These definitions are the problem, and the refutation does not change them. Each of them is stated in Lean. The last four nodes are proved in Lean but not used by the refutation: the template lemma that makes class weights computable, the fact that centring the logits does not change template correlations, and two toy examples. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:logit" data-status="stated">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
     <span class="definition_thmlabel">1</span>
-    <span class="definition_thmtitle">Parameters and logits</span>
+    <span class="definition_thmtitle">Quadratic network: parameters and logits</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
 
@@ -120,9 +127,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L56" target="_blank" rel="noopener" class="lean_decl">MAIS05.Param</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L56" target="_blank" rel="noopener" class="lean_decl">MAIS05.Param</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L70" target="_blank" rel="noopener" class="lean_decl">MAIS05.logit</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L70" target="_blank" rel="noopener" class="lean_decl">MAIS05.logit</a></li>
           
         </ul>
     
@@ -133,7 +140,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   For a finite group \(G\) and width \(m\), \(\Theta _m=(\mathbb R^G)^{3m}\) is the Euclidean space indexed by (neuron \(i\), slot \(u/v/w\), \(g\in G\)). The quadratic network has logits \(f_\theta (a,b)(c)=\sum _i (u_i(a)+v_i(b))^2 w_i(c)\). </p>
+  <p>   For a finite group \(G\) and a width \(m\), the <b class="bfseries">parameter space</b> \(\Theta _m=(\mathbb R^G)^{3m}\) is the Euclidean space indexed by a neuron \(i\), a slot \(u\), \(v\) or \(w\), and a group element \(g\in G\). The <b class="bfseries">quadratic network</b> with parameter \(\theta \) has the logits \(f_\theta (a,b)(c)=\sum _i (u_i(a)+v_i(b))^2 w_i(c)\). In words: neuron \(i\) reads the input \(a\) through \(u_i\) and the input \(b\) through \(v_i\), squares the sum, and adds it to the score of each candidate answer \(c\) with weight \(w_i(c)\). </p>
 
   </div>
 </div>
@@ -187,13 +194,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L179" target="_blank" rel="noopener" class="lean_decl">MAIS05.centeredLogit</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L179" target="_blank" rel="noopener" class="lean_decl">MAIS05.centeredLogit</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L201" target="_blank" rel="noopener" class="lean_decl">MAIS05.classWeight</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L201" target="_blank" rel="noopener" class="lean_decl">MAIS05.classWeight</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L207" target="_blank" rel="noopener" class="lean_decl">MAIS05.keySet</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L207" target="_blank" rel="noopener" class="lean_decl">MAIS05.keySet</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L174" target="_blank" rel="noopener" class="lean_decl">MAIS05.RG</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L174" target="_blank" rel="noopener" class="lean_decl">MAIS05.RG</a></li>
           
         </ul>
     
@@ -204,7 +211,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    For a class \(T\) of nontrivial irreducible characters, \(b_T(\theta )\) is the normalized weight of the centred logits on the isotypic component of \(T\); \(\mathcal R(G)\) is the set of classes. The key set is \(K_\varepsilon (\theta )=\{ T: b_T(\theta )\ge \varepsilon \} \). </p>
+  <p>    For a class \(T\) of nontrivial irreducible characters, the <b class="bfseries">class weight</b> \(b_T(\theta )\) is the normalized weight of the centred logits on the isotypic component of \(T\), and \(\mathcal R(G)\) is the set of classes. The <b class="bfseries">key set</b> is \(K_\varepsilon (\theta )=\{ T: b_T(\theta )\ge \varepsilon \} \). In words: the key set records the representations that the network uses, in the sense that their weight in the output reaches the threshold \(\varepsilon \). </p>
 
   </div>
 </div>
@@ -258,11 +265,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L150" target="_blank" rel="noopener" class="lean_decl">MAIS05.TrainingSelection</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L150" target="_blank" rel="noopener" class="lean_decl">MAIS05.TrainingSelection</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L89" target="_blank" rel="noopener" class="lean_decl">MAIS05.initLaw</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L89" target="_blank" rel="noopener" class="lean_decl">MAIS05.initLaw</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L214" target="_blank" rel="noopener" class="lean_decl">MAIS05.selectionLaw</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L214" target="_blank" rel="noopener" class="lean_decl">MAIS05.selectionLaw</a></li>
           
         </ul>
     
@@ -273,7 +280,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    A training selection is a measurable choice of gradient-flow trajectories of \(L_\lambda =\mathrm{CE}+\lambda \| \theta \| ^2\) from \(\theta _0\sim N(0,\tau ^2 I)\). The selection law \(\mu ^\lambda _t\) is the law of \(K_\varepsilon (\theta (t))\). </p>
+  <p>    A <b class="bfseries">training selection</b> is a measurable choice of gradient-flow trajectories of \(L_\lambda =\mathrm{CE}+\lambda \| \theta \| ^2\), one from each initial point; the initial point is drawn as \(\theta _0\sim N(0,\tau ^2 I)\). The <b class="bfseries">selection law</b> \(\mu ^\lambda _t\) is the law of \(K_\varepsilon (\theta (t))\). In words: draw a Gaussian initialization, train with weight decay \(\lambda \) up to time \(t\), and record the key set; the selection law is the distribution of the recorded set. </p>
 
   </div>
 </div>
@@ -283,7 +290,7 @@
     Definition
     </span>
     <span class="definition_thmlabel">4</span>
-    <span class="definition_thmtitle">Conjecture 5.6, Lean form</span>
+    <span class="definition_thmtitle">Deterministic selection: Conjecture 5.6 in Lean</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
 
@@ -327,11 +334,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Defs.lean#L222" target="_blank" rel="noopener" class="lean_decl">MAIS05.ForAeSmallEps</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Defs.lean#L222" target="_blank" rel="noopener" class="lean_decl">MAIS05.ForAeSmallEps</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Agenda.lean#L220" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56At</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Agenda.lean#L220" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56At</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05/Agenda.lean#L233" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05/Agenda.lean#L233" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56</a></li>
           
         </ul>
     
@@ -342,7 +349,353 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(\texttt{O56At}(m,\tau )\) says that \(m\ge 100\), \(\tau {\gt}0\), selections exist, and for every family of training selections and for a.e. small \(\varepsilon \), \(\lim _{\lambda \to 0^+}\liminf _{t\to \infty }\mu ^\lambda _t(\{ \mathcal R(S_3)\} )=1\): both classes \(\{ \mathrm{sgn},\mathrm{std}\} \) are selected with probability tending to \(1\). Then \(\texttt{O56}=\forall m\ge 100,\  \forall \tau {\gt}0,\  \texttt{O56At}(m,\tau )\). The audit checked that this is faithful to the agenda’s Conjecture&#160;5.6, and if anything weaker; the source is quoted in <span class="ttfamily">MAIS05/Agenda.lean</span>. </p>
+  <p>    The proposition \(\texttt{O56At}(m,\tau )\) says that \(m\ge 100\), that \(\tau {\gt}0\), that selections exist, and that for every family of training selections and for almost every small \(\varepsilon \), \(\lim _{\lambda \to 0^+}\liminf _{t\to \infty }\mu ^\lambda _t(\{ \mathcal R(S_3)\} )=1\). In words: both classes \(\{ \mathrm{sgn},\mathrm{std}\} \) are selected with probability tending to \(1\), first as \(t\to \infty \) and then as \(\lambda \to 0\). The conjecture \(\texttt{O56}\) asserts \(\texttt{O56At}(m,\tau )\) for every \(m\ge 100\) and every \(\tau {\gt}0\); this is <b class="bfseries">deterministic selection</b> for \(S_3\). The audit of the Lean statements found it faithful to the agenda’s Conjecture&#160;5.6, and if anything weaker; the source is quoted in <span class="ttfamily">MAIS05/Agenda.lean</span>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="ex:onecon" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">5</span>
+    <span class="proposition_thmtitle">A sanity check with one constraint</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#ex:onecon">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000021"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L498" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.onecon_euler</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L513" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.onecon_mu</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L530" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.onecon_critical</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L543" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.onecon_kkt_of_critical</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L562" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.onecon_gammaBar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(q\) be a single cubic form on a finite-dimensional inner product space. Then \(\langle \theta ,\nabla q(\theta )\rangle =3q(\theta )\); a point \(\theta \) with \(q(\theta )=1\) is a KKT point \(2\theta =\mu \nabla q(\theta )\) exactly when it is a critical point of \(q\) on its sphere, and then \(\mu =2\| \theta \| ^2/3\); and \(\bar\gamma (\varphi )=q(\varphi )\) on the unit sphere. In words: with nothing to compete with, maximizing the normalized margin is maximizing a cubic form on the sphere. Lean states the example for an abstract cubic form; the paper’s preliminary remark that the loss is then a function of \(q\) alone is not stated. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000021">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Euler’s identity for a cubic form, paired with \(\theta \). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:templates" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6</span>
+    <span class="lemma_thmtitle">Templates</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#lem:templates">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000022"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:logit">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Templates.lean#L132" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_a</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Templates.lean#L187" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_b</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Templates.lean#L268" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_c</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Templates.lean#L332" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_c_projection</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/UnitaryTrick.lean#L113" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.exists_conj_unitary</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/UnitaryTrick.lean#L176" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.isotypicSubspace_conjBy</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/UnitaryTrick.lean#L191" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_c_of_rep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/UnitaryTrick.lean#L238" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.templates_c_irr</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\chi \) be a nontrivial irreducible character of \(G\) and \(\psi _\chi (a,b,c)=\chi (abc^{-1})\). (a) \(\langle g,\psi _\chi \rangle =0\) for every function \(g\) on \(G^3\) that depends on only two of the three variables. (b) \(\langle f_\theta ,\psi _\chi \rangle =2\sum _i\Lambda _\chi (u_i,v_i,w_i)\). (c) \(\Lambda _\chi (u,v,w)=\mathrm{tr}(\hat u(\bar\rho )\hat v(\bar\rho )\hat w(\bar\rho )^*)\), so \(\Lambda _\chi \) depends only on the components of \(u,v,w\) in \(V_{[\rho ]}\). Part (c) is proved for every matrix representation affording \(\chi \), irreducible or not, made unitary by Weyl’s unitary trick (<span class="ttfamily">exists_conj_unitary</span>: it is conjugate to a unitary representation with the same character and the same isotypic subspace); the trace formula is stated for the unitary conjugate, which is the paper’s convention. In words: a character template sees only the cross term \(2u_i(a)v_i(b)w_i(c)\) of each neuron, and of that only the components in the isotypic subspace of \(\rho \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000022">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>(a) A sum of a nontrivial irreducible character over the group vanishes. (b) Expand the square; the two squared terms depend on two variables only. (c) Average \(\rho (g)^*\rho (g)\) over the group to get an invariant inner product, and conjugate \(\rho \) to a unitary representation; then write \(\overline{\chi (abc^{-1})}\) as a trace of a product of three matrices. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:elem-c" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">7</span>
+    <span class="lemma_thmtitle">Centring does not change template correlations</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#lem:elem-c">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000023"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Templates.lean#L215" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.elem_c</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For every nontrivial irreducible character \(\chi \) and every activation, \(\langle \tilde\ell _\theta ,\psi _\chi \rangle =\langle f_\theta ,\psi _\chi \rangle \) (part (c) of the paper’s Elementary properties). In words: subtracting the mean over the candidate answer does not change the correlation with any nontrivial template. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000023">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The subtracted term depends on \((a,b)\) only; apply Lemma&#160;<a href="sect0002.html#lem:templates">6</a>(a). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="ex:signonly" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">8</span>
+    <span class="proposition_thmtitle">A sign-only network cannot classify</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0002.html#ex:signonly">#</a>
+    
+    <a class="icon proof" href="sect0002.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0005.html#def:fam">Definition 42</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#def:sgn">Definition 12</a></li>
+          
+          <li><a href="sect0002.html#lem:templates">Lemma 6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L259" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.thetaSgn</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L275" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_logit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L284" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_centeredLogit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L299" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_orthogonal</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L346" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_classWeight_std</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L390" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_classWeight_sgn</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L425" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_keySet</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L477" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.signonly_margin</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L444" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_eq_zero_of_w_sign</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L464" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin_nonpos_of_w_sign</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For \(G=S_3\) and the single neuron \(u=v=w=\mathrm{sgn}\): \(f(a,b)(c)=2\, \mathrm{sgn}\, c+2\psi _{\mathrm{sgn}}(a,b,c)\), \(b_{\mathrm{std}}=0\), \(b_{\mathrm{sgn}}=1/\sqrt2\), the key set is \(\{ \mathrm{sgn}\} \) for every \(\varepsilon \in (0,1/\sqrt2]\), and \(q_{\min }\le 0\). More generally, every network whose output functions depend only on the sign has \(q_{\min }\le 0\). In words: the sign character is not faithful, so a network that uses only it gives the same score to the correct answer and to a wrong one. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The correct answer \(ab\) and the wrong answer \(abg\), with \(g\) a \(3\)-cycle, have the same sign, hence the same logit. </p>
 
   </div>
 </div>

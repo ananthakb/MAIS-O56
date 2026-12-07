@@ -4,9 +4,9 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Trigonometric polynomials, DFT and SOS · Conjecture 5.6 (O56) is false</title>
-<link rel="next" href="sect0009.html" title="The certified matrix family and the finite hypothesis" />
-<link rel="prev" href="sect0007.html" title="The extended pair model and Prop. R" />
+<title>Trigonometric polynomials and sums of squares · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0009.html" title="The certified matrix family and the finite certificate" />
+<link rel="prev" href="sect0007.html" title="The extended pair model and the two-angle reduction" />
 <link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class="">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -88,14 +95,14 @@
 
 
 <div class="main-text">
-<h1 id="a0000000009">8 Trigonometric polynomials, DFT and SOS</h1>
-<p> <span class="ttfamily">TrigPoly.lean</span>, <span class="ttfamily">SOSLemma.lean</span> and <span class="ttfamily">FourierSOS.lean</span>: a matrix family of bidegree \(\le (6,6)\) is determined by its \(13\times 13\) samples, and a sum-of-Hermitian-squares identity with a small residual gives a uniform lower bound. Proof document §6.4. </p>
+<h1 id="a0000000009">8 Trigonometric polynomials and sums of squares</h1>
+<p> Two facts turn a bound at infinitely many frame angles into a finite computation. A matrix family whose entries have degree at most \(6\) in each angle is determined by its \(13\times 13\) samples, and a sum-of-Hermitian-squares identity with a small residual gives a uniform lower bound (<span class="ttfamily">TrigPoly.lean</span>, <span class="ttfamily">SOSLemma.lean</span> and <span class="ttfamily">FourierSOS.lean</span>; paper §§8.5–8.6 and its certificate appendix). Every result in this chapter is proved in Lean. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:trigpoly" data-status="stated">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">52</span>
+    <span class="definition_thmlabel">69</span>
     <span class="definition_thmtitle">Two-variable trigonometric polynomials</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -120,13 +127,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L39" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigIdx</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L39" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigIdx</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigBasis</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigBasis</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L49" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L49" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R</a></li>
           
         </ul>
     
@@ -137,7 +144,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   \(f:\mathbb R^2\to \mathbb C\) is \(\texttt{TrigPoly2}\, N\) if \(f(\alpha ,\beta )=\sum _{|k|,|l|\le N}c_{kl}\, e^{i(k\alpha +l\beta )}\); <span class="ttfamily">TrigPoly2R</span> is the same for real-valued \(f\). </p>
+  <p>   A function \(f:\mathbb R^2\to \mathbb C\) is a <b class="bfseries">trigonometric polynomial</b> of degree at most \(N\) in each variable, \(\texttt{TrigPoly2}\, N\), if \(f(\alpha ,\beta )=\sum _{|k|,|l|\le N}c_{kl}\, e^{i(k\alpha +l\beta )}\). The predicate <span class="ttfamily">TrigPoly2R</span> is the same for real-valued \(f\). </p>
 
   </div>
 </div>
@@ -146,7 +153,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">53</span>
+    <span class="lemma_thmlabel">70</span>
     <span class="lemma_thmtitle">Closure properties</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -158,7 +165,7 @@
 
     <a class="icon proof" href="sect0008.html#lem:trig-closure">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -174,7 +181,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:trigpoly">Definition 52</a></li>
+          <li><a href="sect0008.html#def:trigpoly">Definition 69</a></li>
           
         </ul>
     
@@ -194,37 +201,37 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L117" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.const</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L117" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.const</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L83" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L83" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L102" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.sum</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L102" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.sum</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mul</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mul</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L120" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mono</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L120" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mono</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L227" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.const</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L227" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.const</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L229" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L229" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L241" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sub</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L241" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sub</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L245" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sum</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L245" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sum</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L249" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mul</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L249" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mul</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L233" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.const_mul</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L233" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.const_mul</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mono</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mono</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L259" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.cos_fst</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L259" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.cos_fst</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L260" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sin_fst</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L260" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sin_fst</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L261" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.cos_snd</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L261" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.cos_snd</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L262" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sin_snd</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L262" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.sin_snd</a></li>
           
         </ul>
     
@@ -235,11 +242,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    Constants, \(\cos \) and \(\sin \) of \(\alpha \) or \(\beta \) (degree \(1\)), sums, differences, scalar multiples and finite sums; products, with degrees adding; monotonicity in \(N\). </p>
+  <p>    Constants are trigonometric polynomials, and so are \(\cos \) and \(\sin \) of \(\alpha \) or \(\beta \), with degree \(1\). Trigonometric polynomials are closed under sums, differences, scalar multiples and finite sums, and under products, with degrees adding. A polynomial of degree at most \(N\) also has degree at most \(N'\) for every \(N'\ge N\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000049">
+<div class="proof_wrapper" id="a0000000064">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -256,7 +263,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">54</span>
+    <span class="definition_thmlabel">71</span>
     <span class="definition_thmtitle">Sample points and the 2-D DFT</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -281,11 +288,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L268" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.samplePt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L268" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.samplePt</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L271" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L271" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L402" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2Mat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L402" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2Mat</a></li>
           
         </ul>
     
@@ -296,7 +303,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   \(\mathrm{dft2}_M f(k,l)=\frac1{M^2}\sum _{a,b{\lt}M}f(2\pi a/M,2\pi b/M)\, e^{-i(k2\pi a/M+l2\pi b/M)}\), and entrywise for matrices. </p>
+  <p>   The <b class="bfseries">two-dimensional DFT</b> of \(f\) on the \(M\times M\) grid of sample points is \(\mathrm{dft2}_M f(k,l)=\frac1{M^2}\sum _{a,b{\lt}M}f(2\pi a/M,2\pi b/M)\, e^{-i(k2\pi a/M+l2\pi b/M)}\), and it acts entrywise on matrices. </p>
 
   </div>
 </div>
@@ -305,7 +312,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">55</span>
+    <span class="lemma_thmlabel">72</span>
     <span class="lemma_thmtitle">Orthogonality of roots of unity</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -317,7 +324,7 @@
 
     <a class="icon proof" href="sect0008.html#lem:roots">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -333,7 +340,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:dft">Definition 54</a></li>
+          <li><a href="sect0008.html#def:dft">Definition 71</a></li>
           
         </ul>
     
@@ -353,7 +360,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L278" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sum_range_exp_samplePt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L278" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sum_range_exp_samplePt</a></li>
           
         </ul>
     
@@ -364,11 +371,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(\sum _{a{\lt}M}e^{ij2\pi a/M}=M\) if \(M\mid j\), and \(0\) otherwise. </p>
+  <p>    For every integer \(j\), the sum \(\sum _{a{\lt}M}e^{ij2\pi a/M}\) equals \(M\) if \(M\) divides \(j\), and \(0\) otherwise. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000050">
+<div class="proof_wrapper" id="a0000000065">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -376,7 +383,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Geometric sum. </p>
+  <p>This is a geometric sum. </p>
 
   </div>
 </div>
@@ -385,8 +392,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">56</span>
-    <span class="theorem_thmtitle">Exact sampling</span>
+    <span class="theorem_thmlabel">73</span>
+    <span class="theorem_thmtitle">Exact DFT</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -397,7 +404,7 @@
 
     <a class="icon proof" href="sect0008.html#thm:sampling">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -413,9 +420,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:trigpoly">Definition 52</a></li>
+          <li><a href="sect0008.html#def:trigpoly">Definition 69</a></li>
           
-          <li><a href="sect0008.html#lem:roots">Lemma 55</a></li>
+          <li><a href="sect0008.html#lem:roots">Lemma 72</a></li>
           
         </ul>
     
@@ -435,13 +442,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L356" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2_eq_coeff</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L356" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.dft2_eq_coeff</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L383" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.eq_sum_dft2</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L383" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.eq_sum_dft2</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L406" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.eq_sum_dft2Mat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L406" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.eq_sum_dft2Mat</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/TrigPoly.lean#L414" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.map_ofReal_eq_sum_dft2Mat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/TrigPoly.lean#L414" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.map_ofReal_eq_sum_dft2Mat</a></li>
           
         </ul>
     
@@ -452,11 +459,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If \(2N{\lt}M\), the DFT of the samples of a \(\texttt{TrigPoly2}\, N\) returns its coefficients exactly, and \(f(\alpha ,\beta )=\sum _{|k|,|l|\le N}\mathrm{dft2}_Mf(k,l)\, e^{i(k\alpha +l\beta )}\) everywhere; the same for matrix-valued and real matrix-valued families. </p>
+  <p>    If \(2N{\lt}M\), the DFT of the samples of a \(\texttt{TrigPoly2}\, N\) returns its coefficients without error, and \(f(\alpha ,\beta )=\sum _{|k|,|l|\le N}\mathrm{dft2}_Mf(k,l)\, e^{i(k\alpha +l\beta )}\) everywhere; the same holds for matrix-valued and real matrix-valued families. In words: a trigonometric polynomial of low degree is determined by finitely many samples, and the DFT recovers it. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000051">
+<div class="proof_wrapper" id="a0000000066">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -464,7 +471,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Lemma&#160;<a href="sect0008.html#lem:roots">55</a>: \(|k-k'|{\lt}M\) for \(|k|,|k'|\le N\). </p>
+  <p>Apply Lemma&#160;<a href="sect0008.html#lem:roots">72</a>: for \(|k|,|k'|\le N\) we have \(|k-k'|{\lt}M\), so distinct frequencies do not alias. </p>
 
   </div>
 </div>
@@ -473,8 +480,8 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">57</span>
-    <span class="definition_thmtitle">SOS data</span>
+    <span class="definition_thmlabel">74</span>
+    <span class="definition_thmtitle">Sum-of-squares data</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
 
@@ -498,19 +505,19 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L52" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.box</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L52" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.box</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L58" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.OnTorus</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L58" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.OnTorus</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L92" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Kz</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L92" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Kz</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L96" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Wz</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L96" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Wz</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L100" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.resid</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L100" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.resid</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L107" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.frob</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L107" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.frob</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L111" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.vnormSq</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L111" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.vnormSq</a></li>
           
         </ul>
     
@@ -521,7 +528,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   \(K(z)=\sum _{e\in \{ -1,0,1\} ^2}z^e\hat K_e\), \(W(z)=\sum _{q\in \{ 0,1\} ^2}z^qY_q\), the residuals \(R_e=\hat K_e-\varepsilon _0[e=0]I-\sum _{q-p=e}Y_p^*Y_q\) and the Frobenius norm \(\| A\| _F=(\sum |A_{ij}|^2)^{1/2}\), written out explicitly; the torus \(|z_1|=|z_2|=1\). </p>
+  <p>   This node defines \(K(z)=\sum _{e\in \{ -1,0,1\} ^2}z^e\hat K_e\) and \(W(z)=\sum _{q\in \{ 0,1\} ^2}z^qY_q\), the <b class="bfseries">residuals</b> \(R_e=\hat K_e-\varepsilon _0[e=0]I-\sum _{q-p=e}Y_p^*Y_q\), the Frobenius norm \(\| A\| _F=(\sum |A_{ij}|^2)^{1/2}\), written out explicitly, and the torus \(|z_1|=|z_2|=1\). In words: the residual \(R_e\) measures, coefficient by coefficient, how far \(K(z)-\varepsilon _0I\) is from the sum of Hermitian squares \(W(z)^*W(z)\). </p>
 
   </div>
 </div>
@@ -530,8 +537,8 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">58</span>
-    <span class="lemma_thmtitle">Algebraic SOS identity</span>
+    <span class="lemma_thmlabel">75</span>
+    <span class="lemma_thmtitle">Algebraic sum-of-squares identity</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -542,7 +549,7 @@
 
     <a class="icon proof" href="sect0008.html#lem:sos-identity">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -558,7 +565,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:sos-data">Definition 57</a></li>
+          <li><a href="sect0008.html#def:sos-data">Definition 74</a></li>
           
         </ul>
     
@@ -578,7 +585,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Kz_sub_eq</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.Kz_sub_eq</a></li>
           
         </ul>
     
@@ -589,11 +596,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    On the torus, \(K(z)-\varepsilon _0I=W(z)^*W(z)+\sum _ez^eR_e\). </p>
+  <p>    On the torus, \(K(z)-\varepsilon _0I=W(z)^*W(z)+\sum _ez^eR_e\). In words: on the torus, \(K(z)-\varepsilon _0I\) is a sum of Hermitian squares plus the residuals. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000052">
+<div class="proof_wrapper" id="a0000000067">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -601,7 +608,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(\overline{z^p}z^q=z^{q-p}\) on the torus. </p>
+  <p>On the torus, \(\overline{z^p}z^q=z^{q-p}\). </p>
 
   </div>
 </div>
@@ -610,8 +617,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">59</span>
-    <span class="theorem_thmtitle">SOS bound</span>
+    <span class="theorem_thmlabel">76</span>
+    <span class="theorem_thmtitle">Sum-of-squares bound</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -622,7 +629,7 @@
 
     <a class="icon proof" href="sect0008.html#thm:sos-bound">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -638,7 +645,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#lem:sos-identity">Lemma 58</a></li>
+          <li><a href="sect0008.html#lem:sos-identity">Lemma 75</a></li>
           
         </ul>
     
@@ -658,11 +665,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L188" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.norm_qform_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L188" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.norm_qform_le</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L208" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.sos_bound</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L208" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.sos_bound</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SOSLemma.lean#L242" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.sos_bound_real</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SOSLemma.lean#L242" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOS.sos_bound_real</a></li>
           
         </ul>
     
@@ -673,11 +680,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If \(\sum _e\| R_e\| _F\le \eta \), then \((\varepsilon _0-\eta )\| v\| ^2\le \mathrm{Re}\, v^*K(z)v\) for every \(z\) on the torus and every \(v\). No eigenvalue computation is needed. </p>
+  <p>    If \(\sum _e\| R_e\| _F\le \eta \), then \((\varepsilon _0-\eta )\| v\| ^2\le \mathrm{Re}\, v^*K(z)v\) for every \(z\) on the torus and every \(v\). No eigenvalue computation is needed. In words: a sum of Hermitian squares is positive semidefinite at every point, so residuals of total size \(\eta \) lower the bound by at most \(\eta \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000053">
+<div class="proof_wrapper" id="a0000000068">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -685,7 +692,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(v^*W^*Wv=\| Wv\| ^2\ge 0\), and \(|v^*Av|\le \| A\| _F\| v\| ^2\) (Cauchy–Schwarz). </p>
+  <p>The sum of squares contributes \(v^*W^*Wv=\| Wv\| ^2\ge 0\), and each residual contributes at most \(\| R_e\| _F\| v\| ^2\) in absolute value, because \(|v^*Av|\le \| A\| _F\| v\| ^2\) (Cauchy–Schwarz). </p>
 
   </div>
 </div>
@@ -694,7 +701,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">60</span>
+    <span class="definition_thmlabel">77</span>
     <span class="definition_thmtitle">Affine and off-affine Fourier coefficients</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -719,11 +726,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:dft">Definition 54</a></li>
+          <li><a href="sect0008.html#def:dft">Definition 71</a></li>
           
-          <li><a href="sect0008.html#def:sos-data">Definition 57</a></li>
+          <li><a href="sect0008.html#def:sos-data">Definition 74</a></li>
           
-          <li><a href="sect0008.html#def:trigpoly">Definition 52</a></li>
+          <li><a href="sect0008.html#def:trigpoly">Definition 69</a></li>
           
         </ul>
     
@@ -743,15 +750,15 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L35" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cfMat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L35" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cfMat</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L39" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.khatOf</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L39" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.khatOf</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.affIdx</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.affIdx</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.offIdx</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.offIdx</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.epsE</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.epsE</a></li>
           
         </ul>
     
@@ -762,7 +769,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    For a real family \(K(\alpha ,\beta )\): <span class="ttfamily">cfMat</span> are the \(13\times 13\) DFT coefficients of its samples, \(\hat K_e=\texttt{cfMat}(3e_1,3e_2)\) for \(e\in \{ -1,0,1\} ^2\), and \(\varepsilon _E(K)=\sum \| \texttt{cfMat}(k,l)\| _F\) over the other \((k,l)\in [-6,6]^2\). </p>
+  <p>    For a real family \(K(\alpha ,\beta )\), <span class="ttfamily">cfMat</span> holds the \(13\times 13\) DFT coefficients of its samples. The <b class="bfseries">affine coefficients</b> are \(\hat K_e=\texttt{cfMat}(3e_1,3e_2)\) for \(e\in \{ -1,0,1\} ^2\), and the <b class="bfseries">off-affine mass</b> is \(\varepsilon _E(K)=\sum \| \texttt{cfMat}(k,l)\| _F\) over the other \((k,l)\in [-6,6]^2\). </p>
 
   </div>
 </div>
@@ -771,7 +778,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">61</span>
+    <span class="lemma_thmlabel">78</span>
     <span class="lemma_thmtitle">Fourier decomposition</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -783,7 +790,7 @@
 
     <a class="icon proof" href="sect0008.html#lem:fourier-split">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -799,9 +806,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#def:fourier-split">Definition 60</a></li>
+          <li><a href="sect0008.html#def:fourier-split">Definition 77</a></li>
           
-          <li><a href="sect0008.html#thm:sampling">Theorem 56</a></li>
+          <li><a href="sect0008.html#thm:sampling">Theorem 73</a></li>
           
         </ul>
     
@@ -821,7 +828,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L105" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.map_eq_Kz_add_rest</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L105" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.map_eq_Kz_add_rest</a></li>
           
         </ul>
     
@@ -832,11 +839,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    If every entry of \(K\) is \(\texttt{TrigPoly2R}\, 6\), then \(K(\alpha ,\beta )=K(e^{3i\alpha },e^{3i\beta })+\sum _{\mathrm{off}}e^{i(k\alpha +l\beta )}\texttt{cfMat}(k,l)\). </p>
+  <p>    If every entry of \(K\) is \(\texttt{TrigPoly2R}\, 6\), then \(K(\alpha ,\beta )=K(e^{3i\alpha },e^{3i\beta })+\sum _{\mathrm{off}}e^{i(k\alpha +l\beta )}\texttt{cfMat}(k,l)\). In words: the family splits into its affine part, evaluated at \(z=(e^{3i\alpha },e^{3i\beta })\), and the off-affine frequencies. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000054">
+<div class="proof_wrapper" id="a0000000069">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -844,7 +851,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Exact sampling with \(2\cdot 6{\lt}13\), split by frequency. </p>
+  <p>Apply exact sampling (here \(2\cdot 6{\lt}13\)) and split the sum by frequency. </p>
 
   </div>
 </div>
@@ -853,8 +860,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">62</span>
-    <span class="theorem_thmtitle">Uniform bound from finitely many samples</span>
+    <span class="theorem_thmlabel">79</span>
+    <span class="theorem_thmtitle">Sum-of-squares lemma</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -865,7 +872,7 @@
 
     <a class="icon proof" href="sect0008.html#thm:fourier-sos">#</a>
     
-    <a class="icon proof" href="sect0008.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0008.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -881,9 +888,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0008.html#lem:fourier-split">Lemma 61</a></li>
+          <li><a href="sect0008.html#lem:fourier-split">Lemma 78</a></li>
           
-          <li><a href="sect0008.html#thm:sos-bound">Theorem 59</a></li>
+          <li><a href="sect0008.html#thm:sos-bound">Theorem 76</a></li>
           
         </ul>
     
@@ -903,7 +910,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/FourierSOS.lean#L119" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.fourier_sos_bound</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/FourierSOS.lean#L119" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.fourier_sos_bound</a></li>
           
         </ul>
     
@@ -914,11 +921,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If every entry of \(K\) is \(\texttt{TrigPoly2R}\, 6\) and the SOS residual of \(\hat K\) is at most \(\eta \), then \((\varepsilon _0-\eta -\varepsilon _E(K))\| v\| ^2\le v^\top K(\alpha ,\beta )v\) for all \(\alpha ,\beta \) and all real \(v\). </p>
+  <p>    If every entry of \(K\) is \(\texttt{TrigPoly2R}\, 6\) and the SOS residual of \(\hat K\) is at most \(\eta \), then \((\varepsilon _0-\eta -\varepsilon _E(K))\| v\| ^2\le v^\top K(\alpha ,\beta )v\) for all \(\alpha ,\beta \) and all real \(v\). In words: if the affine Fourier part of \(K\), minus \(\varepsilon _0\), is a sum of Hermitian squares up to residuals of total size \(\eta \), then every \(K(\alpha ,\beta )\) has all eigenvalues at least \(\varepsilon _0-\eta -\varepsilon _E(K)\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000055">
+<div class="proof_wrapper" id="a0000000070">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -926,7 +933,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Lemma&#160;<a href="sect0008.html#lem:fourier-split">61</a>, the SOS bound on the affine part, and \(|v^\top Av|\le \| A\| _F\| v\| ^2\) on the rest. </p>
+  <p>Combine Lemma&#160;<a href="sect0008.html#lem:fourier-split">78</a>, the sum-of-squares bound on the affine part, and \(|v^\top Av|\le \| A\| _F\| v\| ^2\) on the rest. </p>
 
   </div>
 </div>
@@ -937,11 +944,11 @@
 </div> <!-- wrapper -->
 
 <nav class="prev_up_next">
-  <a href="sect0007.html" title="The extended pair model and Prop. R"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0007.html" title="The extended pair model and the two-angle reduction"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0009.html" title="The certified matrix family and the finite hypothesis"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0009.html" title="The certified matrix family and the finite certificate"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

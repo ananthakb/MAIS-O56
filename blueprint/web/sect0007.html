@@ -4,8 +4,8 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The extended pair model and Prop. R · Conjecture 5.6 (O56) is false</title>
-<link rel="next" href="sect0008.html" title="Trigonometric polynomials, DFT and SOS" />
+<title>The extended pair model and the two-angle reduction · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0008.html" title="Trigonometric polynomials and sums of squares" />
 <link rel="prev" href="sect0006.html" title="The bridge to normal-space positivity" />
 <link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class="">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -88,14 +95,14 @@
 
 
 <div class="main-text">
-<h1 id="a0000000008">7 The extended pair model and Prop. R</h1>
-<p> <span class="ttfamily">ExtModel.lean</span>: the reduction of <span class="ttfamily">S3SOSCN</span> (all \(p\in \mathbb T^7\)) to a statement about a fixed extended model depending only on the two frame angles \((\alpha ,\beta )\). Proof document §6.2–6.3; in Lean the reduction is an exact transport, not the paper’s compression argument. </p>
+<h1 id="a0000000008">7 The extended pair model and the two-angle reduction</h1>
+<p> The five angles \(t_j\) rotate the hidden basis of pair \(j\). For the true network this rotation is an exact symmetry only where the two neurons of a pair have equal outputs; the <b class="bfseries">extended pair model</b> enlarges the model so that it becomes an exact symmetry everywhere. This chapter (<span class="ttfamily">ExtModel.lean</span>; paper §§8.4–8.5) uses it to reduce <span class="ttfamily">S3SOSCN</span>, a statement about all \(p\in \mathbb T^7\), to a statement about a fixed extended model that depends only on the two frame angles \((\alpha ,\beta )\). In Lean the reduction is an exact transport rather than the compression argument of the paper. Every result in this chapter is proved in Lean. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:ext" data-status="stated">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">38</span>
+    <span class="definition_thmlabel">55</span>
     <span class="definition_thmtitle">The extended pair model</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -140,15 +147,15 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L61" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtIdx</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L64" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtIdx</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L65" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtE</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L68" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtE</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L68" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L71" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L133" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L136" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L226" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginExt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L229" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginExt</a></li>
           
         </ul>
     
@@ -159,7 +166,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(E=\mathbb R^{210}\) adds to the \(180\) coordinates of \(\Theta _{10}\) thirty coordinates \(\varepsilon _j(c)\), one per pair \(j{\lt}5\) and \(c\in S_3\). The extended logit is \(f_{\mathrm{ext}}(\theta )(a,b,c)=\sum _i(u_i(a)+v_i(b))^2w_i(c)+\sum _j\sqrt2\, z_{j0}z_{j1}\varepsilon _j(c)=\sum _j z_j^\top W_j(c)z_j\) with \(W_j=\begin{pmatrix} w_{2j}
+  <p>    The space \(E=\mathbb R^{210}\) adds to the \(180\) coordinates of \(\Theta _{10}\) thirty coordinates \(\varepsilon _j(c)\), one for each pair \(j{\lt}5\) and each \(c\in S_3\). The extended logit is \(f_{\mathrm{ext}}(\theta )(a,b,c)=\sum _i(u_i(a)+v_i(b))^2w_i(c)+\sum _j\sqrt2\, z_{j0}z_{j1}\varepsilon _j(c)=\sum _j z_j^\top W_j(c)z_j\) with \(W_j=\begin{pmatrix} w_{2j}
 
 & \varepsilon _j/\sqrt2
 
@@ -167,7 +174,7 @@
 
 & w_{2j+1}
 
-\end{pmatrix}\). \(\iota :\Theta _{10}\to E\) is the isometric slice \(\varepsilon =0\). </p>
+\end{pmatrix}\). The map \(\iota :\Theta _{10}\to E\) is the isometric slice \(\varepsilon =0\). In words: each pair of neurons gets a symmetric \(2\times 2\) output matrix \(W_j\), and the true model is the slice where the off-diagonal entries vanish. </p>
 
   </div>
 </div>
@@ -176,7 +183,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">39</span>
+    <span class="definition_thmlabel">56</span>
     <span class="definition_thmtitle">Extended second variation</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -201,7 +208,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ext">Definition 38</a></li>
+          <li><a href="sect0007.html#def:ext">Definition 55</a></li>
           
         </ul>
     
@@ -221,19 +228,19 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L230" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1Ext</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L233" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1Ext</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L234" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Ext</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L237" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Ext</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L157" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L160" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L238" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Bil</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L241" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Bil</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L277" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cD1Ext</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L280" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cD1Ext</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L270" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L273" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L289" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L292" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt</a></li>
           
         </ul>
     
@@ -244,7 +251,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    The linear and quadratic parts of the extended margins, the symmetric bilinear form of the quadratic part, and the extended second variation \(Q_{\mathrm{ext}}(\theta ;h)=2\| h\| ^2-2\mu _0\sum _AD_2+\frac{2\mu _0}{C}\sum _A(D_1-\bar D_1)^2\) with its bilinear form \(Q_{\mathrm{ext}}(\theta ;h,k)\). </p>
+  <p>    This node defines the linear and quadratic parts of the extended margins, the symmetric bilinear form of the quadratic part, and the <b class="bfseries">extended second variation</b> \(Q_{\mathrm{ext}}(\theta ;h)=2\| h\| ^2-2\mu _0\sum _AD_2+\frac{2\mu _0}{C}\sum _A(D_1-\bar D_1)^2\), with its bilinear form \(Q_{\mathrm{ext}}(\theta ;h,k)\). The formula is that of the true model, applied to the extended margins. </p>
 
   </div>
 </div>
@@ -253,7 +260,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">40</span>
+    <span class="lemma_thmlabel">57</span>
     <span class="lemma_thmtitle">Exact cubic expansion of the extended margins</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -265,7 +272,7 @@
 
     <a class="icon proof" href="sect0007.html#lem:ext-expansion">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -281,7 +288,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          <li><a href="sect0007.html#def:QformExt">Definition 56</a></li>
           
         </ul>
     
@@ -301,19 +308,19 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L142" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_eq</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L145" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_eq</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L180" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L242" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginExt_add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L245" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginExt_add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L190" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil_self</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L193" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil_self</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L195" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil_comm</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L198" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2bil_comm</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L294" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_eq_QbilExt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L297" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_eq_QbilExt</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L298" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_comm</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L301" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_comm</a></li>
           
         </ul>
     
@@ -324,11 +331,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(q_{\mathrm{ext}}(\theta +h)=q_{\mathrm{ext}}(\theta )+D_1+D_2+q_{\mathrm{ext}}(h)\) exactly; \(D_2\) is the diagonal of a symmetric bilinear form, and \(Q_{\mathrm{ext}}(\theta ;h)=Q_{\mathrm{ext}}(\theta ;h,h)\) with a symmetric bilinear form. </p>
+  <p>    The extended margins satisfy \(q_{\mathrm{ext}}(\theta +h)=q_{\mathrm{ext}}(\theta )+D_1+D_2+q_{\mathrm{ext}}(h)\), with no remainder. The quadratic part \(D_2\) is the diagonal of a symmetric bilinear form, and \(Q_{\mathrm{ext}}(\theta ;h)=Q_{\mathrm{ext}}(\theta ;h,h)\) with a symmetric bilinear form. In words: like the true model, the extended model has terminating cubic expansions, and its second variation is a quadratic form. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000041">
+<div class="proof_wrapper" id="a0000000056">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -336,7 +343,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p><span class="ttfamily">ring</span> on the pair form \(z_j^\top W_j z_j\). </p>
+  <p>Each identity is <span class="ttfamily">ring</span> on the pair form \(z_j^\top W_j z_j\). </p>
 
   </div>
 </div>
@@ -345,7 +352,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">41</span>
+    <span class="definition_thmlabel">58</span>
     <span class="definition_thmtitle">Pair rotations</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -370,7 +377,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ext">Definition 38</a></li>
+          <li><a href="sect0007.html#def:ext">Definition 55</a></li>
           
         </ul>
     
@@ -390,9 +397,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L339" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.rotM</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L342" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.rotM</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L497" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L500" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot</a></li>
           
         </ul>
     
@@ -403,7 +410,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(\hat M(s)\), \(s\in \mathbb R^5\): on pair \(j\), with \(R=R(s_j)\), \((u_{2j},u_{2j+1})\mapsto R(u_{2j},u_{2j+1})\), \((v_{2j},v_{2j+1})\mapsto R(v_{2j},v_{2j+1})\) pointwise and \(W_j\mapsto RW_jR^\top \). It is a linear isometry of \(E\). </p>
+  <p>    For \(s\in \mathbb R^5\), the <b class="bfseries">pair rotation</b> \(\hat M(s)\) acts on pair \(j\) through the rotation \(R=R(s_j)\): it maps \((u_{2j},u_{2j+1})\mapsto R(u_{2j},u_{2j+1})\) and \((v_{2j},v_{2j+1})\mapsto R(v_{2j},v_{2j+1})\) pointwise, and \(W_j\mapsto RW_jR^\top \). It is a linear isometry of \(E\). In words: a pair rotation turns the hidden basis of each pair, with one angle per pair. </p>
 
   </div>
 </div>
@@ -412,8 +419,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">42</span>
-    <span class="theorem_thmtitle">Pair rotations are exact symmetries</span>
+    <span class="theorem_thmlabel">59</span>
+    <span class="theorem_thmtitle">Pair rotations are symmetries of the extended model</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -424,7 +431,7 @@
 
     <a class="icon proof" href="sect0007.html#thm:pairRot">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -440,9 +447,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:pairRot">Definition 41</a></li>
+          <li><a href="sect0007.html#def:pairRot">Definition 58</a></li>
           
-          <li><a href="sect0007.html#lem:ext-expansion">Lemma 40</a></li>
+          <li><a href="sect0007.html#lem:ext-expansion">Lemma 57</a></li>
           
         </ul>
     
@@ -462,15 +469,15 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L514" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot_pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L517" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot_pairRot</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L518" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot_zero</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L521" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairRot_zero</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L582" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L585" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_pairRot</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L610" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L613" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_pairRot</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L615" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L618" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_pairRot</a></li>
           
         </ul>
     
@@ -481,11 +488,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    \(\hat M(s)\hat M(s')=\hat M(s+s')\), and \(f_{\mathrm{ext}}\), \(Q_{\mathrm{ext}}\) and its bilinear form are invariant: \(Q_{\mathrm{ext}}(\hat M\theta ;\hat Mh)=Q_{\mathrm{ext}}(\theta ;h)\). </p>
+  <p>    Pair rotations compose additively, \(\hat M(s)\hat M(s')=\hat M(s+s')\), and they leave \(f_{\mathrm{ext}}\), \(Q_{\mathrm{ext}}\) and its bilinear form invariant: \(Q_{\mathrm{ext}}(\hat M\theta ;\hat Mh)=Q_{\mathrm{ext}}(\theta ;h)\). In words: in the extended model, rotating the hidden bases changes nothing. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000042">
+<div class="proof_wrapper" id="a0000000057">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -493,7 +500,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(z_j^\top W_jz_j\) is invariant under \(z\mapsto Rz\), \(W\mapsto RWR^\top \). </p>
+  <p>The pair form \(z_j^\top W_jz_j\) is invariant under \(z\mapsto Rz\), \(W\mapsto RWR^\top \). </p>
 
   </div>
 </div>
@@ -502,7 +509,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">43</span>
+    <span class="definition_thmlabel">60</span>
     <span class="definition_thmtitle">The frame map \(L(\alpha ,\beta )\)</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -527,9 +534,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0005.html#def:fam">Definition 26</a></li>
+          <li><a href="sect0005.html#def:fam">Definition 42</a></li>
           
-          <li><a href="sect0007.html#def:pairRot">Definition 41</a></li>
+          <li><a href="sect0007.html#def:pairRot">Definition 58</a></li>
           
         </ul>
     
@@ -549,9 +556,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L625" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.stdMat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L628" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.stdMat</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L882" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L885" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap</a></li>
           
         </ul>
     
@@ -562,7 +569,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    On each slot function \(g:S_3\to \mathbb R\), \(L(\alpha ,\beta )\) acts through the std matrix \(A(g)=\frac13\sum _xg(x)\rho (x)\) (the trivial and sign parts are fixed), by \(A\mapsto R_\alpha A\) on \(u\)-slots, \(A\mapsto AR_\beta ^\top \) on \(v\)-slots and \(A\mapsto R_\alpha AR_\beta ^\top \) on \(w\)-slots and every \(\varepsilon _j\). It is a linear isometry. </p>
+  <p>    The <b class="bfseries">frame map</b> \(L(\alpha ,\beta )\) acts on each slot function \(g:S_3\to \mathbb R\) through its std matrix \(A(g)=\frac13\sum _xg(x)\rho (x)\), fixing the trivial and sign parts. It maps \(A\mapsto R_\alpha A\) on \(u\)-slots, \(A\mapsto AR_\beta ^\top \) on \(v\)-slots, and \(A\mapsto R_\alpha AR_\beta ^\top \) on \(w\)-slots and every \(\varepsilon _j\). It is a linear isometry. In words: the frame map rotates the frame of the first input by \(\alpha \) and the frame of the second input by \(\beta \), in every neuron at once. </p>
 
   </div>
 </div>
@@ -571,7 +578,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">44</span>
+    <span class="theorem_thmlabel">61</span>
     <span class="theorem_thmtitle">Frame maps compose and commute with pair rotations</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -583,7 +590,7 @@
 
     <a class="icon proof" href="sect0007.html#thm:frameMap">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -599,7 +606,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
           
         </ul>
     
@@ -619,11 +626,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L898" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_frameMap</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L901" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_frameMap</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L903" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_zero</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L906" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_zero</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L906" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_pairRot</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L909" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_pairRot</a></li>
           
         </ul>
     
@@ -634,11 +641,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    \(L(\alpha ,\beta )L(\alpha ',\beta ')=L(\alpha +\alpha ',\beta +\beta ')\), \(L(0,0)=1\) and \(L(\alpha ,\beta )\hat M(s)=\hat M(s)L(\alpha ,\beta )\). </p>
+  <p>    Frame maps satisfy \(L(\alpha ,\beta )L(\alpha ',\beta ')=L(\alpha +\alpha ',\beta +\beta ')\) and \(L(0,0)=1\), and they commute with pair rotations: \(L(\alpha ,\beta )\hat M(s)=\hat M(s)L(\alpha ,\beta )\). In words: the frame maps form a two-parameter group that commutes with the pair rotations. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000043">
+<div class="proof_wrapper" id="a0000000058">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -646,7 +653,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Rotation matrices act on different sides of the std matrix. </p>
+  <p>The rotation matrices act on different sides of the std matrix. </p>
 
   </div>
 </div>
@@ -655,7 +662,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">45</span>
+    <span class="lemma_thmlabel">62</span>
     <span class="lemma_thmtitle">The slice \(\varepsilon =0\) is the true model</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -667,7 +674,7 @@
 
     <a class="icon proof" href="sect0007.html#lem:slice">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -683,9 +690,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
           
-          <li><a href="sect0007.html#lem:ext-expansion">Lemma 40</a></li>
+          <li><a href="sect0007.html#lem:ext-expansion">Lemma 57</a></li>
           
         </ul>
     
@@ -705,13 +712,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L913" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_extEmb</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L916" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitExt_extEmb</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L921" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D1ext_extEmb</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L924" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D1ext_extEmb</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L928" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2ext_extEmb</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L931" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.D2ext_extEmb</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L946" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_extEmb</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L949" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_extEmb</a></li>
           
         </ul>
     
@@ -722,11 +729,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(f_{\mathrm{ext}}(\iota \theta )=f_\theta \), and \(Q_{\mathrm{ext}}(\iota \theta ;\iota h)=Q(\theta ;h)\) (the second variation of Definition&#160;<a href="sect0004.html#def:FC">17</a>). </p>
+  <p>    On the slice, the extended model agrees with the true one: \(f_{\mathrm{ext}}(\iota \theta )=f_\theta \), and \(Q_{\mathrm{ext}}(\iota \theta ;\iota h)=Q(\theta ;h)\), the second variation of Definition&#160;<a href="sect0004.html#def:FC">24</a>. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000044">
+<div class="proof_wrapper" id="a0000000059">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -743,7 +750,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">46</span>
+    <span class="definition_thmlabel">63</span>
     <span class="definition_thmtitle">Base point, tangent vectors and the fixed normal space</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -768,9 +775,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ext">Definition 38</a></li>
+          <li><a href="sect0007.html#def:ext">Definition 55</a></li>
           
-          <li><a href="sect0005.html#def:fam">Definition 26</a></li>
+          <li><a href="sect0005.html#def:fam">Definition 42</a></li>
           
         </ul>
     
@@ -790,11 +797,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1039" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.x₀E</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1042" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.x₀E</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1158" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Tvec</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1161" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Tvec</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1165" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NE</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1168" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NE</a></li>
           
         </ul>
     
@@ -805,7 +812,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(x_0=\iota (\Phi (0))\), the seven tangent vectors \(T_k=\iota (D\Phi (0)e_k)\), and \(\tilde N=\mathrm{span}(x_0,T_0,\ldots ,T_6)^\perp \subset E\). </p>
+  <p>    In \(E\), the <b class="bfseries">base point</b> is \(x_0=\iota (\Phi (0))\), the seven tangent vectors are \(T_k=\iota (D\Phi (0)e_k)\), and the <b class="bfseries">fixed normal space</b> is \(\tilde N=\mathrm{span}(x_0,T_0,\ldots ,T_6)^\perp \subset E\). In words: the normal space of the family at its base point, seen inside the extended model. </p>
 
   </div>
 </div>
@@ -814,8 +821,8 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">47</span>
-    <span class="lemma_thmtitle">Convention check: the family in the extended model</span>
+    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmtitle">The pentagon family inside the extended model</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -826,7 +833,7 @@
 
     <a class="icon proof" href="sect0007.html#lem:conv">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -842,11 +849,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:NE">Definition 46</a></li>
+          <li><a href="sect0007.html#def:NE">Definition 63</a></li>
           
-          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
           
-          <li><a href="sect0005.html#lem:famreg">Lemma 30</a></li>
+          <li><a href="sect0005.html#lem:famreg">Lemma 46</a></li>
           
         </ul>
     
@@ -866,11 +873,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1046" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb_fam</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1049" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb_fam</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1059" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb_famD</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1062" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extEmb_famD</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.famD_eq_famDir</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1132" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.famD_eq_famDir</a></li>
           
         </ul>
     
@@ -881,11 +888,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    For \(p=(\alpha ,\beta ,t_0,\ldots ,t_4)\): \(\iota (\Phi (p))=\hat M(-t)L(\alpha ,\beta )x_0\) and \(\iota (D\Phi (p)v)=\hat M(-t)L(\alpha ,\beta )\iota (D\Phi (0)v)\); \(D\Phi \) is given by an explicit formula. </p>
+  <p>    For \(p=(\alpha ,\beta ,t_0,\ldots ,t_4)\), \(\iota (\Phi (p))=\hat M(-t)L(\alpha ,\beta )x_0\) and \(\iota (D\Phi (p)v)=\hat M(-t)L(\alpha ,\beta )\iota (D\Phi (0)v)\), and \(D\Phi \) is given by an explicit formula. In words: every point of the family, with its tangent vectors, comes from the base point by a frame map followed by a pair rotation. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000045">
+<div class="proof_wrapper" id="a0000000060">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -893,7 +900,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(q_{j,s}(t)=R(t_j)e_s\), so the pairs of \(\Phi (\alpha ,\beta ,t)\) are rotated by \(R(-t_j)\); \(p_j=R_\alpha p_j(0)\) and \(r_j=R_\beta r_j(0)\). The derivative is transported by the chain rule. </p>
+  <p>The hidden vectors satisfy \(q_{j,s}(t)=R(t_j)e_s\), so the pairs of \(\Phi (\alpha ,\beta ,t)\) are rotated by \(R(-t_j)\); likewise \(p_j=R_\alpha p_j(0)\) and \(r_j=R_\beta r_j(0)\). The chain rule transports the derivative. </p>
 
   </div>
 </div>
@@ -902,7 +909,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">48</span>
+    <span class="theorem_thmlabel">65</span>
     <span class="theorem_thmtitle">Transport of the normal space</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -914,7 +921,7 @@
 
     <a class="icon proof" href="sect0007.html#thm:transport">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -930,7 +937,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#lem:conv">Lemma 47</a></li>
+          <li><a href="sect0007.html#lem:conv">Lemma 64</a></li>
           
         </ul>
     
@@ -950,7 +957,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1170" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.normal_transport</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1173" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.normal_transport</a></li>
           
         </ul>
     
@@ -961,11 +968,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If \(h\perp \Phi (p)\) and \(h\perp \mathrm{range}\, D\Phi (p)\), then \(y=L(\alpha ,\beta )^{-1}\hat M(-t)^{-1}\iota (h)\) lies in \(\tilde N\) and \(\| y\| =\| h\| \). </p>
+  <p>    If \(h\perp \Phi (p)\) and \(h\perp \mathrm{range}\, D\Phi (p)\), then \(y=L(\alpha ,\beta )^{-1}\hat M(-t)^{-1}\iota (h)\) lies in \(\tilde N\) and \(\| y\| =\| h\| \). In words: undoing the pair rotation and the frame map sends the normal space at any point of the family isometrically into the fixed normal space. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000046">
+<div class="proof_wrapper" id="a0000000061">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -973,7 +980,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(\hat M\) and \(L\) are isometries, and Lemma&#160;<a href="sect0007.html#lem:conv">47</a> transports \(\Phi (p)\) and \(D\Phi (p)\) to \(x_0\) and \(T\). </p>
+  <p>Both \(\hat M\) and \(L\) are isometries, and Lemma&#160;<a href="sect0007.html#lem:conv">64</a> transports \(\Phi (p)\) and \(D\Phi (p)\) to \(x_0\) and \(T\). </p>
 
   </div>
 </div>
@@ -982,7 +989,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">49</span>
+    <span class="definition_thmlabel">66</span>
     <span class="definition_thmtitle">The extended-model statement <span class="ttfamily">ExtPos</span></span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -1007,11 +1014,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:NE">Definition 46</a></li>
+          <li><a href="sect0007.html#def:NE">Definition 63</a></li>
           
-          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          <li><a href="sect0007.html#def:QformExt">Definition 56</a></li>
           
-          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
           
         </ul>
     
@@ -1031,7 +1038,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1190" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtPos</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1193" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ExtPos</a></li>
           
         </ul>
     
@@ -1042,7 +1049,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(\texttt{ExtPos}\, C\, m_0\): for all \(\alpha ,\beta \in \mathbb R\) and all \(y\in \tilde N\), \(m_0\| y\| ^2\le Q_{\mathrm{ext}}(L(\alpha ,\beta )x_0;\, L(\alpha ,\beta )y)\). </p>
+  <p>    The proposition \(\texttt{ExtPos}\, C\, m_0\) says that \(m_0\| y\| ^2\le Q_{\mathrm{ext}}(L(\alpha ,\beta )x_0;\, L(\alpha ,\beta )y)\) for all \(\alpha ,\beta \in \mathbb R\) and all \(y\in \tilde N\). In words: at every pair of frame angles, the extended second variation is uniformly positive on the transported fixed normal space. </p>
 
   </div>
 </div>
@@ -1051,8 +1058,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">50</span>
-    <span class="theorem_thmtitle">Prop. R: the reduction \(\mathbb T^7\to \mathbb T^2\)</span>
+    <span class="theorem_thmlabel">67</span>
+    <span class="theorem_thmtitle">Two-angle reduction \(\mathbb T^7\to \mathbb T^2\) (Prop. R)</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -1063,7 +1070,7 @@
 
     <a class="icon proof" href="sect0007.html#thm:R">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1079,15 +1086,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          <li><a href="sect0007.html#def:ExtPos">Definition 66</a></li>
           
-          <li><a href="sect0006.html#def:SOSCN">Definition 35</a></li>
+          <li><a href="sect0006.html#def:SOSCN">Definition 52</a></li>
           
-          <li><a href="sect0007.html#lem:slice">Lemma 45</a></li>
+          <li><a href="sect0007.html#lem:slice">Lemma 62</a></li>
           
-          <li><a href="sect0007.html#thm:pairRot">Theorem 42</a></li>
+          <li><a href="sect0007.html#thm:pairRot">Theorem 59</a></li>
           
-          <li><a href="sect0007.html#thm:transport">Theorem 48</a></li>
+          <li><a href="sect0007.html#thm:transport">Theorem 65</a></li>
           
         </ul>
     
@@ -1107,7 +1114,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1196" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3SOSCN_of_ExtPos</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1199" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3SOSCN_of_ExtPos</a></li>
           
         </ul>
     
@@ -1118,11 +1125,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If \(m_0{\gt}0\) and \(\texttt{ExtPos}\, C\, m_0\), then \(\texttt{S3SOSCN}\, C\). </p>
+  <p>    If \(m_0{\gt}0\) and \(\texttt{ExtPos}\, C\, m_0\) holds, then \(\texttt{S3SOSCN}\, C\) holds. In words: to bound the second-order form at all seven angles, it suffices to bound the extended form at the two frame angles. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000047">
+<div class="proof_wrapper" id="a0000000062">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1130,7 +1137,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Given \(p\) and \(n\in N_p\), transport \(n\) to \(y\in \tilde N\) (Theorem&#160;<a href="sect0007.html#thm:transport">48</a>); the slice identity and the invariance under \(\hat M\) give \(Q(\Phi (p);n)=Q_{\mathrm{ext}}(L x_0;Ly)\ge m_0\| y\| ^2=m_0\| n\| ^2\). </p>
+  <p>Given \(p\) and \(n\in N_p\), transport \(n\) to \(y\in \tilde N\) (Theorem&#160;<a href="sect0007.html#thm:transport">65</a>). The slice identity and the invariance under \(\hat M\) give \(Q(\Phi (p);n)=Q_{\mathrm{ext}}(L x_0;Ly)\ge m_0\| y\| ^2=m_0\| n\| ^2\). </p>
 
   </div>
 </div>
@@ -1139,7 +1146,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">51</span>
+    <span class="lemma_thmlabel">68</span>
     <span class="lemma_thmtitle">Trigonometric structure of the frame map</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -1151,7 +1158,7 @@
 
     <a class="icon proof" href="sect0007.html#lem:frame-fourier">#</a>
     
-    <a class="icon proof" href="sect0007.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0007.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1167,7 +1174,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
           
         </ul>
     
@@ -1187,13 +1194,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1216" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMono</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1219" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMono</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1284" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameCoef</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1287" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameCoef</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1293" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_fourier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1296" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_fourier</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/ExtModel.lean#L1304" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_apply_fourier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/ExtModel.lean#L1307" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMap_apply_fourier</a></li>
           
         </ul>
     
@@ -1204,11 +1211,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(L(\alpha ,\beta )=\sum _{m{\lt}9}\mathrm{mono}_m(\alpha ,\beta )\, C_m\) with the nine monomials \(1,\cos \alpha ,\sin \alpha ,\cos \beta ,\sin \beta ,\cos \alpha \cos \beta ,\cos \alpha \sin \beta ,\sin \alpha \cos \beta ,\sin \alpha \sin \beta \) and fixed linear maps \(C_m\). </p>
+  <p>    The frame map is a combination of nine trigonometric monomials with fixed coefficients: \(L(\alpha ,\beta )=\sum _{m{\lt}9}\mathrm{mono}_m(\alpha ,\beta )\, C_m\) with the monomials \(1,\cos \alpha ,\sin \alpha ,\cos \beta ,\sin \beta ,\cos \alpha \cos \beta ,\cos \alpha \sin \beta ,\sin \alpha \cos \beta ,\sin \alpha \sin \beta \) and fixed linear maps \(C_m\). In words: every entry of \(L(\alpha ,\beta )\) has degree at most one in \(\alpha \) and at most one in \(\beta \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000048">
+<div class="proof_wrapper" id="a0000000063">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1231,7 +1238,7 @@
 </a>
   <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0008.html" title="Trigonometric polynomials, DFT and SOS"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0008.html" title="Trigonometric polynomials and sums of squares"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

@@ -4,9 +4,9 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The certified matrix family and the finite hypothesis · Conjecture 5.6 (O56) is false</title>
-<link rel="next" href="sect0010.html" title="Main theorem" />
-<link rel="prev" href="sect0008.html" title="Trigonometric polynomials, DFT and SOS" />
+<title>The certified matrix family and the finite certificate · Conjecture 5.6 (O56) is false</title>
+<link rel="next" href="sect0010.html" title="The main theorem" />
+<link rel="prev" href="sect0008.html" title="Trigonometric polynomials and sums of squares" />
 <link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class="">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class="">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -88,14 +95,14 @@
 
 
 <div class="main-text">
-<h1 id="a0000000010">9 The certified matrix family and the finite hypothesis</h1>
-<p> <span class="ttfamily">Certificate.lean</span>: the explicit matrix family <span class="ttfamily">Kfam</span>, Prop.&#160;F\('\), and the finite hypothesis <span class="ttfamily">SOSCert</span>; then the one computation outside Lean that establishes it. Proof document §6.3–6.5. </p>
+<h1 id="a0000000010">9 The certified matrix family and the finite certificate</h1>
+<p> The sum-of-squares lemma reduces the second-order condition to a statement about finitely many numbers. This chapter (<span class="ttfamily">Certificate.lean</span>; paper §§8.5–8.8 and its certificate appendix) defines the explicit matrix family <span class="ttfamily">Kfam</span>, proves its Fourier degree, and states the finite hypothesis <span class="ttfamily">SOSCert</span>. It then records the one computation outside Lean, which establishes <span class="ttfamily">SOSCert</span>, and three independent cross-checks that the proof does not use. Every result in this chapter is proved in Lean except these four: the statement of the certified computation is a Lean proposition, and the cross-checks are not in Lean. </p>
 <div class="lemma_thmwrapper theorem-style-plain" id="lem:frame-degree" data-status="proved">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">63</span>
+    <span class="lemma_thmlabel">80</span>
     <span class="lemma_thmtitle">The frame map has degree one</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -107,7 +114,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:frame-degree">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -123,9 +130,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#lem:frame-fourier">Lemma 51</a></li>
+          <li><a href="sect0007.html#lem:frame-fourier">Lemma 68</a></li>
           
-          <li><a href="sect0008.html#lem:trig-closure">Lemma 53</a></li>
+          <li><a href="sect0008.html#lem:trig-closure">Lemma 70</a></li>
           
         </ul>
     
@@ -145,15 +152,15 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L43" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigBasis_sep</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.trigBasis_sep</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L50" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mul_sep</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L53" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2.mul_sep</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L79" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mul_sep</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L82" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrigPoly2R.mul_sep</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L86" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMono_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L89" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.frameMono_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L102" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.coord_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L105" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.coord_trigPoly</a></li>
           
         </ul>
     
@@ -164,11 +171,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    Every coordinate of \(L(\alpha ,\beta )v\) is \(\texttt{TrigPoly2R}\, 1\). A product \(f(\alpha )g(\beta )\) of degree-\(\le N\) polynomials in one variable each has degree \(\le N\) in each variable. </p>
+  <p>    Every coordinate of \(L(\alpha ,\beta )v\) is \(\texttt{TrigPoly2R}\, 1\). Also, a product \(f(\alpha )g(\beta )\) of one-variable polynomials of degree at most \(N\) has degree at most \(N\) in each variable. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000056">
+<div class="proof_wrapper" id="a0000000071">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -176,7 +183,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Lemma&#160;<a href="sect0007.html#lem:frame-fourier">51</a>. </p>
+  <p>This follows from Lemma&#160;<a href="sect0007.html#lem:frame-fourier">68</a>. </p>
 
   </div>
 </div>
@@ -185,7 +192,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">64</span>
+    <span class="lemma_thmlabel">81</span>
     <span class="lemma_thmtitle">Degrees of the margin terms</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -197,7 +204,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:Qbil-degree">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -213,9 +220,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          <li><a href="sect0007.html#def:QformExt">Definition 56</a></li>
           
-          <li><a href="sect0009.html#lem:frame-degree">Lemma 63</a></li>
+          <li><a href="sect0009.html#lem:frame-degree">Lemma 80</a></li>
           
         </ul>
     
@@ -235,17 +242,17 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L113" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.zE_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L116" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.zE_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L117" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairTri_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L120" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairTri_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L128" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Bil_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L131" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2Bil_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L137" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1Ext_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L140" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1Ext_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L145" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cD1Ext_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L148" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.cD1Ext_trigPoly</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L151" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L154" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QbilExt_trigPoly</a></li>
           
         </ul>
     
@@ -256,11 +263,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    In the rotated frame, the margin terms are trilinear in the coordinates (degree \(\le 3\)) and \(Q_{\mathrm{ext}}(Lx_0;Lh,Lk)\) has degree \(\le 6\) in each of \(\alpha ,\beta \). </p>
+  <p>    In the rotated frame, the margin terms are trilinear in the coordinates, so they have degree at most \(3\), and \(Q_{\mathrm{ext}}(Lx_0;Lh,Lk)\) has degree at most \(6\) in each of \(\alpha \) and \(\beta \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000057">
+<div class="proof_wrapper" id="a0000000072">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -268,7 +275,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Closure under products; the penalty is a product of two degree-\(3\) terms. </p>
+  <p>Use closure under products; the penalty is a product of two terms of degree \(3\). </p>
 
   </div>
 </div>
@@ -277,7 +284,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">65</span>
+    <span class="definition_thmlabel">82</span>
     <span class="definition_thmtitle">The certified matrix family <span class="ttfamily">Kfam</span></span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -302,11 +309,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:NE">Definition 46</a></li>
+          <li><a href="sect0007.html#def:NE">Definition 63</a></li>
           
-          <li><a href="sect0007.html#def:QformExt">Definition 39</a></li>
+          <li><a href="sect0007.html#def:QformExt">Definition 56</a></li>
           
-          <li><a href="sect0007.html#def:frameMap">Definition 43</a></li>
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
           
         </ul>
     
@@ -326,13 +333,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L169" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L169" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L172" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L173" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qmat</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L176" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qmat</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L178" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L181" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam</a></li>
           
         </ul>
     
@@ -343,7 +350,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    \(\mu _0=1/(9\kappa )\). \(\texttt{Kfam}(\alpha ,\beta )=Q(\alpha ,\beta )+\texttt{augE}\) (\(210\times 210\)), where \(Q(\alpha ,\beta )_{ij}=Q_{\mathrm{ext}}(L x_0;Le_i,Le_j)\) with \(C=\mu _0\) (penalty \(2\mu _0/C=2\)) and \(\texttt{augE}=\sum _kT_kT_k^\top +3x_0x_0^\top /\| x_0\| ^2\), which vanishes on \(\tilde N\). </p>
+  <p>    Let \(\mu _0=1/(9\kappa )\). The <b class="bfseries">certified matrix family</b> is the \(210\times 210\) matrix \(\texttt{Kfam}(\alpha ,\beta )=Q(\alpha ,\beta )+\texttt{augE}\), where \(Q(\alpha ,\beta )_{ij}=Q_{\mathrm{ext}}(L x_0;Le_i,Le_j)\) with \(C=\mu _0\) (penalty \(2\mu _0/C=2\)), and the <b class="bfseries">augmentation</b> \(\texttt{augE}=\sum _kT_kT_k^\top +3x_0x_0^\top /\| x_0\| ^2\) vanishes on \(\tilde N\). In words: the matrix <span class="ttfamily">Kfam</span> is the extended second-order form at the frame angles \((\alpha ,\beta )\), pulled back to fixed coordinates, plus a positive term on the radial and tangent directions. </p>
 
   </div>
 </div>
@@ -352,8 +359,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">66</span>
-    <span class="theorem_thmtitle">Prop. F\('\): exact Fourier structure</span>
+    <span class="theorem_thmlabel">83</span>
+    <span class="theorem_thmtitle">Fourier degree (Prop. F\('\))</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -364,7 +371,7 @@
 
     <a class="icon proof" href="sect0009.html#thm:Fprime">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -380,9 +387,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          <li><a href="sect0009.html#def:Kfam">Definition 82</a></li>
           
-          <li><a href="sect0009.html#lem:Qbil-degree">Lemma 64</a></li>
+          <li><a href="sect0009.html#lem:Qbil-degree">Lemma 81</a></li>
           
         </ul>
     
@@ -402,7 +409,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L181" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_trigPoly</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L184" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_trigPoly</a></li>
           
         </ul>
     
@@ -413,11 +420,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Every entry of <span class="ttfamily">Kfam</span> is a trigonometric polynomial of degree \(\le 6\) in each of \(\alpha ,\beta \). </p>
+  <p>    Every entry of <span class="ttfamily">Kfam</span> is a trigonometric polynomial of degree at most \(6\) in each of \(\alpha \) and \(\beta \). In words: by exact sampling, the \(13\times 13\) samples of <span class="ttfamily">Kfam</span> determine the whole family. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000058">
+<div class="proof_wrapper" id="a0000000073">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -425,7 +432,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Lemma&#160;<a href="sect0009.html#lem:Qbil-degree">64</a> for \(Q\); <span class="ttfamily">augE</span> is constant. </p>
+  <p>Apply Lemma&#160;<a href="sect0009.html#lem:Qbil-degree">81</a> to \(Q\); the augmentation is constant. </p>
 
   </div>
 </div>
@@ -434,7 +441,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">67</span>
+    <span class="lemma_thmlabel">84</span>
     <span class="lemma_thmtitle"><span class="ttfamily">Kfam</span> on the normal space</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -446,7 +453,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:Kfam-qform">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -462,9 +469,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          <li><a href="sect0009.html#def:Kfam">Definition 82</a></li>
           
-          <li><a href="sect0007.html#lem:ext-expansion">Lemma 40</a></li>
+          <li><a href="sect0007.html#lem:ext-expansion">Lemma 57</a></li>
           
         </ul>
     
@@ -484,11 +491,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L196" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE_mulVec</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L199" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.augE_mulVec</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L211" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_frame</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L214" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.QformExt_frame</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L228" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_qform</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L231" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Kfam_qform</a></li>
           
         </ul>
     
@@ -499,11 +506,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    For \(y\in \tilde N\): \(y^\top \texttt{Kfam}(\alpha ,\beta )y=Q_{\mathrm{ext}}(Lx_0;Ly)\). </p>
+  <p>    For \(y\in \tilde N\), \(y^\top \texttt{Kfam}(\alpha ,\beta )y=Q_{\mathrm{ext}}(Lx_0;Ly)\). In words: on the fixed normal space, the matrix computes the extended second variation. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000059">
+<div class="proof_wrapper" id="a0000000074">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -511,7 +518,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p><span class="ttfamily">augE</span> kills \(\tilde N\); expand \(Q_{\mathrm{ext}}\) bilinearly in coordinates. </p>
+  <p>The augmentation vanishes on \(\tilde N\), and \(Q_{\mathrm{ext}}\) expands bilinearly in coordinates. </p>
 
   </div>
 </div>
@@ -520,8 +527,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">68</span>
-    <span class="theorem_thmtitle">From the SOS data to <span class="ttfamily">ExtPos</span></span>
+    <span class="theorem_thmlabel">85</span>
+    <span class="theorem_thmtitle">From the sum-of-squares data to <span class="ttfamily">ExtPos</span></span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -532,7 +539,7 @@
 
     <a class="icon proof" href="sect0009.html#thm:extPos-of-sos">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -548,13 +555,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          <li><a href="sect0007.html#def:ExtPos">Definition 66</a></li>
           
-          <li><a href="sect0009.html#lem:Kfam-qform">Lemma 67</a></li>
+          <li><a href="sect0009.html#lem:Kfam-qform">Lemma 84</a></li>
           
-          <li><a href="sect0009.html#thm:Fprime">Theorem 66</a></li>
+          <li><a href="sect0009.html#thm:Fprime">Theorem 83</a></li>
           
-          <li><a href="sect0008.html#thm:fourier-sos">Theorem 62</a></li>
+          <li><a href="sect0008.html#thm:fourier-sos">Theorem 79</a></li>
           
         </ul>
     
@@ -574,7 +581,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L239" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extPos_of_sos</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L242" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.extPos_of_sos</a></li>
           
         </ul>
     
@@ -585,11 +592,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    If the SOS residual of \(\hat K=\texttt{khatOf Kfam}\) is at most \(\eta \) and \(\varepsilon _E(\texttt{Kfam})\le \delta \), then \(\texttt{ExtPos}\, \mu _0\, (\varepsilon _0-\eta -\delta )\). </p>
+  <p>    If the SOS residual of \(\hat K=\texttt{khatOf Kfam}\) is at most \(\eta \) and \(\varepsilon _E(\texttt{Kfam})\le \delta \), then \(\texttt{ExtPos}\, \mu _0\, (\varepsilon _0-\eta -\delta )\). In words: a sum-of-squares certificate for the samples of <span class="ttfamily">Kfam</span> gives the extended-model bound with constant \(\varepsilon _0-\eta -\delta \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000060">
+<div class="proof_wrapper" id="a0000000075">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -597,7 +604,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Theorem&#160;<a href="sect0008.html#thm:fourier-sos">62</a> with Prop.&#160;F\('\), and Lemma&#160;<a href="sect0009.html#lem:Kfam-qform">67</a>. </p>
+  <p>Apply Theorem&#160;<a href="sect0008.html#thm:fourier-sos">79</a>, whose degree hypothesis is Prop.&#160;F\('\), and Lemma&#160;<a href="sect0009.html#lem:Kfam-qform">84</a>. </p>
 
   </div>
 </div>
@@ -606,8 +613,8 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">69</span>
-    <span class="definition_thmtitle">The finite hypothesis <span class="ttfamily">SOSCert</span></span>
+    <span class="definition_thmlabel">86</span>
+    <span class="definition_thmtitle">The finite certificate <span class="ttfamily">SOSCert</span></span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
 
@@ -631,9 +638,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          <li><a href="sect0009.html#def:Kfam">Definition 82</a></li>
           
-          <li><a href="sect0008.html#def:fourier-split">Definition 60</a></li>
+          <li><a href="sect0008.html#def:fourier-split">Definition 77</a></li>
           
         </ul>
     
@@ -653,7 +660,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L250" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
           
         </ul>
     
@@ -664,7 +671,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    For a factor \(Y\) (\(|\rho |\times 210\) complex matrices \(Y_q\), \(q\in \{ 0,1\} ^2\)) and reals \(\varepsilon _0,\eta ,\delta \): (1) \(\sum _{e\in \{ -1,0,1\} ^2}\| R_e\| _F\le \eta \), where \(R_e=\hat K_e-\varepsilon _0[e=0]I-\sum _{q-p=e}Y_p^*Y_q\) and \(\hat K_e\) is the \((3e_1,3e_2)\) DFT coefficient of the \(13\times 13\) samples of <span class="ttfamily">Kfam</span>; (2) \(\sum \| \hat K_{(k,l)}\| _F\le \delta \) over the other \((k,l)\in [-6,6]^2\); (3) \(0{\lt}\varepsilon _0-\eta -\delta \). Every quantity is a finite expression in the \(169\) samples \(\texttt{Kfam}(2\pi a/13,2\pi b/13)\). </p>
+  <p>    Take a factor \(Y\), made of complex matrices \(Y_q\), \(q\in \{ 0,1\} ^2\), with \(210\) columns and a common finite number of rows, and reals \(\varepsilon _0,\eta ,\delta \). The <b class="bfseries">finite certificate</b> \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) is the conjunction of three conditions: (1) \(\sum _{e\in \{ -1,0,1\} ^2}\| R_e\| _F\le \eta \), where \(R_e=\hat K_e-\varepsilon _0[e=0]I-\sum _{q-p=e}Y_p^*Y_q\) and \(\hat K_e\) is the \((3e_1,3e_2)\) DFT coefficient of the \(13\times 13\) samples of <span class="ttfamily">Kfam</span>; (2) \(\sum \| \hat K_{(k,l)}\| _F\le \delta \) over the other \((k,l)\in [-6,6]^2\); (3) \(0{\lt}\varepsilon _0-\eta -\delta \). Every quantity is a finite expression in the \(169\) samples \(\texttt{Kfam}(2\pi a/13,2\pi b/13)\). In words: up to residuals of total size \(\eta \), the affine Fourier part of <span class="ttfamily">Kfam</span> minus \(\varepsilon _0\) is a sum of Hermitian squares; the other Fourier coefficients have total size at most \(\delta \); and \(\varepsilon _0\) exceeds \(\eta +\delta \). </p>
 
   </div>
 </div>
@@ -673,8 +680,8 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">70</span>
-    <span class="lemma_thmtitle">\(0{\lt}\mu _0\le 1/2\)</span>
+    <span class="lemma_thmlabel">87</span>
+    <span class="lemma_thmtitle">Bounds on \(\mu _0\)</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -685,7 +692,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:mu0">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -701,9 +708,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:Kfam">Definition 65</a></li>
+          <li><a href="sect0009.html#def:Kfam">Definition 82</a></li>
           
-          <li><a href="sect0005.html#prop:F">Proposition 27</a></li>
+          <li><a href="sect0005.html#prop:F">Proposition 43</a></li>
           
         </ul>
     
@@ -723,11 +730,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L260" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.two_ninths_le_κ</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L263" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.two_ninths_le_κ</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L268" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_pos</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L271" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_pos</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L270" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_le_half</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L273" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.μ₀_le_half</a></li>
           
         </ul>
     
@@ -738,11 +745,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(2/9\le \kappa \), hence \(0{\lt}\mu _0=1/(9\kappa )\le 1/2\). </p>
+  <p>    The constant \(\kappa \) is at least \(2/9\), hence \(0{\lt}\mu _0=1/(9\kappa )\le 1/2\). In words: the penalty \(C=\mu _0\) satisfies the hypothesis \(0{\lt}C\le 1/2\) of the refutation from normal-space positivity. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000061">
+<div class="proof_wrapper" id="a0000000076">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -750,7 +757,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>\(\kappa ^3=1/5{\gt}(2/9)^3\). </p>
+  <p>We have \(\kappa ^3=1/5{\gt}(2/9)^3\). </p>
 
   </div>
 </div>
@@ -759,8 +766,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">71</span>
-    <span class="theorem_thmtitle"><span class="ttfamily">SOSCert</span> gives normal-space positivity</span>
+    <span class="theorem_thmlabel">88</span>
+    <span class="theorem_thmtitle">Uniform second-order bound</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -771,7 +778,7 @@
 
     <a class="icon proof" href="sect0009.html#thm:S3SOSCN-of-SOSCert">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -787,11 +794,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:SOSCert">Definition 69</a></li>
+          <li><a href="sect0009.html#def:SOSCert">Definition 86</a></li>
           
-          <li><a href="sect0007.html#thm:R">Theorem 50</a></li>
+          <li><a href="sect0007.html#thm:R">Theorem 67</a></li>
           
-          <li><a href="sect0009.html#thm:extPos-of-sos">Theorem 68</a></li>
+          <li><a href="sect0009.html#thm:extPos-of-sos">Theorem 85</a></li>
           
         </ul>
     
@@ -811,7 +818,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L275" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3SOSCN_of_SOSCert</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L278" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3SOSCN_of_SOSCert</a></li>
           
         </ul>
     
@@ -822,11 +829,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) implies \(\texttt{S3SOSCN}\, \mu _0\). </p>
+  <p>    If \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) holds, then \(\texttt{S3SOSCN}\, \mu _0\) holds. In words: the finite certificate gives a uniform positive lower bound for the second-order form on the normal spaces, at every point of the pentagon family. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000062">
+<div class="proof_wrapper" id="a0000000077">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -834,7 +841,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Theorem&#160;<a href="sect0009.html#thm:extPos-of-sos">68</a>, then Prop.&#160;R (Theorem&#160;<a href="sect0007.html#thm:R">50</a>). </p>
+  <p>Apply Theorem&#160;<a href="sect0009.html#thm:extPos-of-sos">85</a>, then Prop.&#160;R (Theorem&#160;<a href="sect0007.html#thm:R">67</a>). </p>
 
   </div>
 </div>
@@ -843,8 +850,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">72</span>
-    <span class="theorem_thmtitle"><span class="ttfamily">SOSCert</span> holds (certified computation)</span>
+    <span class="theorem_thmlabel">89</span>
+    <span class="theorem_thmtitle">Finite certificate: <span class="ttfamily">SOSCert</span> holds</span>
     <span class="bt-pill stated">Stated in Lean, proved outside Lean</span>
     <div class="thm_header_extras">
 
@@ -853,7 +860,7 @@
 
     <a class="icon proof" href="sect0009.html#thm:SOSCert-holds">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -869,7 +876,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:SOSCert">Definition 69</a></li>
+          <li><a href="sect0009.html#def:SOSCert">Definition 86</a></li>
           
         </ul>
     
@@ -889,7 +896,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Certificate.lean#L250" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Certificate.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.SOSCert</a></li>
           
         </ul>
     
@@ -900,11 +907,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    There are a factor \(Y\) (\(4\) blocks of size \(516\times 210\)) and reals \(\varepsilon _0\) (the binary double nearest \(0.2305\)), \(\eta \), \(\delta \) such that \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) holds, with \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\) and \(m_0=\varepsilon _0-\eta -\delta \ge 0.2304999999948583\). The statement is a Lean proposition; its proof is a computation outside Lean. </p>
+  <p>    There are a factor \(Y\) (\(4\) blocks of size \(516\times 210\)) and reals \(\varepsilon _0\) (the binary double nearest \(0.2305\)), \(\eta \), \(\delta \) such that \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) holds, with \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\) and \(m_0=\varepsilon _0-\eta -\delta \ge 0.230499999994858\). The statement is a Lean proposition; its proof is a computation outside Lean. In words: a computer, using interval arithmetic that encloses every exact real number it touches, has checked the three inequalities of <span class="ttfamily">SOSCert</span> for explicit data. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000063">
+<div class="proof_wrapper" id="a0000000078">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -912,7 +919,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Run <span class="ttfamily">python3 -I certificates/theorem-U/certify_lean_hyp.py</span> (data <span class="ttfamily">sos_factors_eps0.2305.npz</span>: \(F\in \mathbb C^{4\times 516\times 210}\) read as exact dyadic rationals, \(Y_q=F_qP\) with the coordinate permutation \(P\), here the identity). In Arb ball arithmetic at 128 bits it rebuilds the \(169\) samples of <span class="ttfamily">Kfam</span> from the Lean definitions (<span class="ttfamily">leanmodel.py</span>), takes the DFT, and bounds the two Frobenius sums of <span class="ttfamily">SOSCert</span>; it checks conjunct (3) for outward-rounded decimal values in exact rational arithmetic, prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\); on any failed check it prints <span class="ttfamily">NOT CERTIFIED</span> and exits with status \(2\). Reference run: 138 s, 2026-12-06. Output: <span class="ttfamily">certificates/theorem-U/out_certify_lean_hyp.txt</span>. It also cross-checks <span class="ttfamily">Kfam</span>, entry by entry at four sample points, against the independent paper-style construction, and the Lean formulas against each other (not used in the bound). The factor was found by an untrusted SDP (<span class="ttfamily">find_sos/</span>); the true minimum of the affine part is about \(0.230946\). </p>
+  <p>Run <span class="ttfamily">python3 -I certificates/theorem-U/certify_lean_hyp.py</span>. Its data file <span class="ttfamily">sos_factors_eps0.2305.npz</span> holds \(F\in \mathbb C^{4\times 516\times 210}\), read as exact dyadic rationals, and \(Y_q=F_qP\) with the coordinate permutation \(P\), here the identity. In Arb ball arithmetic at 128 bits, the script rebuilds the \(169\) samples of <span class="ttfamily">Kfam</span> from the Lean definitions (<span class="ttfamily">leanmodel.py</span>), takes the DFT, and bounds the two Frobenius sums of <span class="ttfamily">SOSCert</span>. It checks conjunct (3) for outward-rounded decimal values in exact rational arithmetic. If every check passes, it prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\); on any failed check it prints <span class="ttfamily">NOT CERTIFIED</span> and exits with status \(2\). Reference run: about 140 s, 2026-12-06. Output: <span class="ttfamily">certificates/theorem-U/out_certify_lean_hyp.txt</span>. The script also cross-checks <span class="ttfamily">Kfam</span>, entry by entry at four sample points, against an independent implementation of the paper’s construction, and the Lean formulas against each other; these checks are not used in the bound. The factor was found by an untrusted semidefinite program (<span class="ttfamily">find_sos/</span>). A floating-point computation, which is numerical evidence only, puts the minimum of the affine part at about \(0.230946\). </p>
 
   </div>
 </div>
@@ -921,8 +928,8 @@
     <span class="computation_thmcaption">
     Computation
     </span>
-    <span class="computation_thmlabel">73</span>
-    <span class="computation_thmtitle">Certificate U, paper form (cross-check, not used)</span>
+    <span class="computation_thmlabel">90</span>
+    <span class="computation_thmtitle">Sum-of-squares certificate, paper form (cross-check, not used)</span>
     <span class="bt-pill informal">Not in Lean</span>
     <div class="thm_header_extras">
 
@@ -944,7 +951,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          <li><a href="sect0007.html#def:ExtPos">Definition 66</a></li>
           
         </ul>
     
@@ -956,7 +963,7 @@
         </div>
   </div>
   <div class="computation_thmcontent">
-  <p>   <span class="ttfamily">certificates/theorem-U/certify_ut_sos.py</span> certifies, with the same factor data, the paper’s statement \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.2304999999948583\) on the whole torus (residual \(\rho \le 5.1417\times 10^{-12}\), \(c\, \varepsilon _E\le 1.81\times 10^{-30}\); about 100 s). It builds its matrices with the paper’s construction (<span class="ttfamily">ucoeffs.py</span>, <span class="ttfamily">extarb.py</span>), not from the Lean definitions, so it certifies a different finite statement from <span class="ttfamily">SOSCert</span>. Kept as a cross-check; not used. </p>
+  <p>   The script <span class="ttfamily">certificates/theorem-U/certify_ut_sos.py</span> certifies, with the same factor data, the paper’s statement \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.230499999994858\) on the whole torus (residual at most \(5.1417\times 10^{-12}\); remainder \(\varepsilon _E\le 9.01\times 10^{-31}\), so \(c\, \varepsilon _E\le 1.81\times 10^{-30}\) with \(c=2\); about 110 s). It builds its matrices with the paper’s construction (<span class="ttfamily">ucoeffs.py</span>, <span class="ttfamily">extarb.py</span>), not from the Lean definitions, so it certifies a different finite statement from <span class="ttfamily">SOSCert</span>. It is an independent cross-check, and the proof does not use it. </p>
 
   </div>
 </div>
@@ -965,8 +972,8 @@
     <span class="computation_thmcaption">
     Computation
     </span>
-    <span class="computation_thmlabel">74</span>
-    <span class="computation_thmtitle">Certificate U, Gershgorin form (cross-check, not used)</span>
+    <span class="computation_thmlabel">91</span>
+    <span class="computation_thmtitle">Vertex-grid certificate (cross-check, not used)</span>
     <span class="bt-pill informal">Not in Lean</span>
     <div class="thm_header_extras">
 
@@ -988,7 +995,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0007.html#def:ExtPos">Definition 49</a></li>
+          <li><a href="sect0007.html#def:ExtPos">Definition 66</a></li>
           
         </ul>
     
@@ -1000,7 +1007,7 @@
         </div>
   </div>
   <div class="computation_thmcontent">
-  <p>   <span class="ttfamily">certificates/theorem-U/certify_ut.py</span>: bidisk concavity, \(32\times 32\) polygon vertex pairs and Gershgorin after near-diagonalization give \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.1355012894697\) on the whole torus (about 6 min). An independent method for the same paper statement; not used. </p>
+  <p>   The script <span class="ttfamily">certificates/theorem-U/certify_ut.py</span> combines concavity on the bidisk, the \(32\times 32\) vertex pairs of two polygons, and Gershgorin’s theorem after near-diagonalization. It obtains \(\lambda _{\min }(K_{\mathrm{ext}}|_{\tilde N})\ge 0.1355012894697\) on the whole torus (about 6 min). It is an independent method for the same statement of the paper, and the proof does not use it. </p>
 
   </div>
 </div>
@@ -1009,8 +1016,8 @@
     <span class="computation_thmcaption">
     Computation
     </span>
-    <span class="computation_thmlabel">75</span>
-    <span class="computation_thmtitle">Certificate A: Theorem A at \(p=0\) (cross-check, not used)</span>
+    <span class="computation_thmlabel">92</span>
+    <span class="computation_thmtitle">Local certificate at \(p=0\) (cross-check, not used)</span>
     <span class="bt-pill informal">Not in Lean</span>
     <div class="thm_header_extras">
 
@@ -1032,9 +1039,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:FC">Definition 17</a></li>
+          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
           
-          <li><a href="sect0005.html#def:fam">Definition 26</a></li>
+          <li><a href="sect0005.html#def:fam">Definition 42</a></li>
           
         </ul>
     
@@ -1046,7 +1053,7 @@
         </div>
   </div>
   <div class="computation_thmcontent">
-  <p>   <span class="ttfamily">certificates/theorem-A/certify_std.py</span>: at \(C=1/100\), 200-bit Arb, Gershgorin after near-diagonalization: \(\lambda _{\min }(K_C+TT^\top +3dd^\top /\| d\| ^2)\ge 0.371371\) and \(\mathrm{rank}\, D\Phi (0)=7\). Independent corroboration at \(p=0\), at a different \(C\) and by a different method; not used. </p>
+  <p>   The script <span class="ttfamily">certificates/theorem-A/certify_std.py</span> works at the base point \(p=0\) with \(C=1/100\), in Arb at 200 bits, and applies Gershgorin’s theorem after near-diagonalization. It shows \(\lambda _{\min }(K_C+TT^\top +3dd^\top /\| d\| ^2)\ge 0.371371\) and \(\mathrm{rank}\, D\Phi (0)=7\), where \(d=\Phi (0)\) and \(T=D\Phi (0)\). This corroborates the main computation at one point, at a different \(C\) and by a different method; the proof does not use it. The rank statement is also proved in Lean, at every point of the family (Lemma&#160;<a href="sect0011.html#lem:torus">109</a>). </p>
 
   </div>
 </div>
@@ -1057,11 +1064,11 @@
 </div> <!-- wrapper -->
 
 <nav class="prev_up_next">
-  <a href="sect0008.html" title="Trigonometric polynomials, DFT and SOS"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0008.html" title="Trigonometric polynomials and sums of squares"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0010.html" title="Main theorem"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0010.html" title="The main theorem"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

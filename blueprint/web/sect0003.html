@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Margins and uniform capture · Conjecture 5.6 (O56) is false</title>
-<link rel="next" href="sect0004.html" title="The abstract second-order layer" />
+<link rel="next" href="sect0004.html" title="Second-order theory and trap families" />
 <link rel="prev" href="sect0002.html" title="The problem statement" />
 <link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class="">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class="">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -89,13 +96,13 @@
 
 <div class="main-text">
 <h1 id="a0000000004">3 Margins and uniform capture</h1>
-<p> For a general finite group: the smoothed margin is monotone along rays (L2), and a margin barrier captures an open set of initializations uniformly in \(\lambda \) (Theorem T). Proof document §3–§4. </p>
+<p> Can a property of a static landscape control a dynamical system, for all small values of a parameter at once? For gradient flow with weight decay \(\lambda \) the answer is yes, for every finite group. The smoothed margin is nondecreasing along rays, and a margin barrier traps an open set of initializations uniformly in \(\lambda \); this is the capture theorem (paper §5 and its appendix on gradient flows). The last three nodes add an example and the failure of deterministic selection for every finite group. Every result in this chapter is proved in Lean. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:margin" data-status="stated">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">5</span>
+    <span class="definition_thmlabel">9</span>
     <span class="definition_thmtitle">Margins, normalized margin, smoothed margin</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -140,17 +147,17 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L36" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L36" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginSet</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginSet</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L141" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L141" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L144" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.gammaBar</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L144" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.gammaBar</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.smoothedLoss</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.smoothedLoss</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/SmoothedMargin.lean#L225" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.smoothedMargin</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SmoothedMargin.lean#L225" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.smoothedMargin</a></li>
           
         </ul>
     
@@ -161,7 +168,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    The margins are \(q_{(a,b),c}(\theta )=f_\theta (a,b)(ab)-f_\theta (a,b)(c)\) for \(c\ne ab\). Further, \(q_{\min }=\min q\), \(\bar\gamma (\theta )=q_{\min }(\theta )/\| \theta \| ^3\) and \(S(\theta )=-\log (e^{\mathcal L(\theta )}-1)/\| \theta \| ^3\). </p>
+  <p>    For an input \((a,b)\) and a wrong answer \(c\ne ab\), the <b class="bfseries">margin</b> \(q_{(a,b),c}(\theta )=f_\theta (a,b)(ab)-f_\theta (a,b)(c)\) is the amount by which the correct logit beats the logit of \(c\). Further, \(q_{\min }=\min q\) is the minimum margin, \(\bar\gamma (\theta )=q_{\min }(\theta )/\| \theta \| ^3\) is the <b class="bfseries">normalized margin</b>, and \(S(\theta )=-\log (e^{\mathcal L(\theta )}-1)/\| \theta \| ^3\) is the <b class="bfseries">smoothed margin</b>, where \(\mathcal L\) is the cross-entropy summed over all inputs. The network classifies the whole multiplication table if and only if \(q_{\min }{\gt}0\). </p>
 
   </div>
 </div>
@@ -170,8 +177,8 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">6</span>
-    <span class="lemma_thmtitle">L2: radial monotonicity of the smoothed margin</span>
+    <span class="lemma_thmlabel">10</span>
+    <span class="lemma_thmtitle">Radial monotonicity</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -182,7 +189,7 @@
 
     <a class="icon proof" href="sect0003.html#lem:L2">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0003.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -198,7 +205,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#def:margin">Definition 5</a></li>
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
           
         </ul>
     
@@ -218,7 +225,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/RadialMono.lean#L127" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.radial_mono</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/RadialMono.lean#L129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.radial_mono</a></li>
           
         </ul>
     
@@ -229,11 +236,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    \(r\, \partial _r S\ge 0\) along rays. (Credited to Lyu–Li 2020, Lemma B.5/G.2, after translation.) </p>
+  <p>    The smoothed margin is nondecreasing along rays: \(r\, \partial _r S\ge 0\). In words: scaling a parameter up never lowers its smoothed margin, wherever it starts. This is a form of the radial inequality of Lyu and Li (2020, Lemmas B.5 and G.2), translated to this setting. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000019">
+<div class="proof_wrapper" id="a0000000025">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -241,7 +248,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>An algebraic inequality on the expansion over partial choice functions. </p>
+  <p>Expand \(e^{\mathcal L}-1\) as a sum, over partial choice functions of wrong answers, of products of exponentials of margins. By homogeneity each product \(x\) satisfies \(r\, \partial _rx=3x\log x\), and every product is at most the whole sum; an algebraic inequality on this expansion gives the claim. </p>
 
   </div>
 </div>
@@ -250,7 +257,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">7</span>
+    <span class="definition_thmlabel">11</span>
     <span class="definition_thmtitle">Margin barrier \((W_\varepsilon )\)</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -277,7 +284,7 @@
           
           <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
           
-          <li><a href="sect0003.html#def:margin">Definition 5</a></li>
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
           
         </ul>
     
@@ -297,7 +304,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Capture.lean#L38" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.MarginBarrier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Capture.lean#L39" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.MarginBarrier</a></li>
           
         </ul>
     
@@ -308,7 +315,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    A closed set \(N\) in the unit sphere with a point \(\varphi ^*\) and a sphere-neighbourhood of \(\varphi ^*\) inside \(N\), a value \(\gamma _\partial {\lt}\bar\gamma (\varphi ^*)\) with \(\gamma _\partial \ge \bar\gamma \) on the relative boundary of \(N\), and \(b_T{\lt}\varepsilon \) on \(N\cap \{ \bar\gamma {\gt}0\} \). </p>
+  <p>    A <b class="bfseries">margin barrier</b> \((W_\varepsilon )\) for a class \(T\) consists of a closed set \(N\) of parameters, a unit vector \(\varphi ^*\) such that \(N\) contains every unit vector within some distance \(\delta {\gt}0\) of \(\varphi ^*\), and a value \(\gamma _\partial \) with \(\max (\gamma _\partial ,0){\lt}\bar\gamma (\varphi ^*)\), such that \(\bar\gamma \le \gamma _\partial \) on \(N\cap \overline{S\setminus N}\) (\(S\) the unit sphere) and \(b_T{\lt}\varepsilon \) at every point of \(N\) where \(\bar\gamma {\gt}0\). In words: \(N\) is a closed region in which the class \(T\) is nearly absent wherever the network classifies, and some unit direction inside \(N\) has a positive normalized margin strictly larger than the margin anywhere on the boundary of \(N\) within the sphere. </p>
 
   </div>
 </div>
@@ -317,7 +324,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">8</span>
+    <span class="definition_thmlabel">12</span>
     <span class="definition_thmtitle">The sign class</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -362,11 +369,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L138" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnChar</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L139" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnChar</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L170" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnClass</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L171" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnClass</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L173" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnClass_mem_RG</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L174" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sgnClass_mem_RG</a></li>
           
         </ul>
     
@@ -377,7 +384,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    The sign character of \(S_3\) and its class \(\{ \mathrm{sgn}\} \in \mathcal R(S_3)\). </p>
+  <p>    This node defines the <b class="bfseries">sign character</b> \(\mathrm{sgn}\) of \(S_3\) and its class \(\{ \mathrm{sgn}\} \), and shows that the class belongs to \(\mathcal R(S_3)\). It is the class that the pentagon trap keeps out of the key set. </p>
 
   </div>
 </div>
@@ -386,8 +393,8 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">9</span>
-    <span class="theorem_thmtitle">Theorem T: uniform capture</span>
+    <span class="theorem_thmlabel">13</span>
+    <span class="theorem_thmtitle">Capture (Theorem T)</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -398,7 +405,7 @@
 
     <a class="icon proof" href="sect0003.html#thm:T">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000020"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0003.html#a0000000026"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -414,11 +421,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#def:barrier">Definition 7</a></li>
+          <li><a href="sect0003.html#def:barrier">Definition 11</a></li>
           
           <li><a href="sect0002.html#def:law">Definition 3</a></li>
           
-          <li><a href="sect0003.html#lem:L2">Lemma 6</a></li>
+          <li><a href="sect0003.html#lem:L2">Lemma 10</a></li>
           
         </ul>
     
@@ -438,9 +445,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Capture.lean#L165" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.capture</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Capture.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.capture</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Capture.lean#L385" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.capture_selection</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Capture.lean#L386" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.capture_selection</a></li>
           
         </ul>
     
@@ -451,11 +458,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Under \((W_\varepsilon )\) there are a nonempty open \(U\) and \(\lambda _0{\gt}0\) such that, for every \(\lambda \in (0,\lambda _0)\), every training trajectory from \(U\) has \(T\notin K_\varepsilon (\theta (t))\) for all \(t\ge 0\). </p>
+  <p>    Assume \((W_\varepsilon )\). Then there are a nonempty open set \(U\) and a number \(\lambda _0{\gt}0\) such that, for every \(\lambda \in (0,\lambda _0)\), every training trajectory from \(U\) has \(T\notin K_\varepsilon (\theta (t))\) for all \(t\ge 0\). In words: a margin barrier contains a trap, and the trap does not depend on the weight decay. No convergence of the flow is needed. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000020">
+<div class="proof_wrapper" id="a0000000026">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -463,7 +470,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Phase 1: while the norm grows, \(S\) increases (Lemma&#160;<a href="sect0003.html#lem:L2">6</a>). Phase 2: once the norm stops growing, \(L_\lambda \) itself is a barrier (<span class="ttfamily">phase2_real</span>). A connectedness argument keeps the direction in \(N\). </p>
+  <p>The plan has two phases. In phase 1, while the norm grows, the smoothed margin \(S\) does not decrease (Lemma&#160;<a href="sect0003.html#lem:L2">10</a>). In phase 2, once the norm stops growing, a sublevel set of \(L_\lambda \) itself is a barrier (<span class="ttfamily">phase2_real</span>). A connectedness argument keeps the direction in \(N\). </p>
 
   </div>
 </div>
@@ -472,8 +479,8 @@
     <span class="corollary_thmcaption">
     Corollary
     </span>
-    <span class="corollary_thmlabel">10</span>
-    <span class="corollary_thmtitle">A barrier refutes O56At</span>
+    <span class="corollary_thmlabel">14</span>
+    <span class="corollary_thmtitle">Selection-law bound</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
 
@@ -484,7 +491,7 @@
 
     <a class="icon proof" href="sect0003.html#cor:barrier">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000021"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0003.html#a0000000027"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -502,7 +509,7 @@
           
           <li><a href="sect0002.html#def:O56">Definition 4</a></li>
           
-          <li><a href="sect0003.html#thm:T">Theorem 9</a></li>
+          <li><a href="sect0003.html#thm:T">Theorem 13</a></li>
           
         </ul>
     
@@ -522,11 +529,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L72" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.selectionLaw_le_of_barrier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L73" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.selectionLaw_le_of_barrier</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L87" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_tendsto_liminf_of_barrier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L88" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_tendsto_liminf_of_barrier</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/main/MAIS05Research/O56Refute/Refute.lean#L105" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_barrier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Refute.lean#L106" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_barrier</a></li>
           
         </ul>
     
@@ -537,11 +544,11 @@
         </div>
   </div>
   <div class="corollary_thmcontent">
-  <p>    If \((W_\varepsilon )\) holds for a class \(T\in \mathcal R(S_3)\) for all small \(\varepsilon \), then \(\neg \texttt{O56At}(m,\tau )\) for every \(\tau \). The fixed-\(\varepsilon \) form also holds. </p>
+  <p>    Suppose that \((W_\varepsilon )\) holds for a class \(T\in \mathcal R(S_3)\) for all small \(\varepsilon \). Then \(\texttt{O56At}(m,\tau )\) fails for every \(\tau \). The fixed-\(\varepsilon \) form also holds: a barrier at a single threshold \(\varepsilon \) keeps the probability that every class is selected below a constant less than \(1\), for all \(t\ge 0\) and all small \(\lambda \), so the double limit of \(\texttt{O56At}\) is not \(1\) at that \(\varepsilon \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000021">
+<div class="proof_wrapper" id="a0000000027">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -549,7 +556,250 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>The Gaussian initial law charges the open set \(U\), so \(\mu ^\lambda _t(\{ \mathcal R\} )\le 1-N_\tau (U)\). </p>
+  <p>The Gaussian initial law gives positive mass to the open set \(U\), so \(\mu ^\lambda _t(\{ \mathcal R\} )\le 1-N_\tau (U){\lt}1\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="ex:singlemargin" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">15</span>
+    <span class="proposition_thmtitle">Equality for a single margin</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#ex:singlemargin">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMarginLoss</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L45" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMarginZeta</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMarginS</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L51" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMarginZeta_eq</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L56" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMarginS_smul</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L81" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleMargin_radial_eq</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L112" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.radial_mono_alg_singleton_eq</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleMargin.lean#L124" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_isCubicHomogeneous</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For a hypothetical loss \(\log (1+e^{-q})\) with a single cubic-homogeneous margin \(q\), \(Z=e^{\mathcal L}-1=e^{-q}\), the smoothed margin \(S(r\varphi )=q(\varphi )\) is constant in \(r\), and the inequality of Lemma&#160;<a href="sect0003.html#lem:L2">10</a> is an equality. In words: radial monotonicity is sharp; with one margin there is nothing for the expansion of \(Z\) to gain. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>There is a single product \(x_J\) in the expansion of \(Z\), and \(x_J=Z\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:det" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">16</span>
+    <span class="definition_thmtitle">Deterministic selection for a general group</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:det">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:O56">Definition 4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L50" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.DetSelectedAt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For a finite group \(G\), a width \(m\) and a scale \(\tau \), \(\mathcal R(G)\) is <b class="bfseries">selected deterministically</b> at \((m,\tau )\) if, for every family of training selections, there is \(\varepsilon _0\in (0,1]\) such that for almost every \(\varepsilon \in (0,\varepsilon _0)\), \(\lim _{\lambda \to 0^+}\liminf _{t\to \infty }\mu ^\lambda _t(\{ \mathcal R(G)\} )=1\). In words: the predicate of Conjecture&#160;5.6, for any group in place of \(S_3\); for \(S_3\) it is the last conjunct of \(\texttt{O56At}\) (Definition&#160;<a href="sect0002.html#def:O56">4</a>). </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:law-general" data-status="proved">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">17</span>
+    <span class="corollary_thmtitle">Selection-law bound: deterministic selection fails, any group</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#cor:law-general">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000029"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#cor:barrier">Corollary 14</a></li>
+          
+          <li><a href="sect0003.html#def:det">Definition 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L60" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.detSelectedAt_of_O56At</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L67" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_detSelectedAt_of_barrier</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Let \(G\) be a nontrivial finite group and \(T\in \mathcal R(G)\). If \((W_\varepsilon )\) holds for \(T\) at width \(m\) for every \(\varepsilon \in (0,\varepsilon _1)\), then \(\mathcal R(G)\) is not selected deterministically at \((m,\tau )\), for every \(\tau \ne 0\). Also, \(\texttt{O56At}(m,\tau )\) implies deterministic selection of \(\mathcal R(S_3)\) at \((m,\tau )\). In words: the last clause of the paper’s selection-law bound, for every group. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000029">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Choose one selection for each \(\lambda {\gt}0\) (they exist); the barriers make the double limit fail for every \(\varepsilon \) in \((0,\varepsilon _1)\), a set of positive measure. </p>
 
   </div>
 </div>
@@ -564,7 +814,7 @@
 </a>
   <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0004.html" title="The abstract second-order layer"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0004.html" title="Second-order theory and trap families"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

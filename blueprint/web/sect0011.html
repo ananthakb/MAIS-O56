@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Beyond (S₃) · Conjecture 5.6 (O56) is false</title>
+<link rel="prev" href="sect0010.html" title="The main theorem" />
+<link rel="up" href="index.html" title="Conjecture 5.6 (O56) is false" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="styles/bt-theme.css" />
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Overview and trust base</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The problem statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000012">11 Beyond \(S_3\)</h1>
+<p> Is the pentagon network an accident of \(S_3\)? No: it is one instance of a construction for every finite group with a faithful irreducible representation of real type, and the obstruction that forced a two-angle certificate for \(S_3\) can be named. This chapter formalizes paper §9 and its appendix of proofs, together with the exact symmetry argument inside the paper’s numerical observation on strata. None of it is used by the refutation. Every result here is proved in Lean, under explicit hypotheses that each node states: “irreducible of real type” is the hypothesis <span class="ttfamily">SchurOrthogonal</span> (equivalent to it by Lemma&#160;<a href="sect0011.html#lem:schur-real-type">106</a>), the completeness of characters is a hypothesis of the isotypic splitting, the symmetry orbit is not shown to be an embedded submanifold, and the second-order hypothesis of the conditional trap is read in a set form, which for \(S_3\) is proved from <span class="ttfamily">SOSCert</span>. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:orthrep" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">96</span>
+    <span class="definition_thmtitle">Orthogonal representations and Schur orthogonality</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:orthrep">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Rep.lean#L43" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.OrthRep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Rep.lean#L52" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.chi</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Rep.lean#L61" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.SchurOrthogonal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   An <b class="bfseries">orthogonal representation</b> \(\rho :G\to O(d)\) is a group homomorphism into the orthogonal \(d\times d\) matrices, with character \(\chi =\mathrm{tr}\, \rho \). It satisfies <b class="bfseries">Schur orthogonality</b>, <span class="ttfamily">SchurOrthogonal</span>, if \(\sum _g\rho (g)_{ij}\rho (g)_{kl}=\frac{|G|}d\delta _{ik}\delta _{jl}\). In words: the orthogonality relations of matrix coefficients; for an orthogonal representation with \(d\ge 1\) they hold if and only if \(\rho \) is irreducible of real type, that is, its complexification is simple (Lemma&#160;<a href="sect0011.html#lem:schur-real-type">106</a>), and every node of this chapter uses them in place of that hypothesis. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:split" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">97</span>
+    <span class="lemma_thmtitle">Isotypic splitting</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:split">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000082"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L156" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.nuS</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L159" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.activeSet</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L95" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.trilin</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L206" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.sum_activeSet_margin</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L213" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.sum_activeSet_margin_eq_trilin</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L227" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.nuS_coeff</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L238" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.nuS_coeff_one</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Split.lean#L244" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.sum_activeSet_margin_expand</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\nu _S=|S|\delta _e-\mathbf1_S\) and \(A_S=\{ (a,b,c):abc^{-1}\in S\} \). For every \(\theta \), \(\sum _{k\in A_S}q_k(\theta )=\sum _{a,b,c}\nu _S(abc^{-1})f_\theta (a,b)(c)=2\sum _i\Lambda _{\nu _S}(u_i,v_i,w_i)\), and the coefficients of \(\nu _S\) against the characters are \(c_\chi =\frac1n(|S|\chi (e)-\sum _{g\in S}\overline{\chi (g)})\), with \(c_1=0\). If \(\nu _S=\sum _\chi c_\chi \chi \) (an <b class="bfseries">explicit hypothesis</b>: the completeness of characters is not in Mathlib), then \(\sum _{k\in A_S}q_k=2\sum _\chi c_\chi \sum _i\Lambda _{\bar\chi }(u_i,v_i,w_i)\). In words: summing the margins over an active set defined by conjugacy classes produces character templates. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000082">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>For fixed \((a,b)\), sum the margins over the wrong answers \(c\) with \(abc^{-1}\in S\); then apply Lemma&#160;<a href="sect0002.html#lem:templates">6</a>(b). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:split-particular" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">98</span>
+    <span class="lemma_thmtitle">Isotypic splitting: trivial components and one real-type class</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:split-particular">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000083"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:orthrep">Definition 96</a></li>
+          
+          <li><a href="sect0011.html#lem:split">Lemma 97</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SplitParticular.lean#L85" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.trilin_add_const</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SplitParticular.lean#L95" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lem_split_trivial</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SplitParticular.lean#L115" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lem_split_rho</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SplitParticular.lean#L129" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.trilin_chi_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    For every \(S\), \(\sum _{k\in A_S}q_k\) does not change when constants are added to the components \(u_i,v_i,w_i\). For a conjugation-closed \(S\) and one \(\rho \) satisfying <span class="ttfamily">SchurOrthogonal</span>, the \(V_{[\rho ]}\)-components of each neuron enter \(\sum _{k\in A_S}q_k\) only through the trilinear \([\rho ]\)-term and do not interact with the other components. In words: the paper’s “in particular” clause, for the trivial components and for one real-type class at a time; complex and quaternionic classes, and the statement that nothing else remains, are not covered. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000083">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Templates are blind to constants; Schur orthogonality kills the mixed terms. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="ex:nuS3" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">99</span>
+    <span class="proposition_thmtitle">The splitting for \(S_3\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#ex:nuS3">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000084"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:frameMap">Definition 60</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#def:sgn">Definition 12</a></li>
+          
+          <li><a href="sect0002.html#lem:templates">Lemma 6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L591" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nuS3_eq_nuS</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L599" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nuS3_values</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L616" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nuS3_eq_sgn_add_std</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L627" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nuS3_coef</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L653" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nuS3_splitting</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For \(G=S_3\) and \(S\) the transpositions, \(\nu _S=\chi _{\mathrm{sgn}}+\chi _{\mathrm{std}}\), \(c_{\mathrm{sgn}}=c_{\mathrm{std}}=1\), and \(\sum _{k\in A_S}q_k=2\sum _i(u_i\cdot \mathrm{sgn})(v_i\cdot \mathrm{sgn})(w_i\cdot \mathrm{sgn})+54\sum _i\mathrm{tr}(A(u_i)A(v_i)A(w_i)^\top )\). In words: for \(S_3\) the splitting is unconditional, since the expansion of \(\nu _S\) is checked directly. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000084">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Compare the values \(3,-1,0\) of \(\nu _S\) with the character table. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:2I" data-status="proved">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">100</span>
+    <span class="corollary_thmtitle">\(H=2I\) off the chosen representation</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#cor:2I">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000085"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:orthrep">Definition 96</a></li>
+          
+          <li><a href="sect0011.html#lem:split">Lemma 97</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Hessian.lean#L55" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lagHess</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Hessian.lean#L66" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lagHess_offdiag</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Hessian.lean#L206" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cor_2I</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Hessian.lean#L271" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cor_2I_hess</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Hessian.lean#L282" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cor_2I_grad</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Let \(\rho \) satisfy <span class="ttfamily">SchurOrthogonal</span>, \(S\) be conjugation-closed, and every component of \(\theta \) lie in \(V_{[\rho ]}\). Then the Hessian \(H=2I-\nabla ^2F\) is block diagonal over neurons, equals \(2I\) on all coordinates outside \(V_{[\rho ]}^3\), and does not couple \(V_{[\rho ]}^3\) to its complement; and for every real class function orthogonal to \(\chi _\rho \), the gradient of its template term vanishes at \(\theta \). In words: a network that uses only \(\rho \) sees the other classes only at third order. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000085">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>A trilinear form whose three arguments vanish has zero gradient and Hessian there. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:faithful" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">101</span>
+    <span class="lemma_thmtitle">Faithfulness</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:faithful">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+          <li><a href="sect0011.html#def:orthrep">Definition 96</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Faithful.lean#L77" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.outputSpace</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Faithful.lean#L94" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lem_faithful</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Faithful.lean#L112" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.injective_of_qmin_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \((\sigma _i)\) be any family of matrix representations (irreducible or not) and \(k\ne e\) an element of the kernel of every \(\sigma _i\). If every output function \(w_i\) lies in \(V_{\mathrm{triv}}\oplus \bigoplus _iV_{[\sigma _i]}\), then \(f_\theta (a,b)(\cdot )\) is constant on the cosets of \(k\), \(q_{(a,b,abk)}(\theta )=0\), \(q_{\min }\le 0\) and \(\bar\gamma \le 0\). In words: a network whose outputs use a single representation can classify only if that representation is faithful. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Matrix coefficients of \(\sigma _i\) do not see right multiplication by \(k\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:brf" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">102</span>
+    <span class="definition_thmtitle">Balanced rank-one frame</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:brf">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L43" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rankOne</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L57" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.BalancedRankOneFrame</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A <b class="bfseries">balanced rank-one frame</b> is a family \(M_j=p_jr_j^\top \), \(j\in \iota \), with unit vectors \(p_j,r_j\in \mathbb R^d\), \(\sum _jM_j=0\) and \(\sum _j\langle M_j,X\rangle _FM_j=\frac{\ell }{d^2}X\) for all \(X\), where \(\ell =|\iota |\). In words: rank-one matrices that sum to zero and look the same in every direction of \(M_d(\mathbb R)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:brf" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">103</span>
+    <span class="lemma_thmtitle">Frames exist</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:brf">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000087"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:brf">Definition 102</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L88" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.BalancedRankOneFrame.card_ge</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L215" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.RegularSimplex</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L330" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.productFrame</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L374" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.productFrame'</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L411" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.pentagon_inner</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Frame.lean#L383" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.pentagonFrame</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Family.lean#L283" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.ev_add_nat_mul_pi</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Family.lean#L287" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pvec_rvec_pentagon</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    (a) A nonempty balanced rank-one frame in \(M_d(\mathbb R)\), \(d\ge 1\), has \(\ell \ge d^2+1\). (b) If each \(\{ p^{(b)}_a\} _a\) is a regular simplex of \(d+1\) unit vectors and \((r_b)\) is an orthonormal basis, then \(\{ p^{(b)}_ar_b^\top \} \) is a balanced rank-one frame of size \(d(d+1)\). (c) For \(d=2\), \(e(\alpha +j\pi /5)e(\beta +3j\pi /5)^\top \), \(j=0,\ldots ,4\), is one of size \(5\). Reversing the signs of both factors for odd \(j\) changes no matrix and makes the \(j\)-th matrix \(e(\alpha +6j\pi /5)e(\beta +8j\pi /5)^\top \): with \(w_k=e(2\pi k/5)\) the vertices of a regular pentagon, the frame is \(w_{3j}w_{-j}^\top \) rotated, a pentagram times a pentagon. In words: frames exist in every dimension, and the pentagon frame has the minimal size in dimension \(2\). (The empty family satisfies the definition vacuously, hence “nonempty” in (a).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000087">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>(a) A tight frame spans, and a unit-norm tight frame with \(\ell =d^2\) is orthonormal. (c) Five unit vectors in \(\mathbb R^4\) with pairwise inner products \(-\frac14\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:config" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">104</span>
+    <span class="definition_thmtitle">The configuration \(\theta (\mathcal F)\)</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:config">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:expansion">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          
+          <li><a href="sect0011.html#def:orthrep">Definition 96</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L538" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.chiMax</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L541" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.Smax</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L555" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cchi</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L558" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.mu0</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L547" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.C0</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L623" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.IsUniformKKT</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L323" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.config</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Given \(\rho \), a balanced rank-one frame \(\{ p_jr_j^\top \} \) and orthonormal bases \(q_{j,\cdot }\), and an enumeration of the \(\ell d\) neurons by the pairs \((j,s)\), the configuration \(\theta (\mathcal F)\) has neuron \((j,s)\) with \((X,Y,Z)=\kappa (p_jq_{j,s}^\top ,q_{j,s}r_j^\top ,p_jr_j^\top )\) in the coordinates \(u_X(g)=\langle X,\rho (g)\rangle _F\). Here \(\chi _{\max }=\max _{g\ne e}\chi (g)\), \(S=\{ g\ne e:\chi (g)=\chi _{\max }\} \), \(c_\chi =|S|(d-\chi _{\max })/n\), \(\mu _0=1/(c_\chi (n/d)^2\kappa )\), and \(C_0\) is the relative slack of the other classes (\(C_0:=1\) when \(S=G\setminus \{ e\} \), where the paper puts \(+\infty \)). <span class="ttfamily">IsUniformKKT</span> is the KKT condition with a uniform multiplier on an active set. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:config" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">105</span>
+    <span class="theorem_thmtitle">Single-irrep configurations, items (1)–(5)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#thm:config">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:brf">Definition 102</a></li>
+          
+          <li><a href="sect0011.html#def:config">Definition 104</a></li>
+          
+          <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
+          
+          <li><a href="sect0011.html#lem:split">Lemma 97</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L660" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_1</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L674" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_2_eq</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L685" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_2_active</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L696" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_2_slack</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L734" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L751" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_4_centered</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Weights.lean#L113" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_4_rho</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Weights.lean#L154" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_4_other</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/CharBridge.lean#L67" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.chiC_mem_irrChar</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/CharBridge.lean#L84" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_4_other'</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Weights.lean#L98" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.centeredLogit_config_ne</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Config.lean#L764" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_5</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L387" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.ConfigItems</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L403" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.configItems_config</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(\rho \) be faithful and satisfy <span class="ttfamily">SchurOrthogonal</span>, \(d\ge 2\), and \(\kappa ^3=d^2/(2\ell (d-\chi _{\max }))\). Then \(\theta =\theta (\mathcal F)\) has (1) \(f_\theta (a,b)(c)=\chi (abc^{-1})/(d-\chi _{\max })\); (2) margins \(1\) on \(A_S\) and at least \(1+C_0\) elsewhere; (3) \(\| \theta \| ^2=3n\ell \kappa ^2\); (4) \(b_{[\rho ]}=1\) and \(b_T=0\) for every other class \(T\); (5) the KKT identity with the uniform multiplier \(\mu _0\) on \(A_S\). In words: the configuration outputs a multiple of the character template of \(\rho \), so it uses \(\rho \) alone, and it is a KKT point with one multiplier. For (4), Lean derives from <span class="ttfamily">SchurOrthogonal</span> that \(\chi \) is an irreducible character. (<span class="ttfamily">SchurOrthogonal</span> is equivalent to “irreducible of real type”, i.e. to simplicity of the complexification, by Lemma&#160;<a href="sect0011.html#lem:schur-real-type">106</a>.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000088">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Expand the activation block by block: balance cancels the squared terms, and tightness turns the cross terms into the character. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:schur-real-type" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">106</span>
+    <span class="lemma_thmtitle">Schur orthogonality is irreducibility of real type</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:schur-real-type">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000089"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#thm:config">Theorem 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SchurConverse.lean#L162" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.schurOrthogonal_of_simple</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SchurConverse.lean#L184" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.schurOrthogonal_iff_simple</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/SchurConverse.lean#L199" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.schurOrthogonal_iff_mem_irrChar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\rho :G\to O(d)\) be an orthogonal representation with \(d\ge 1\). Then <span class="ttfamily">SchurOrthogonal</span>&#160;\(\rho \) holds if and only if the complexification of \(\rho \) (the representation of \(G\) on \(\mathbb C^d\) by the same matrices) is a simple object of \(\mathrm{FDRep}_{\mathbb C}G\), and if and only if its character is an irreducible character. In words: the hypothesis <span class="ttfamily">SchurOrthogonal</span> used throughout this chapter is exactly “irreducible of real type”. (For \(d=0\) the relations hold vacuously, so \(d\ge 1\) is needed.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000089">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>If the relations hold, then \(\frac1n\sum _g|\chi (g)|^2=1\), so the complexification is irreducible. Conversely, \(\sum _g\rho (g)A\rho (g)^\top \) intertwines the complexification, so by Schur’s lemma it is \(\frac nd\, \mathrm{tr}(A)\, I\); take \(A=E_{jl}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:config6" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">107</span>
+    <span class="theorem_thmtitle">Single-irrep configurations, item (6): the symmetry orbit</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#thm:config6">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000090"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:HJG">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#lem:expansion">Lemma 23</a></li>
+          
+          <li><a href="sect0011.html#thm:config">Theorem 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L68" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rotAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L149" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.inner_rotAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L182" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.sum_activeSet_margin_rotAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L242" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rotAct_config</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L219" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.Hform_rotAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L309" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.orbitMap</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L318" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.orbit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L366" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.isCompact_orbit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L355" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.contDiff_orbitMap</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L370" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.exists_config_of_mem_orbit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L418" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.configItems_of_mem_orbit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Orbit.lean#L427" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.thm_config_6</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/OrbitRank.lean#L141" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.finrank_orbit_tangent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(O(d)^2\times O(d)^\ell \) act by \(X\mapsto R_1XR_{3,j}^\top \), \(Y\mapsto R_{3,j}YR_2^\top \), \(Z\mapsto R_1ZR_2^\top \) on the \(V_{[\rho ]}\)-coordinates of block \(j\), and trivially on the rest. The action is orthogonal, preserves \(\sum _{A_S}q_k\), maps \(\theta (\mathcal F)\) to \(\theta (R_1\mathcal FR_2^\top )\) with rotated bases, and satisfies \(H(L\theta )[Lx,Lx]=H(\theta )[x,x]\); items (1)–(5) hold on the whole orbit, which is compact, the image of the group under a \(C^\infty \) map, with differential of constant rank along the group. In words: a compact group of symmetries moves the configuration through a family of such points. The paper’s statement that the orbit is an embedded submanifold is not formalized. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000090">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The trace \(\mathrm{tr}(XYZ^\top )\) is invariant, and the other terms are untouched. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="ex:S3config" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">108</span>
+    <span class="proposition_thmtitle">The \(S_3\) instance</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#ex:S3config">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000091"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0005.html#lem:K">Lemma 44</a></li>
+          
+          <li><a href="sect0011.html#lem:brf">Lemma 103</a></li>
+          
+          <li><a href="sect0005.html#prop:F">Proposition 43</a></li>
+          
+          <li><a href="sect0011.html#thm:config">Theorem 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L40" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L53" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.schur_rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L61" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.injective_rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L76" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.chiMax_rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L110" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.mu0_rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L116" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.C0_rhoS3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L156" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.config_eq_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Instance.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.isUniformKKT_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L692" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_chiMax</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L720" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_kappa</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L725" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_logit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L733" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_margins</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L761" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_norm_gammaBar</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Examples.lean#L777" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.S3config_kkt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For \(G=S_3\) and \(\rho =\mathrm{std}\): \(\rho \) is faithful and satisfies <span class="ttfamily">SchurOrthogonal</span>, \(\chi _{\max }=0\), \(c_\chi =1\), \(\kappa ^3=1/5\), \(C_0=\frac12\), \(\mu _0=1/(9\kappa )\), and \(\theta (\mathcal F)\) for the pentagon frame is the pentagon family \(\Phi (p)\) (by definition). In words: the pentagon network is the single-irrep configuration of the standard representation. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000091">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Evaluate the general formulas on the character table of \(S_3\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:torus" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">109</span>
+    <span class="lemma_thmtitle">The pentagon family is a torus orbit; \(\mathrm{rank}\, D\Phi (p)=7\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#lem:torus">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000092"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#ex:S3config">Proposition 108</a></li>
+          
+          <li><a href="sect0005.html#lem:famreg">Lemma 46</a></li>
+          
+          <li><a href="sect0011.html#thm:config6">Theorem 107</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rot</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L81" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.torusAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L87" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.torusAct_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L177" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.famD_eq_torusAct</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L209" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.famD_injective</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L192" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.torusTan</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L198" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.torusTan_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L216" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.finrank_torusTan_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Torus.lean#L286" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.continuousOn_starProjection_torusTan</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/LocalTrap.lean#L524" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.famD_zero_injective</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/LocalTrap.lean#L560" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.finrank_range_famD_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(L(w)\), \(w\in \mathbb R^7\), be the action of item (6) restricted to the maximal torus \(SO(2)^2\times SO(2)^5\) (the identity component of \(O(2)^2\times O(2)^5\)), through \(w\mapsto (R(w_k))_k\). Then \(L(w)\Phi (p)=\Phi (w+p)\), \(D\Phi (p)=L(p)D\Phi (0)\), and \(D\Phi (p)\) is injective, of rank \(7\), at every \(p\). The tangent space of the torus orbit at \(\theta \), defined from \(\theta \) alone, equals \(\mathrm{range}\, D\Phi (p)\) at every \(p\) with \(\Phi (p)=\theta \), and the orthogonal projection onto \(\mathrm{span}(\theta ,T_\theta )\) depends continuously on \(\theta \in \Phi (\mathbb R^7)\). In words: the pentagon family is the orbit of one point under a seven-dimensional torus of symmetries, and its parametrization is an immersion everywhere. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000092">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Equivariance reduces everything to \(p=0\), where \(D\Phi (0)\) is injective by an explicit computation. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:Hgen" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">110</span>
+    <span class="proposition_thmtitle">Hessian spectrum</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:Hgen">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000093"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#cor:2I">Corollary 100</a></li>
+          
+          <li><a href="sect0011.html#thm:config6">Theorem 107</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianSpectrum.lean#L840" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.hessOp_spectrum</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L537" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.hessVec</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L574" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lagHess_eq_inner_hessVec</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L620" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_Hgen_block</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L593" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.eigenspace_hessVec_block</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L611" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.finrank_eigenspace_hessVec_block</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L687" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.dangerSpace</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L735" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.finrank_dangerSpace_config</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L777" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lagHess_ge_two_of_perp_danger</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L822" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.massSpace</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L922" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.finrank_massSpace</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L940" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.eigenspace_neg_two_hessVec</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianBlock.lean#L1004" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.lagHess_nonneg_of_perp_neurons</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenNegative.lean#L68" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.neg_eigvec_mem_massSpace</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenNegative.lean#L122" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_Hgen_negative</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L66" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.neuronBlock</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L139" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.blockRest</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L260" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_Hgen_fullBlock</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L295" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.HgenAt</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L361" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.hgenAt_config</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L375" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_Hgen_orbit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Let \(\rho \) be faithful and satisfy <span class="ttfamily">SchurOrthogonal</span>, and \(d\ge 1\). At every point \(\theta \) of the orbit of item (6) (which is again a configuration \(\theta (\mathcal F')\)), \(H\) is block diagonal over the neurons and \(2I\) outside \(V_{[\rho ]}^3\); on the block \(V_{[\rho ]}^3\cong M_d(\mathbb R)^3\) of each neuron, the operator representing \(H\) has exactly the eigenvalues \(-2\) (multiplicity \(1\), the neuron itself), \(0\) (\(3(d-1)\), the gauge directions), \(4\) (\(3d-1\)) and \(2\) (\(3(d-1)^2\)), and on the full \(3n\)-dimensional block of each neuron the same with \(2\) of multiplicity \(3(d-1)^2+3(n-d^2)\). The danger space \(D\) has dimension \(\ell d(3d-2)\) and \(H\ge 2\) on \(D^\perp \). On \(\theta ^\perp \): the mass transfers \(\sum _i\xi _i\theta _i\), \(\sum _i\xi _i=0\), form a space \(M\) of dimension \(\ell d-1\) on which \(H=-2\); every \(h\perp \theta \) splits orthogonally as \(h=x+h'\) with \(x\in M\), \(h'\perp \theta _i\) for all \(i\), and \(h^\top Hh=-2\| x\| ^2+h'^\top Hh'\), \(h'^\top Hh'\ge 0\); \(H\ge 0\) on \(\theta ^\perp \cap M^\perp \); every subspace of \(\theta ^\perp \) on which \(H\) is negative definite has dimension at most \(\ell d-1\); and every eigenvector in \(\theta ^\perp \) with a negative eigenvalue has eigenvalue \(-2\) and lies in \(M\). In words: neuron by neuron, one negative direction, a kernel of rotations, and at least \(2\) elsewhere; on \(\theta ^\perp \) the only negative eigenvalue is \(-2\), with the mass transfers as eigenspace. (A vector \(h\perp \theta \) with \(h^\top Hh{\lt}0\) need not be a mass transfer, but its mass-transfer component is nonzero.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000093">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The Hessian of \(\mathrm{tr}(XYZ^\top )\) at a rank-one triple is \(h\) times the adjacency matrix of a triangle, \(3(d-1)\) edges and isolated vertices. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:Hgen-S3" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">111</span>
+    <span class="proposition_thmtitle">Hessian spectrum for \(S_3\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:Hgen-S3">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000094"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#ex:S3config">Proposition 108</a></li>
+          
+          <li><a href="sect0011.html#prop:Hgen">Proposition 110</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HgenFullBlock.lean#L392" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_Hgen_S3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    At every point \(\Phi (p)\) of the pentagon family (\(\mu _0=1/(9\kappa )\), the \(108\) active triples), on each of the ten \(18\)-dimensional neuron blocks the operator representing \(H\) has eigenvalues \(-2\) (\(\times 1\)), \(0\) (\(\times 3\)), \(2\) (\(\times 9\)) and \(4\) (\(\times 5\)) and no others; the \(6\)-dimensional part of the block outside \(V_{\mathrm{std}}^3\) (the trivial and sign coordinates) lies in the \(2\)-eigenspace; and the danger space has dimension \(40\). In words: Proposition&#160;<a href="sect0011.html#prop:Hgen">110</a> for \(d=2\), \(n=6\), \(\ell =5\). The split of the normal space \(N_{\theta _\star }\) into \(E_{-2}\) (dimension \(9\)), \(E_0\) (dimension \(23\)) and the rest (\(140\), paper §8.2) is not stated in Lean. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000094">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Instantiate Proposition&#160;<a href="sect0011.html#prop:Hgen">110</a> at the \(S_3\) data (Proposition&#160;<a href="sect0011.html#ex:S3config">108</a>). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:nuclear" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">112</span>
+    <span class="proposition_thmtitle">Nuclear decompositions</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:nuclear">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000095"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#ex:S3config">Proposition 108</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Nuclear.lean#L875" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Nuclear.prop_nuclear</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Nuclear.lean#L911" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Nuclear.prop_nuclear_lagrangian</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Nuclear.lean#L346" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Nuclear.nuclearNorm_matMul</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Nuclear.lean#L355" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Nuclear.isDualCertificate_matMul</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/Nuclear.lean#L469" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Nuclear.frame_isNuclearDecomp</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/HessianSpectrum.lean#L963" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.dangerAt_eq_sup</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/NuclearBridge.lean#L179" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_nuclear_lagrangian_orthRep</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/NuclearBridge.lean#L138" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_nuclear_pentagon</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/NuclearBridge.lean#L164" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_nuclear_lagrangian_S3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For a balanced rank-one frame of size \(\ell {\gt}0\) and orthonormal bases, \(\sum _{j,s}(p_jq_{j,s}^\top )\otimes (q_{j,s}r_j^\top )\otimes (p_jr_j^\top )=\frac{\ell }{d^2}\mathsf M_d\), a nuclear decomposition of the matrix-multiplication tensor, with \(\| \mathsf M_d\| _*=d^3\) (proved, not cited); \(\langle \mathsf M_d,\cdot \rangle \) is a dual certificate, and the danger space of each neuron is the scaling plus the tangent space of the norming set. For \(\rho \) satisfying <span class="ttfamily">SchurOrthogonal</span>, the per-neuron Lagrangian is a multiple of \(\langle \mathsf M_d,\cdot \rangle \). In words: the single-irrep configurations are optimal ways of writing matrix multiplication as a sum of rank-one tensors, and the Lagrangian is the dual certificate. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000095">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Pair with \(X\otimes Y\otimes Z\) and use tightness; a unit triple attains \(\mathrm{tr}(XYZ^\top )=1\) only for aligned rank-one factors. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:soschyp" data-status="stated">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">113</span>
+    <span class="definition_thmtitle">The second-order hypothesis, set form</span>
+    <span class="bt-pill stated">Stated in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def:soschyp">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#thm:config6">Theorem 107</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L106" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.OrthonormalBases</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L91" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.rotOrbit</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L110" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.SOSCHyp</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L134" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.SOSCHypOrbit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    <span class="ttfamily">SOSCHyp</span> for \((\rho ,\kappa ,e,\mathcal M,T)\) says: \(\mathcal M\) is compact and nonempty; every point of \(\mathcal M\) is a configuration \(\theta (\mathcal F)\) with the common \(\kappa \) and the fixed neuron enumeration \(e\); every \(v\in T_\theta \) is the velocity of a curve in \(\mathcal M\) through \(\theta \); the orthogonal projection onto \(\mathrm{span}(\theta ,T_\theta )\) is continuous on \(\mathcal M\); and the pointwise second-order condition holds with \(T_\theta \). In words: the paper’s Hypothesis 9.6 without the embedded-submanifold property, with tangent vectors as velocities of curves, continuous projections and one neuron enumeration. <span class="ttfamily">SOSCHypOrbit</span> replaces “nonempty” by “contains the orbit of item (6) through one of its points”. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:condtrap" data-status="proved">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">114</span>
+    <span class="corollary_thmtitle">Conditional trap</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#cor:condtrap">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000096"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:soschyp">Definition 113</a></li>
+          
+          <li><a href="sect0004.html#thm:trapset">Theorem 41</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L155" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.SOSCHypOrbit.toSOSCHyp</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L165" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.configNorm</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L168" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.width_eq</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L172" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.exists_trapSet_of_weight</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L228" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.exists_trapSet</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L240" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cor_condtrap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    Let \(\rho \) be faithful and satisfy <span class="ttfamily">SchurOrthogonal</span>, \(d\ge 2\), \(\kappa ^3=d^2/(2\ell (d-\chi _{\max }))\), and assume <span class="ttfamily">SOSCHyp</span>. Then, with \(R=\sqrt{3n\ell \kappa ^2}\) and \(n_0=\ell d\): \(\bar\gamma \) has a strict local maximum modulo \(R^{-1}\mathcal M\); for every \(T\in \mathcal R(G)\setminus \{ [\rho ]\} \), margin barriers and the selection-law bound hold at every width \(m\ge n_0\), \(\tau \ne 0\) and \(\varepsilon {\gt}0\); and if \(\mathcal R(G)\ne \{ [\rho ]\} \), \(\mathcal R(G)\) is not selected deterministically at any \((m,\tau )\) with \(m\ge n_0\), \(\tau \ne 0\). The orbit form <span class="ttfamily">SOSCHypOrbit</span> implies <span class="ttfamily">SOSCHyp</span>. In words: one second-order condition on a compact set of single-irrep configurations gives a trap for every other class. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000096">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Theorem&#160;<a href="sect0011.html#thm:config">105</a> gives (T1)–(T4), Corollary&#160;<a href="sect0004.html#cor:qual">35</a> gives (T5), and Theorem&#160;<a href="sect0004.html#thm:trapset">41</a> does the rest. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:condtrap-S3" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">115</span>
+    <span class="theorem_thmtitle">The second-order hypothesis holds for \(S_3\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#thm:condtrap-S3">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000097"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#cor:condtrap">Corollary 114</a></li>
+          
+          <li><a href="sect0011.html#lem:torus">Lemma 109</a></li>
+          
+          <li><a href="sect0009.html#thm:S3SOSCN-of-SOSCert">Theorem 88</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L284" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.soscHyp_S3_of_S3SOSCN</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L333" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.soscHyp_S3_of_SOSCert</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L340" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.cor_condtrap_S3_of_SOSCert</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(\texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \) holds, then <span class="ttfamily">SOSCHyp</span> holds for \(S_3\), \(\rho =\mathrm{std}\), \(\mathcal M=\Phi (\mathbb R^7)\) and \(T_\theta \) the tangent space of the torus orbit, and the conditional trap holds for \(S_3\) at every width \(m\ge 10\), with the sign class as the class other than \([\mathrm{std}]\). In words: for \(S_3\) the hypothesis of the conditional trap follows from the main theorem’s single hypothesis. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000097">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The pointwise condition is the normal-space bound <span class="ttfamily">S3SOSCN</span>: if \(Jx=0\) then \(\Gamma x=0\), so \(H(x,x)=Q(x){\gt}0\); the other clauses are Lemma&#160;<a href="sect0011.html#lem:torus">109</a>. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:orbit-fails" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">116</span>
+    <span class="proposition_thmtitle">The orbit form of the hypothesis fails for \(S_3\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:orbit-fails">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000098"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def:soschyp">Definition 113</a></li>
+          
+          <li><a href="sect0011.html#ex:S3config">Proposition 108</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L371" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.reflInv</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L379" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.reflInv_config</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L390" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.reflInv_fam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L401" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.reflArr</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L404" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.oneArr</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L415" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.reflInv_refl</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L429" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.not_orbit_sub_S3</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/ConditionalTrap.lean#L452" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.not_soscHypOrbit_S3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    No point of \(\Phi (\mathbb R^7)\) has its full \(O(2)^2\times O(2)^5\)-orbit inside \(\Phi (\mathbb R^7)\), so <span class="ttfamily">SOSCHypOrbit</span> fails for \(\mathcal M=\Phi (\mathbb R^7)\), for every choice of tangent spaces. In words: the torus orbit certified by <span class="ttfamily">SOSCert</span> is not a whole orbit of the group of item (6), which is why the hypothesis asks only for a nonempty set. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000098">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The invariant \(I=(Z_0Z_1^\top )_{01}-(Z_0Z_1^\top )_{10}\) equals \(\kappa ^2\cos (3\pi /5)\sin (\pi /5)\ne 0\) on all of \(\Phi (\mathbb R^7)\), and the reflection \(\mathrm{diag}(1,-1)\) in the first factor reverses its sign. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:alias" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">117</span>
+    <span class="proposition_thmtitle">Aliasing, for every group (basic model)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:alias">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000099"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#lem:secondvar">Lemma 37</a></li>
+          
+          <li><a href="sect0011.html#thm:config6">Theorem 107</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L128" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.relabelG</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L357" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L180" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.relT_mem_activeSet</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L385" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.relabelG_eq_rotAct_twistG</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L413" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.inner_twistG</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L405" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG_of_isRhoParam</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L461" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedK</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L469" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedGram</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L495" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_alias</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasingGeneral.lean#L516" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_alias_gram</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L114" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.familyTangent</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.familyTangent_subset</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L100" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.isRhoParam_fderiv</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L148" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG_fix_span_familyTangent</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L160" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG_fix_span_fderiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Let \(\rho \) satisfy <span class="ttfamily">SchurOrthogonal</span> (in place of the paper’s “faithful of real type”), \(S\) be a union of conjugacy classes, and \(\theta _0\) any parameter with all components in \(V_{[\rho ]}\), with family \(\Phi (R)=L(R)\theta _0\). For \(g,h\in G\), the relabelling \(a\mapsto g^{-1}a\), \(b\mapsto bh\), \(c\mapsto g^{-1}ch\) permutes \(A_S\), agrees with \(L(\rho (g),\rho (h))\) on the \(V_{[\rho ]}\)-coordinates, and the transported forms satisfy \(\tilde K_C(\rho (g)R_1,\rho (h)R_2)[Pv,Pw]=\tilde K_C(R_1,R_2)[v,w]\) for an orthogonal \(P\) that fixes \(V_{[\rho ]}^3\); likewise for \(\tilde\Gamma \). The tangent vectors of the family lie in \(V_{[\rho ]}^3\), so \(P\) fixes \(\mathrm{span}(x,T_x)\) at every point \(x\) of the family, with \(T_x\) the velocities of curves in the family through \(x\), or the range of the derivative of any differentiable parametrization; at the base point this is the paper’s clause “fixing \(\mathrm{span}(x_0,T_0)\)”. In words: relabelling the data by a group element rotates the frame and conjugates the transported operator. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000099">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Relabelling permutes the active set, and acts on each isotypic component by the corresponding representation. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:alias-S3" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">118</span>
+    <span class="proposition_thmtitle">Aliasing for \(S_3\): periodicity and Fourier support</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:alias-S3">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:fourier-split">Definition 77</a></li>
+          
+          <li><a href="sect0011.html#ex:S3config">Proposition 108</a></li>
+          
+          <li><a href="sect0005.html#lem:famreg">Lemma 46</a></li>
+          
+          <li><a href="sect0011.html#prop:alias">Proposition 117</a></li>
+          
+          <li><a href="sect0009.html#thm:Fprime">Theorem 83</a></li>
+          
+          <li><a href="sect0007.html#thm:frameMap">Theorem 61</a></li>
+          
+          <li><a href="sect0008.html#thm:sampling">Theorem 73</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L111" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG_rhoS3_of_sgn</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L74" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.prop_alias_S3_basic</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/AliasTangent.lean#L177" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.twistG_fix_span_famD</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L121" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedK_S3_periodic_left</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L133" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedK_S3_periodic_right</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L145" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedGram_S3_periodic_left</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/S3Corollaries.lean#L159" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.General.transportedGram_S3_periodic_right</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L708" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.Kfam_add_left</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L713" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.Kfam_add_right</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L738" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.GamMat_add_left</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L743" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.GamMat_add_right</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L870" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.cfMat_GamMat_eq_zero</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L878" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.cfMat_Kfam_eq_zero</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L911" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.Kfam_eq_sum_freq36</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Aliasing.lean#L918" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Alias.GamMat_eq_sum_freq36</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For \(S_3\), the twist fixes \(\mathrm{span}(\Phi (p),\mathrm{range}\, D\Phi (p))\) at every \(p\). For a \(3\)-cycle \(r\), \(P_r=I\), so the transported operator and Gram matrix are \(2\pi /3\)-periodic in \(\alpha \) and in \(\beta \), in the basic model and in the extended pair model; in the extended model the Fourier coefficients of \(\tilde\Gamma \) and of <span class="ttfamily">Kfam</span> vanish outside \((3\mathbb Z)^2\), so only frequencies in \(\{ 0,\pm 3,\pm 6\} ^2\) occur. In words: the \(3\)-cycles rotate the frame by \(2\pi /3\) and act trivially elsewhere. (The Fourier statement is formalized in the extended model only.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Periodicity of a trigonometric polynomial of degree at most \(6\) forces the vanishing of the other coefficients. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="obs:strata-symmetry" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">119</span>
+    <span class="proposition_thmtitle">The shift \(t_j\mapsto t_j+\pi /2\) is a symmetry</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#obs:strata-symmetry">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000101"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
+          
+          <li><a href="sect0004.html#def:HJG">Definition 34</a></li>
+          
+          <li><a href="sect0005.html#lem:famreg">Lemma 46</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L50" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L67" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.nsymL</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L81" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.inner_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L103" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logit_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L114" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L160" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Hform_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Gform_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L171" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform_nsym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L187" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.pairSym</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L220" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.shiftT</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L229" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.fam_add_pi_div_two</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L269" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.famD_add_pi_div_two</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/StrataSymmetry.lean#L288" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.obs_strata_symmetry</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    For each pair \(j\) of the pentagon family, let \(S_j\) swap the two neurons of the pair and apply \((u,v,w)\mapsto (-u,-v,w)\) to one of them. Then \(\Phi (p+\frac\pi 2e_{t_j})=S_j\Phi (p)\) and \(D\Phi (p+\frac\pi 2e_{t_j})=S_j\, D\Phi (p)\) for every \(p\); \(S_j\) is orthogonal; and it leaves the network, every margin, and the forms \(H\), \(\Gamma \) and \(K_C\) unchanged, at every parameter and for every active set. In words: the exact argument inside the paper’s numerical observation on strata (appendix of numerical observations): shifting one hidden angle by \(\pi /2\) moves along the family by a symmetry of the whole problem. The observation itself (ranks and second-order constants on the strata) is numerical evidence and is not in Lean. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000101">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The hidden basis \(\{ e(t_j),e(t_j+\pi /2)\} \) becomes \(\{ e(t_j+\pi /2),-e(t_j)\} \); a sign change of \((u,v)\) does not change \((u(a)+v(b))^2w(c)\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:nogo" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">120</span>
+    <span class="proposition_thmtitle">No-go for invariant penalties</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:nogo">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000102"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#lem:expansion">Lemma 23</a></li>
+          
+          <li><a href="sect0009.html#lem:mu0">Lemma 87</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/NoGo.lean#L236" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NoGo.Var</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/NoGo.lean#L345" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NoGo.InvariantPenalty</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/NoGo.lean#L357" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NoGo.Wsub</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/NoGo.lean#L363" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NoGo.nogo</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/NoGo.lean#L404" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.NoGo.nogo_certificate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Let \(P\ge 0\) be \(C^2\) on an open neighbourhood \(U\) of \(\Phi (\mathbb T^7)\), with \(P=0\) on the family, \(P\circ L_p=P\) wherever \(\theta \) and \(L_p\theta \) lie in \(U\), and \(P\le c\, \mathrm{Var}\). Then \(\ker \nabla ^2P(\theta _\star )\supseteq \sum _pL_p^{-1}\ker \Gamma (p)\), so a certificate of the form \(H+\nabla ^2P(\theta _\star )\succ 0\) on \(N\) needs \(H\succ 0\) on that subspace. In words: an invariant penalty cannot replace the \(p\)-dependent constraints. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000102">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Comparing second-order expansions, \(0\preceq \nabla ^2P\preceq 2c\, \Gamma \) on the family; then transport by invariance. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:Dn" data-status="proved">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">121</span>
+    <span class="proposition_thmtitle">No aliasing for \(D_n\), \(n\ge 7\)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#prop:Dn">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000103"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#lem:frame-degree">Lemma 80</a></li>
+          
+          <li><a href="sect0008.html#thm:sampling">Theorem 73</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Dihedral.lean#L364" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.gramBlock_const</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Dihedral.lean#L561" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.noAliasing_Dn</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/Dihedral.lean#L573" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.noAliasing_Dn_pentagon</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/DihedralFaithful.lean#L28" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.injective_rhoD_one</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/DihedralFaithful.lean#L66" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.noAliasing_D7</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Structure/DihedralFaithful.lean#L72" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.GenExt.noAliasing_Dn_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Let \(G=D_n\), \(n\ge 7\), \(\rho =\rho _k\) faithful, and \(S\) any union of conjugacy classes. In the extended pair model, the \(V_{[\rho ]}\)-block of the transported Gram matrix does not depend on the frame angles, for every base point in \(V_{[\rho ]}\). The representation \(\rho _1\) is faithful for every \(n\), so the statement holds unconditionally for \(\rho _1\). In words: for dihedral groups of order at least \(14\) the aliasing that forced the two-angle certificate for \(S_3\) disappears from the block of the chosen representation. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000103">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>A rotation by \(2\pi /n\) in \(\rho (G)\) makes the block \(2\pi /n\)-periodic, and its degree is at most \(6{\lt}n\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0010.html" title="The main theorem"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Conjecture 5.6 (O56) is false"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

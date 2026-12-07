@@ -22,6 +22,7 @@
 <header>
 <svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
 <h1 id="doc_title"><a href="index.html">Conjecture 5.6 (O56) is false</a></h1>
+<nav class="bt-header-links" aria-label="Site"><a href="dep_graph_document.html">Graph</a><a href="https://github.com/ananthakb/MAIS-O56/blob/main/paper/o56.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ananthakb/MAIS-O56" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="wrapper">
@@ -32,22 +33,25 @@
   <span class="expand-toc">▼</span>
   <ul class="sub-toc-1 active">
      <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
+  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The claim.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000013"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
+  <a href="sect0001.html#a0000000014"><span class="toc_ref"></span> <span class="toc_entry">The argument in one line.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000015"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
+  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">How to read this blueprint.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000016"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
+  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">Beyond the refutation.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000017"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">What Lean checks.</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000018"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
+  <a href="sect0001.html#a0000000019"><span class="toc_ref"></span> <span class="toc_entry">What Arb checks.</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html#a0000000020"><span class="toc_ref"></span> <span class="toc_entry">Audits.</span></a>
  </li>
 
   </ul>
@@ -59,25 +63,28 @@
   <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Margins and uniform capture</span></a>
  </li>
 <li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The abstract second-order layer</span></a>
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Second-order theory and trap families</span></a>
  </li>
 <li class="">
-  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The S3 trap family</span></a>
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">The pentagon network</span></a>
  </li>
 <li class="">
   <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The bridge to normal-space positivity</span></a>
  </li>
 <li class="">
-  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and Prop. R</span></a>
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">The extended pair model and the two-angle reduction</span></a>
  </li>
 <li class="">
-  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials, DFT and SOS</span></a>
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Trigonometric polynomials and sums of squares</span></a>
  </li>
 <li class="">
-  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite hypothesis</span></a>
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified matrix family and the finite certificate</span></a>
  </li>
 <li class="">
-  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Main theorem</span></a>
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">The main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">Beyond \(S_3\)</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -89,30 +96,34 @@
 
 <div class="main-text">
 <h1 id="a0000000002">1 Overview and trust base</h1>
-<h4 id="a0000000012">The claim.</h4>
-<p> Conjecture&#160;5.6 of the MAIS-A5 research agenda (formal statement <span class="ttfamily">MAIS05.O56</span>, Definition&#160;<a href="sect0002.html#def:O56">4</a>) is false: Theorem&#160;<a href="sect0010.html#thm:main">77</a>. </p>
-<h4 id="a0000000013">The argument in one line.</h4>
-<div class="displaymath" id="a0000000014">
+<p> How can one refute a statement about a double limit (\(t\to \infty \), then \(\lambda \to 0\)) of a random dynamical system without understanding the long-time behaviour of the flow? It suffices to find one open set of initializations whose trajectories, for every small \(\lambda \) and at every time, never acquire sign weight. This blueprint follows that argument node by node, from the Lean statement of the problem to the theorem that refutes it. Its reference text is the paper <span class="ttfamily">paper/o56.pdf</span>, and section numbers refer to it. </p>
+<h4 id="a0000000013">The claim.</h4>
+<p> Conjecture&#160;5.6 of the MAIS-A5 research agenda (Lean statement <span class="ttfamily">MAIS05.O56</span>, Definition&#160;<a href="sect0002.html#def:O56">4</a>) is false. This is Theorem&#160;<a href="sect0010.html#thm:main">94</a>, the <b class="bfseries">pentagon trap</b>: for every width \(m\ge 10\), initialization scale \(\tau {\gt}0\) and threshold \(\varepsilon \in (0,1)\), there are a nonempty open set of initializations and a number \(\lambda _0{\gt}0\) such that, for every weight decay \(\lambda {\lt}\lambda _0\), training from that set keeps the sign weight below \(\varepsilon \) at all times. </p>
+<h4 id="a0000000014">The argument in one line.</h4>
+<div class="displaymath" id="a0000000015">
   \[  \text{Arb} \; \Longrightarrow \;  \texttt{SOSCert}\, Y\, \varepsilon _0\, \eta \, \delta \; \overset {\text{Lean}}{\Longrightarrow }\;  \neg \, \texttt{O56}.  \]
 </div>
-<p> The first step is the one computation outside Lean (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>). <span class="ttfamily">SOSCert</span> (Definition&#160;<a href="sect0009.html#def:SOSCert">69</a>) is a Lean <em>definition</em>: a finite statement about the \(169\) sample matrices \(K(2\pi a/13, 2\pi b/13)\) of an explicitly defined \(210\times 210\) matrix family <span class="ttfamily">Kfam</span>, a factor \(Y\) and three real numbers. Everything from <span class="ttfamily">SOSCert</span> to \(\neg \texttt{O56}\) is proved in Lean (Theorem&#160;<a href="sect0010.html#thm:not-O56-of-SOSCert">76</a>); this includes the steps that were pen and paper in earlier versions of the proof: the extended pair model and the reduction \(\mathbb T^7\to \mathbb T^2\) (Prop.&#160;R), the exact Fourier structure (Prop.&#160;F\('\)) and the SOS lemma. </p>
-<h4 id="a0000000015">How to read this blueprint.</h4>
+<p> The first arrow is the one computation outside Lean, the <b class="bfseries">finite certificate</b> (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">89</a>). Its conclusion <span class="ttfamily">SOSCert</span> (Definition&#160;<a href="sect0009.html#def:SOSCert">86</a>) is a Lean <em>definition</em>: a finite statement about the \(169\) sample matrices \(K(2\pi a/13, 2\pi b/13)\) of an explicitly defined \(210\times 210\) matrix family <span class="ttfamily">Kfam</span>, a factor \(Y\) and three real numbers. Everything from <span class="ttfamily">SOSCert</span> to \(\neg \texttt{O56}\) is proved in Lean (Theorem&#160;<a href="sect0010.html#thm:not-O56-of-SOSCert">93</a>), including the extended pair model and the reduction \(\mathbb T^7\to \mathbb T^2\) (Prop.&#160;R), the exact Fourier structure (Prop.&#160;F\('\)) and the sum-of-squares lemma. </p>
+<h4 id="a0000000016">How to read this blueprint.</h4>
 <p> Every node has one of three statuses, shown as a stripe and a pill on the chapter pages and as the fill of the node in the dependency graph. </p>
 <ul class="itemize">
   <li><p><b class="bfseries">Proved in Lean</b>: the statement and its proof are formalized, with no <span class="ttfamily">sorry</span>. </p>
 </li>
-  <li><p><b class="bfseries">Stated in Lean</b>: a Lean definition; or a result whose statement is a Lean proposition but whose proof is outside Lean. Exactly two results are of the second kind: Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a> (the certified computation) and Theorem&#160;<a href="sect0010.html#thm:main">77</a>, which combines it with the Lean theorem. </p>
+  <li><p><b class="bfseries">Stated in Lean</b>: a Lean definition, or a result whose statement is a Lean proposition but whose proof is outside Lean. Two results are of the second kind: Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">89</a> (the certified computation) and Theorem&#160;<a href="sect0010.html#thm:main">94</a>, which combines it with the Lean theorem. </p>
 </li>
-  <li><p><b class="bfseries">Not in Lean</b>: the older cross-check computations, which are <em>not used</em> by the proof. </p>
+  <li><p><b class="bfseries">Not in Lean</b>: three independent cross-check computations, which the proof does not use. </p>
 </li>
 </ul>
-<p> Edges are computed from the Lean code (the transitive reduction of the declarations’ actual dependencies), except for the edges of the nodes that are not proved in Lean. </p>
-<h4 id="a0000000016">What Lean checks.</h4>
-<p> The theorems <span class="ttfamily">MAIS05.O56.not_O56_of_SOSCert</span> and <span class="ttfamily">not_O56At_of_SOSCert</span>: for every factor \(Y\) and all reals \(\varepsilon _0,\eta ,\delta \), <span class="ttfamily">SOSCert</span> \(Y\, \varepsilon _0\, \eta \, \delta \) implies \(\neg \texttt{O56}\), and \(\neg \texttt{O56At}(m,\tau )\) for every \(m\ge 10\) and every \(\tau \). <span class="ttfamily">#print axioms</span> gives only <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span> and <span class="ttfamily">Quot.sound</span>; there is no <span class="ttfamily">sorry</span>, <span class="ttfamily">native_decide</span> or <span class="ttfamily">axiom</span> in <span class="ttfamily">MAIS05</span> or <span class="ttfamily">MAIS05Research</span>. </p>
-<h4 id="a0000000017">What Arb checks.</h4>
-<p> One fail-closed computation, <span class="ttfamily">certificates/theorem-U/certify_lean_hyp.py</span>, in ball arithmetic (Arb via <span class="ttfamily">python-flint</span>). It rebuilds <span class="ttfamily">Kfam</span> from the Lean definitions (module <span class="ttfamily">leanmodel.py</span>, which mirrors them literally), reads the factor \(Y\) from <span class="ttfamily">sos_factors_eps0.2305.npz</span> (exact dyadic rationals), and verifies the three conjuncts of <span class="ttfamily">SOSCert</span>. It prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\) only if all checks pass. Result (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>): \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\), \(m_0=\varepsilon _0-\eta -\delta \ge 0.2304999999948583\) (reference run: 138 s, 2026-12-06). The trust base outside Lean is therefore: Arb, python-flint, the script and <span class="ttfamily">leanmodel.py</span>, and the claim that <span class="ttfamily">leanmodel.py</span> computes the Lean definitions (it is cross-checked against the independent paper-style construction <span class="ttfamily">extarb.py</span>/<span class="ttfamily">ucoeffs.py</span>). The factor \(Y\) was found by an untrusted SDP search; any \(Y\) is legitimate, since the residual is computed against the Lean-defined coefficients. </p>
-<h4 id="a0000000018">Audits.</h4>
-<p> The audits of 2026-12-06 (<span class="ttfamily">notes/audits-2026-12-06/</span>) were run by fresh AI agents: a mathematical referee of the proof document, an audit of the Lean statements, an audit of the SOS certificate (mathematics and code, including a tamper test), a referee of the general write-up, and an adversarial audit of <span class="ttfamily">ExtModel.lean</span> and <span class="ttfamily">Certificate.lean</span>. They found no mathematical error and no Lean defect; the last one confirmed that the chain <span class="ttfamily">SOSCert</span> \(\to \) <span class="ttfamily">ExtPos</span> \(\to \) <span class="ttfamily">S3SOSCN</span> \(\to \) <span class="ttfamily">S3SOSC</span> \(\to \) \(\neg \)<span class="ttfamily">O56</span> is machine-checked and that <span class="ttfamily">SOSCert</span> is finite and not vacuous, and it flagged that the finite hypothesis itself must be checked by a script that mirrors the Lean definitions: this is <span class="ttfamily">certify_lean_hyp.py</span> (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">72</a>). </p>
+<p> Edges are computed from the Lean code, as the transitive reduction of the declarations’ actual dependencies. The exceptions are the edges of the five nodes that own no Lean declaration (the certified computation, the main theorem and the three cross-checks), which are listed explicitly in <span class="ttfamily">blueprint/gen.py</span>. Node titles use the names of the results in the paper. Short labels in parentheses are the names also used in the Lean docstrings and the certificate scripts: Theorem&#160;T is the capture theorem (Theorem&#160;5.6 of the paper), Prop.&#160;F and Lemma&#160;K together are Proposition&#160;4.1 (Lemma&#160;K is its part&#160;(d)), Prop.&#160;R is Proposition&#160;8.1 and Prop.&#160;F\('\) is Proposition&#160;8.3. The paper’s appendix on the Lean formalization (Appendix&#160;C) maps the results to Lean names. </p>
+<h4 id="a0000000017">Beyond the refutation.</h4>
+<p> The last chapter, <em>Beyond \(S_3\)</em>, and a few nodes in earlier chapters formalize results of the paper that the refutation does not use: the template lemma and two toy examples, the single-neuron bound, qualitative positivity, the rest of the second variation of \(F_C\), the compact Morse–Bott lemma, the trap-family theorem for every finite group, the local trap at the base point, and the general-group theory of paper §9 (single-irrep configurations, the equivalence of Schur orthogonality with irreducibility of real type, the Hessian spectrum and its \(S_3\) instance, nuclear decompositions, the conditional trap, aliasing, the \(\pi /2\) symmetry of the \(S_3\) strata, and the dihedral groups). The template lemma holds for every representation affording the character, through Weyl’s unitary trick. Where a Lean statement carries an explicit hypothesis or differs in form from the paper, the node says so. </p>
+<h4 id="a0000000018">What Lean checks.</h4>
+<p> Lean checks the theorems <span class="ttfamily">MAIS05.O56.not_O56_of_SOSCert</span> and <span class="ttfamily">not_O56At_of_SOSCert</span>. Together they say that, for every factor \(Y\) and all reals \(\varepsilon _0,\eta ,\delta \), the hypothesis <span class="ttfamily">SOSCert</span> \(Y\, \varepsilon _0\, \eta \, \delta \) implies \(\neg \texttt{O56}\), and also \(\neg \texttt{O56At}(m,\tau )\) for every \(m\ge 10\) and every \(\tau \) (for \(m{\lt}100\) this is immediate from the definition, since \(\texttt{O56At}(m,\tau )\) requires \(m\ge 100\); at those widths the substantive statement is \(\neg \texttt{DetSelectedAt}\), Theorem&#160;<a href="sect0011.html#thm:condtrap-S3">115</a>). The command <span class="ttfamily">#print axioms</span> reports only <span class="ttfamily">propext</span>, <span class="ttfamily">Classical.choice</span> and <span class="ttfamily">Quot.sound</span>, and there is no <span class="ttfamily">sorry</span>, <span class="ttfamily">native_decide</span> or <span class="ttfamily">axiom</span> in <span class="ttfamily">MAIS05</span> or <span class="ttfamily">MAIS05Research</span>. </p>
+<h4 id="a0000000019">What Arb checks.</h4>
+<p> Arb checks one computation, in ball arithmetic (Arb via <span class="ttfamily">python-flint</span>). The script that runs it, <span class="ttfamily">certificates/theorem-U/certify_lean_hyp.py</span>, is <b class="bfseries">fail-closed</b>: it prints <span class="ttfamily">CERTIFIED</span> and exits with status \(0\) only if all checks pass. It rebuilds <span class="ttfamily">Kfam</span> from the Lean definitions (module <span class="ttfamily">leanmodel.py</span>, which mirrors them literally), reads the factor \(Y\) from <span class="ttfamily">sos_factors_eps0.2305.npz</span> (exact dyadic rationals), and verifies the three conjuncts of <span class="ttfamily">SOSCert</span>. The result (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">89</a>) is \(\eta \le 5.142\times 10^{-12}\), \(\delta \le 1.897\times 10^{-30}\) and \(m_0=\varepsilon _0-\eta -\delta \ge 0.230499999994858\) (reference run: about 140 s, 2026-12-06). So the <b class="bfseries">trust base</b> outside Lean consists of Arb, <span class="ttfamily">python-flint</span>, the script and <span class="ttfamily">leanmodel.py</span>, together with one claim: that <span class="ttfamily">leanmodel.py</span> computes the Lean definitions. That claim is cross-checked against an independent implementation of the paper’s construction (<span class="ttfamily">extarb.py</span> and <span class="ttfamily">ucoeffs.py</span>). The factor \(Y\) was found by an untrusted semidefinite-programming search. Its origin does not matter: any \(Y\) that passes the check is valid, because the residual is computed against the Lean-defined coefficients; a corrupted \(Y\) can make the check fail, never pass falsely. The SHA-256 digest of the data file, which the script prints and records in its run manifest, is </p>
+<div class="centered"><span class="ttfamily">5bd39c8b91974614f2611b2a3bb141117ed710c42bd622b33ddc63a340ff0f05</span></div>
+<h4 id="a0000000020">Audits.</h4>
+<p> The internal audits of 2026-12-06 were run by separate AI agents: a mathematical referee of the proof, an audit of the Lean statements, an audit of the sum-of-squares certificate (mathematics and code, including a tamper test), a referee of the general write-up, and an adversarial audit of <span class="ttfamily">ExtModel.lean</span> and <span class="ttfamily">Certificate.lean</span>. They found no mathematical error and no Lean defect. The adversarial audit confirmed that the chain <span class="ttfamily">SOSCert</span> \(\to \) <span class="ttfamily">ExtPos</span> \(\to \) <span class="ttfamily">S3SOSCN</span> \(\to \) <span class="ttfamily">S3SOSC</span> \(\to \) \(\neg \)<span class="ttfamily">O56</span> is machine-checked and that <span class="ttfamily">SOSCert</span> is finite and not vacuous. The finite hypothesis itself is checked by <span class="ttfamily">certify_lean_hyp.py</span>, which mirrors the Lean definitions (Theorem&#160;<a href="sect0009.html#thm:SOSCert-holds">89</a>). A later Lean-fidelity audit (2026-12-07) found that the orbit form of the hypothesis of the conditional trap cannot hold for \(S_3\), so the claim that the hypothesis holds for \(S_3\) was then false. This is fixed: the hypothesis now has the set form (Definition&#160;<a href="sect0011.html#def:soschyp">113</a>), which Lean instantiates for \(S_3\) from <span class="ttfamily">SOSCert</span> (<span class="ttfamily">soscHyp_S3_of_SOSCert</span>, Theorem&#160;<a href="sect0011.html#thm:condtrap-S3">115</a>), and the orbit form is kept and shown to fail (Proposition&#160;<a href="sect0011.html#prop:orbit-fails">116</a>). An independent adversarial audit of the public repository was carried out with Kimi K3.1 Pro on Open Math OS; its findings, all in documentation and side claims, have been addressed. </p>
 
 </div> <!--main-text -->
 </div> <!-- content-wrapper -->
