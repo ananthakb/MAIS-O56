@@ -44,11 +44,18 @@ def famD (p : EuclideanSpace ℝ (Fin 7)) : EuclideanSpace ℝ (Fin 7) →L[ℝ]
 lemma hasFDerivAt_famD (p : EuclideanSpace ℝ (Fin 7)) : HasFDerivAt fam (famD p) p :=
   ((contDiff_fam (n := 1)).differentiable one_ne_zero p).hasFDerivAt
 
-/-- **The second-order sufficient condition along the S₃ trap family** with penalty parameter `C`:
-the single statement that the paper certifies numerically (Prop. R + Theorem U). -/
-def S3SOSC (C : ℝ) : Prop :=
-  ∃ m₀ B : ℝ, 0 < m₀ ∧ ∀ p h, (∀ v, inner ℝ h (famD p v) = 0) →
+/-- **The second-order condition along the S₃ trap family with explicit constants** `m₀, B`
+(the conclusion of Corollary 8.8 of the paper): `hᵀ K_C(p) h ≥ m₀‖h‖² − B⟪Φ(p), h⟫²` for every `p`
+and every `h ⟂ range DΦ(p)`. -/
+def S3SOSCBound (C m₀ B : ℝ) : Prop :=
+  ∀ p h, (∀ v, inner ℝ h (famD p v) = 0) →
     m₀ * ‖h‖ ^ 2 ≤ Qform (1 / (9 * κ)) C Afam (fam p) h + B * inner ℝ (fam p) h ^ 2
+
+/-- **The second-order sufficient condition along the S₃ trap family** with penalty parameter `C`:
+the single statement that the paper certifies numerically (Prop. R + Theorem U), i.e.
+`S3SOSCBound C m₀ B` for some `m₀ > 0` and some `B`. -/
+def S3SOSC (C : ℝ) : Prop :=
+  ∃ m₀ B : ℝ, 0 < m₀ ∧ S3SOSCBound C m₀ B
 
 /-- The S₃ trap family, given the second-order condition. -/
 def s3TrapFamily {C : ℝ} (hC : 0 < C) (hC2 : C ≤ 1 / 2) (hs : S3SOSC C) :

@@ -13,6 +13,15 @@ Usage pattern in a certificate script::
 Output directory: --out DIR, default <script folder>/runs/<script stem>-<UTC timestamp>-<pid>/ (git-ignored).
 Every file is created with mode "x" (exclusive): a run never overwrites an existing file, so it cannot touch a
 committed reference output or an input.  Inputs are hashed (sha256) before and after the run; a change fails the run.
+The hashed inputs are always the calling script (the verifier that decides CERTIFIED) and this file (certkit.py),
+plus the files the script passes: its data file and every first-party module it imports.  A missing input fails
+the run.  The manifest also lists every first-party module (a file under certificates/) loaded at the end of the run.
+
+Exit-status contract (fail-closed).  0 only after R.success("CERTIFIED: ..."), i.e. after every required check
+passed.  Every failure prints a line "NOT CERTIFIED: <reason>" and exits with status 2: a failed R.require, a
+missing or changed input, an invalid command line, and any unhandled exception, including one raised before the Run
+exists (importing this module installs a sys.excepthook that does this).  A certificate script imports certkit
+before anything else, inside a guard that also turns a failure to import certkit into "NOT CERTIFIED", status 2.
 
 Outward rounding: lo(x, d) / hi(x, d) print a decimal number that is <= (resp. >=) the exact lower (resp. upper)
 endpoint of the arb ball x (or the exact binary value of a float / Fraction).  The conversion is done in exact
@@ -30,6 +39,37 @@ import traceback
 from fractions import Fraction
 
 EXIT_NOT_CERTIFIED = 2
+CERT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # the certificates/ folder
+_CURRENT_RUN = None                                                       # the Run of this process, once created
+
+
+def _guard_excepthook(et, ev, tb):
+    """Top-level guard: any unhandled exception ends the process with "NOT CERTIFIED: ..." and status 2."""
+    reason = f"unhandled exception {et.__name__}: {ev}"
+    try:
+        msg = "".join(traceback.format_exception(et, ev, tb)).rstrip()
+        run = _CURRENT_RUN
+        if run is not None and not run._done:
+            run._done = True
+            run.log(msg)
+            run.log(f"NOT CERTIFIED: {reason}")
+            run._manifest("NOT CERTIFIED", reason)
+        else:
+            print(msg, file=sys.stderr, flush=True)
+            after = " (raised after the run had finished)" if run is not None else ""
+            print(f"NOT CERTIFIED: {reason}{after}", flush=True)
+    except BaseException:                                   # noqa: BLE001  (still exit 2 below)
+        pass
+    finally:
+        for fh in (sys.stdout, sys.stderr):
+            try:
+                fh.flush()
+            except Exception:                               # noqa: BLE001
+                pass
+        os._exit(EXIT_NOT_CERTIFIED)
+
+
+sys.excepthook = _guard_excepthook
 
 
 # ------------------------------------------------------------------ exact outward-rounded decimal printing
@@ -134,9 +174,16 @@ def interval(x, digits=6, style="f"):
 
 
 # ------------------------------------------------------------------ command line, output directory, status
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        """An invalid command line is a failure: usage on stderr, "NOT CERTIFIED: ..." and status 2."""
+        self.print_usage(sys.stderr)
+        print(f"NOT CERTIFIED: invalid command line: {message}", flush=True)
+        sys.exit(EXIT_NOT_CERTIFIED)
+
+
 def parser(doc=None):
-    ap = argparse.ArgumentParser(description=(doc or "").split("\n")[0],
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = _Parser(description=(doc or "").split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=None,
                     help="output directory (default: a new <script folder>/runs/<stem>-<UTC time>-<pid>/); "
                          "files are created exclusively and never overwritten")
@@ -173,20 +220,28 @@ class Run:
     """One script run: output directory, tee'd log file, input hashes, manifest and fail-closed exit."""
 
     def __init__(self, script_file, out=None, inputs=(), log_name=None, kind="certificate"):
+        """inputs: the data file(s) and the first-party modules the script imports; the script itself and
+        certkit.py are always added.  All are hashed now and again before success."""
+        global _CURRENT_RUN
         self.script = os.path.abspath(script_file)
         self.dir = os.path.abspath(out) if out else default_out_dir(script_file)
-        os.makedirs(self.dir, exist_ok=True)
         self.kind = kind
         self.t0 = time.time()
         self.started = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        self.inputs = {os.path.abspath(p): sha256(p) for p in inputs}
+        self.inputs = {}
         self.outputs = []
         self._log = None
         self._done = False
-        self._prev_hook = sys.excepthook
-        sys.excepthook = self._excepthook
+        _CURRENT_RUN = self                                 # from now on the guard also writes the manifest
+        os.makedirs(self.dir, exist_ok=True)
         if log_name:
             self._log = self.open(log_name, "x")
+        paths = [self.script, os.path.abspath(__file__)] + [os.path.abspath(p) for p in inputs]
+        for p in dict.fromkeys(paths):                      # de-duplicated, order kept
+            self.inputs[p] = sha256(p) if os.path.isfile(p) else None
+        missing = [p for p, h in self.inputs.items() if h is None]
+        if missing:
+            self.fail(f"input file(s) missing: {missing}")
 
     # files -----------------------------------------------------------------
     def path(self, name):
@@ -220,7 +275,7 @@ class Run:
             self._log.flush()
 
     # status ----------------------------------------------------------------
-    def _manifest(self, status, reason=None):
+    def _manifest(self, status, reason=None, fh=None):
         inputs_after = {}
         for p, h in self.inputs.items():
             inputs_after[p] = sha256(p) if os.path.exists(p) else None
@@ -229,9 +284,11 @@ class Run:
         outs = {p: sha256(p) for p in self.outputs if os.path.exists(p)}
         rec = dict(script=self.script, argv=sys.argv, cwd=os.getcwd(), kind=self.kind, status=status, reason=reason,
                    started_utc=self.started, runtime_s=round(time.time() - self.t0, 3), versions=_versions(),
-                   inputs_sha256_before=self.inputs, inputs_sha256_after=inputs_after, outputs_sha256=outs)
-        p = os.path.join(self.dir, "manifest.json")
-        with open(p, "x") as fh:
+                   inputs_sha256_before=self.inputs, inputs_sha256_after=inputs_after, outputs_sha256=outs,
+                   first_party_modules_loaded=_first_party_modules())
+        if fh is None:
+            fh = open(os.path.join(self.dir, "manifest.json"), "x")
+        with fh:
             json.dump(rec, fh, indent=1)
         return inputs_after
 
@@ -257,9 +314,12 @@ class Run:
         if changed:
             self.fail(f"input file(s) changed during the run: {changed}")
         self._done = True
+        # Create the manifest file before the success line is printed, so that a manifest that cannot be written
+        # fails the run (NOT CERTIFIED, exit 2) before anything says CERTIFIED.
+        fh = open(os.path.join(self.dir, "manifest.json"), "x")
         self.log(line)
         print(f"output directory: {self.dir}", flush=True)       # stdout only: keeps the log machine-independent
-        self._manifest(status)
+        self._manifest(status, fh=fh)
 
     def finish(self, status="EVIDENCE"):
         """End an evidence (non-certificate) run: check inputs, write the manifest, print nothing to the log."""
@@ -272,15 +332,12 @@ class Run:
         print(f"output directory: {self.dir}", flush=True)
         self._manifest(status)
 
-    def _excepthook(self, et, ev, tb):
-        if not self._done:
-            self._done = True
-            msg = "".join(traceback.format_exception(et, ev, tb))
-            try:
-                self.log(msg.rstrip())
-                self.log(f"NOT CERTIFIED: unhandled exception {et.__name__}: {ev}")
-                self._manifest("NOT CERTIFIED", f"exception {et.__name__}: {ev}")
-            except Exception:                               # noqa: BLE001
-                pass
-        self._prev_hook(et, ev, tb)
-        # the interpreter then exits with status 1
+
+def _first_party_modules():
+    """Files of the modules loaded from the certificates/ folder (the script itself is __main__)."""
+    files = set()
+    for mod in list(sys.modules.values()):
+        f = getattr(mod, "__file__", None)
+        if f and os.path.abspath(f).startswith(CERT_ROOT + os.sep):
+            files.add(os.path.abspath(f))
+    return sorted(files)

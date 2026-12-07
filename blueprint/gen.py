@@ -268,6 +268,12 @@ NODES = [
          r"(part (c) of the paper's Elementary properties). In words: subtracting the mean over the "
          r"candidate answer does not change the correlation with any nontrivial template.",
          r"The subtracted term depends on $(a,b)$ only; apply Lemma~\ref{lem:templates}(a)."),
+    node("lem:elem-b", "lemma", "A positive margin needs nonzero centred logits",
+         [O + "centeredLogit_ne_zero_of_gammaBar_pos"],
+         r"For a nontrivial finite group, if $\bar\gamma(\theta)>0$ then $\tilde\ell_\theta\ne0$ "
+         r"(part (b) of the paper's Elementary properties). In words: a network that classifies the "
+         r"whole table has centred logits that are not identically zero.",
+         r"If $\tilde\ell_\theta=0$, each $f_\theta(a,b)(\cdot)$ is constant, so every margin is $0$."),
     node("ex:signonly", "proposition", "A sign-only network cannot classify",
          L(O, "thetaSgn signonly_logit signonly_centeredLogit signonly_orthogonal "
               "signonly_classWeight_std signonly_classWeight_sgn signonly_keySet signonly_margin "
@@ -688,10 +694,13 @@ NODES = [
          r"$\lambda_{\min}(K_C(p)|_{N_p})\ge m_0$ for every $p$. In words: the second-order form is "
          r"uniformly positive on the normal spaces of the family."),
     node("lem:bridge", "lemma", "Bridge: from the normal space to the trap-family condition",
-         L(O, "sosc_of_normal S3SOSC_of_S3SOSCN"),
+         L(O, "S3SOSCBound S3SOSCNBound_mono S3SOSCBound_of_S3SOSCNBound S3SOSCBound_of_S3SOSCNBound' "
+               "sosc_of_normal S3SOSC_of_S3SOSCN"),
          r"If $Q\ge m_0\|n\|^2$ on $N_p$, then "
          r"$Q(h)\ge m_0\|h\|^2-\frac{m_0+2}{R^2}\langle\Phi_p,h\rangle^2$ for all "
-         r"$h\perp\mathrm{range}\,D\Phi_p$. Hence $\texttt{S3SOSCN}\,C$ implies $\texttt{S3SOSC}\,C$. "
+         r"$h\perp\mathrm{range}\,D\Phi_p$, with $R=\|\Phi_p\|=\sqrt{90}\,\kappa$; in Lean this keeps the "
+         r"constants explicit ($\texttt{S3SOSCNBound}\,C\,m_0$ gives $\texttt{S3SOSCBound}\,C\,m_0\,B$ with "
+         r"$B=(m_0+2)/R^2$). Hence $\texttt{S3SOSCN}\,C$ implies $\texttt{S3SOSC}\,C$. "
          r"In words: positivity on the normal spaces gives the trap-family condition, which also "
          r"allows the radial direction, at the price of a radial correction term.",
          r"Write $h=n+t\Phi_p$ with $n\in N_p$, and use Lemma~\ref{lem:radial}."),
@@ -986,10 +995,15 @@ NODES = [
          r"normal-space positivity.",
          r"We have $\kappa^3=1/5>(2/9)^3$."),
     node("thm:S3SOSCN-of-SOSCert", "theorem", "Uniform second-order bound",
-         [O + "S3SOSCN_of_SOSCert"],
+         L(O, "S3SOSCNBound S3SOSCNBound_of_ExtPos S3SOSCNBound_of_SOSCert uniform_bound_of_SOSCert "
+               "S3SOSCBound_of_SOSCert bridge_bound_of_SOSCert S3SOSCN_of_SOSCert"),
          r"If $\texttt{SOSCert}\,Y\,\varepsilon_0\,\eta\,\delta$ holds, then $\texttt{S3SOSCN}\,\mu_0$ "
-         r"holds. In words: the finite certificate gives a uniform positive lower bound for the "
-         r"second-order form on the normal spaces, at every point of the pentagon family.",
+         r"holds, with the explicit constant $m_0=\varepsilon_0-\eta-\delta$ "
+         r"($\texttt{S3SOSCNBound}\,\mu_0\,(\varepsilon_0-\eta-\delta)$). At the certified witnesses "
+         r"($\varepsilon_0$ the binary double $0.2305$, $\eta=5.142\times10^{-12}$, "
+         r"$\delta=1.897\times10^{-30}$) this gives $m_0=0.2304$, and the bridge with "
+         r"$B=(m_0+2)/R^2$. In words: the finite certificate gives a uniform lower bound $0.2304$ for "
+         r"the second-order form on the normal spaces, at every point of the pentagon family.",
          r"Apply Theorem~\ref{thm:extPos-of-sos}, then Prop.~R (Theorem~\ref{thm:R})."),
     node("thm:SOSCert-holds", "theorem", r"Finite certificate: \texttt{SOSCert} holds",
          [],

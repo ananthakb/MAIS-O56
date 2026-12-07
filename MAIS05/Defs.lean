@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# MAIS-O5: definitions (MAIS-A5, Sections 2–4)
+# MAIS-O5: definitions (MAIS-A5, Sections 2–4 and the convention opening Section 5)
 
 This file formalizes the *objects* that MAIS-A5 uses to state Open Problem MAIS-O5
 ("Representation theory of learned circuits"):

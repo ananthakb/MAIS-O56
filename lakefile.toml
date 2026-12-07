@@ -23,3 +23,11 @@ name = "MAIS05"
 
 [[lean_lib]]
 name = "MAIS05Research"
+
+# `lake comparator` (see README): the headline statements, stated in Challenge.lean and proved in Solution.lean.
+# Not default targets.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

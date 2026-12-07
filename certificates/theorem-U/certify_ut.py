@@ -27,7 +27,10 @@ Steps checked here (every number is a ball containing the exact value):
   the zero-containment checks of H~ x0 + 2 x0, H~ T0, G_KL x0, G_KL T0 are consistency checks of the encoding.)
 Fail-closed: the script tests every vertex pair (Gershgorin bound > 0 and ||Q^T Q - I||_F < 1), nfail == 0, the
 final bound > 0, eps_E finite, and the zero-containment consistency checks; if any fails it prints
-"NOT CERTIFIED: <reason>" and exits with status 2.  Printed certified bounds are arb endpoints rounded outward.
+"NOT CERTIFIED: <reason>" and exits with status 2; so does every other failure (a missing input, an invalid command
+line, an exception; certkit's guard).  Printed certified bounds are arb endpoints rounded outward.  The manifest
+hashes, before and after the run, this script, certkit.py and the first-party modules ucoeffs.py, extarb.py and
+../theorem-A/margin.py.
 Usage: python3 -I certify_ut.py [n] [c] [--out DIR]     (defaults n = 32, c = 2)
        -> DIR/out_certify_ut.txt (same text as stdout), DIR/manifest.json; default DIR: runs/certify_ut-<UTC>-<pid>/
 """
@@ -35,18 +38,25 @@ import sys, os, time
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "certkit"))
+try:
+    import certkit      # first: installs the guard (any later failure prints "NOT CERTIFIED: ..." and exits 2)
+except BaseException as e:                              # noqa: BLE001
+    print(f"NOT CERTIFIED: cannot import certkit: {e!r}", flush=True)
+    sys.exit(2)
 import numpy as np
 from flint import arb, arb_mat
 import extarb as X
 import ucoeffs as U
-import certkit
 from certkit import lo, hi
 
 ap = certkit.parser(__doc__)
 ap.add_argument("n", nargs="?", type=int, default=32, help="polygon size (default 32)")
 ap.add_argument("c", nargs="?", default="2", help="penalty c, parsed exactly by arb (default 2)")
 args = ap.parse_args()
-RUN = certkit.Run(__file__, args.out, inputs=[], log_name="out_certify_ut.txt")
+HERE = os.path.dirname(os.path.abspath(__file__))
+CODE = [os.path.join(HERE, "ucoeffs.py"), os.path.join(HERE, "extarb.py"),
+        os.path.join(HERE, "..", "theorem-A", "margin.py")]
+RUN = certkit.Run(__file__, args.out, inputs=CODE, log_name="out_certify_ut.txt")
 NPOLY = args.n
 CPEN = arb(args.c)
 RUN.require(NPOLY >= 3, "polygon size n must be >= 3")

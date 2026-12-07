@@ -20,24 +20,31 @@ Checked in arb (every number is a ball containing the exact value):
       lower bound.  The literal (unaugmented) K_C is NOT positive definite: K_C d = -2 d and K_C T = 0.
 Floating point is used only to produce Q.
 Fail-closed: every condition (1)-(5) (and the representation / active-set checks) is tested; if any fails the
-script prints "NOT CERTIFIED: <reason>" and exits with status 2.  Printed lower bounds are arb lower endpoints
-rounded down, printed upper bounds arb upper endpoints rounded up (certkit.lo / certkit.hi).
+script prints "NOT CERTIFIED: <reason>" and exits with status 2; so does every other failure (a missing input, an
+invalid command line, an exception; certkit's guard).  Printed lower bounds are arb lower endpoints
+rounded down, printed upper bounds arb upper endpoints rounded up (certkit.lo / certkit.hi).  The manifest hashes,
+before and after the run, this script, certkit.py and the first-party module margin.py.
 Usage: python3 -I certify_std.py [--out DIR]   -> DIR/out_certify_std.txt, DIR/manifest.json
        (default DIR: runs/certify_std-<UTC time>-<pid>/; committed files are never overwritten)
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "certkit"))
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+try:
+    import certkit      # first: installs the guard (any later failure prints "NOT CERTIFIED: ..." and exits 2)
+except BaseException as e:                              # noqa: BLE001
+    print(f"NOT CERTIFIED: cannot import certkit: {e!r}", flush=True)
+    sys.exit(2)
 import time
 import numpy as np
 import flint
 from flint import arb, arb_mat
 from margin import S3, Margin
-import certkit
 from certkit import lo, hi
 
 args = certkit.parser(__doc__).parse_args()
-RUN = certkit.Run(__file__, args.out, inputs=[], log_name="out_certify_std.txt")
+RUN = certkit.Run(__file__, args.out, inputs=[os.path.join(os.path.dirname(os.path.abspath(__file__)), "margin.py")],
+                  log_name="out_certify_std.txt")
 flint.ctx.prec = 200
 t0 = time.time()
 els, mul, inv, sgn, chistd = S3()

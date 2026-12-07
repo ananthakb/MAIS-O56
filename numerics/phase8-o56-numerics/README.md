@@ -25,8 +25,8 @@ Hardware: 4 cores, 15 GB; every script uses at most 4 worker processes with BLAS
 | `s3model.py` | library | Vectorized exact loss, gradient, Hessian-vector product; `class_weights` (b_sgn, b_std), `neuron_stats` (norm, centred energy, sgn fraction of the centred energy), `margin` |
 | `check_grad.py` | `python3 -I check_grad.py` (<5 s) | Gradient and Hessian-vector product vs central finite differences (m = 2, 7, 100), and vs the independent loop implementation `../phase5-certify/model.py` (loss and gradient agree to 1e-15, Hv to 4e-15) |
 | `run_cell.py` | `python3 -I run_cell.py m tau lam seed_lo seed_hi 4 800` | One grid cell: flow + finish + observables, one JSON line per seed in `results/cell_m{m}_tau{tau}_lam{lam}.jsonl` |
-| `run_grid.sh` | `bash run_grid.sh > results/grid.log 2>&1` | The main grid (m ∈ {100, 128, 8, 18}, τ ∈ {1, 0.1}, λ ∈ {1e-2, 3e-3, 1e-3, 3e-4, 1e-4}, then λ = 3e-5 for m ≥ 100), seeds 0–49 |
-| `run_extra.sh` | `bash run_extra.sh > results/extra.log 2>&1` | λ = 1e-5 for m ≥ 100; seeds 50–99 for m = 100 at every λ; the audits; the continuation |
+| `run_grid.sh` | `bash run_grid.sh > results/grid.log 2>&1` | The main grid (m ∈ {100, 128, 8, 18}, τ ∈ {1, 0.1}, λ ∈ {1e-2, 3e-3, 1e-3, 3e-4, 1e-4}, then λ = 3e-5 for m ≥ 100), seeds 0–49. Stops at the first failure (`set -euo pipefail`) and prints `GRID DONE` only after checking that all 44 cell files exist with at least 50 records |
+| `run_extra.sh` | `bash run_extra.sh > results/extra.log 2>&1` | λ = 1e-5 for m ≥ 100; seeds 50–99 for m = 100 at every λ; the three audits; the three continuations (seed ranges as archived). Stops at the first failure and prints `EXTRA DONE` only after checking every expected cell, audit and continuation file |
 | `analyze.py` | `python3 -I analyze.py > results/summary.txt` | Per-cell quantiles, P(b < ε) with Clopper–Pearson 95% intervals, exact zeros, neuron counts and purity, ‖θ‖, L, γ, gradient norms, Hessian check, λ trend |
 | `audit_integration.py` | `python3 -I audit_integration.py m tau lam lo hi` | (A) DOP853 at rtol 1e-11 / atol 1e-13 with the same protocol; (B) the RK45 flow alone to t = 1600/λ; (C) the finish of (B); all compared with the grid record |
 | `continuation.py` | `python3 -I continuation.py m tau lam0 lo hi` (run: `100 1 3e-5 0 8`, `100 0.1 3e-5 0 4`, `8 0.1 1e-4 6 10`) | Follows grid endpoints along their local-minimum branch to λ = 1e-5 … 1e-12 (not gradient flow from initialization; see the note) |
@@ -66,3 +66,14 @@ Incident: the first continuation run (20 seeds) was killed by the memory limit b
 step of the very long flows; `continuation.py` now passes `t_eval=[T]` and was rerun with 8 seeds at τ = 1 and 4 at τ = 0.1 (see the
 footer of `run_extra.sh`). No grid or audit result was affected (their flows are short enough; the audit's
 pure-flow leg completed).
+
+The archived `results/extra.log` is from that run of an earlier version of `run_extra.sh` (without failure checks), and
+it ends with `Terminated`, not `EXTRA DONE`. Before it was killed, that run completed the four λ = 1e-5 cells at
+m = 100 and 128 (seeds 0–49) and the 14 cells of seeds 50–99 at m = 100; all 18 cells are logged. It then wrote
+the three `results/audit_*.txt` files (their output goes to those files, not to the log; on the original machine their
+timestamps lie between the last logged cell and the end of the log). Each audit file is complete, with its eight seeds and
+its three summary lines. The two m = 100
+`results/continuation_*.txt` files come from the later reruns with 8 and 4 seeds, and
+`results/continuation_m8_tau0.1_lam0.0001.txt` (seeds 6–9) from a separate run; none of the three is from the logged
+run. The current `run_extra.sh` performs all of these steps with the archived seed ranges; it has not been rerun as a
+whole.

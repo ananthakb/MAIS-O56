@@ -1,0 +1,38 @@
+alpha=0 beta=0 t_0=0.7 (others 0): rank J_A=103  m=0.531310
+alpha=0 beta=0 t_0=2.3 (others 0): rank J_A=103  m=0.531310
+alpha=0 beta=0 t_1=0.7 (others 0): rank J_A=103  m=0.525968
+alpha=0 beta=0 t_1=2.3 (others 0): rank J_A=103  m=0.525984
+alpha=0 beta=0 t_2=0.7 (others 0): rank J_A=103  m=0.581322
+alpha=0 beta=0 t_2=2.3 (others 0): rank J_A=103  m=0.581322
+alpha=0 beta=0 t_3=0.7 (others 0): rank J_A=103  m=0.581322
+alpha=0 beta=0 t_3=2.3 (others 0): rank J_A=103  m=0.581322
+alpha=0 beta=0 t_4=0.7 (others 0): rank J_A=103  m=0.525968
+alpha=0 beta=0 t_4=2.3 (others 0): rank J_A=103  m=0.525984
+alpha=1.1 beta=0.2 t_0=0.7 (others 0): rank J_A=103  m=0.489213
+alpha=1.1 beta=0.2 t_0=2.3 (others 0): rank J_A=103  m=0.489251
+alpha=1.1 beta=0.2 t_1=0.7 (others 0): rank J_A=103  m=0.495026
+alpha=1.1 beta=0.2 t_1=2.3 (others 0): rank J_A=103  m=0.495138
+alpha=1.1 beta=0.2 t_2=0.7 (others 0): rank J_A=103  m=0.477216
+alpha=1.1 beta=0.2 t_2=2.3 (others 0): rank J_A=103  m=0.477725
+alpha=1.1 beta=0.2 t_3=0.7 (others 0): rank J_A=103  m=0.498771
+alpha=1.1 beta=0.2 t_3=2.3 (others 0): rank J_A=103  m=0.498774
+alpha=1.1 beta=0.2 t_4=0.7 (others 0): rank J_A=103  m=0.581322
+alpha=1.1 beta=0.2 t_4=2.3 (others 0): rank J_A=103  m=0.581322
+alpha=0.6283 beta=1.885 t_0=0.7 (others 0): rank J_A=103  m=0.525960
+alpha=0.6283 beta=1.885 t_0=2.3 (others 0): rank J_A=103  m=0.525976
+alpha=0.6283 beta=1.885 t_1=0.7 (others 0): rank J_A=103  m=0.581322
+alpha=0.6283 beta=1.885 t_1=2.3 (others 0): rank J_A=103  m=0.581322
+alpha=0.6283 beta=1.885 t_2=0.7 (others 0): rank J_A=103  m=0.581322
+alpha=0.6283 beta=1.885 t_2=2.3 (others 0): rank J_A=103  m=0.581322
+alpha=0.6283 beta=1.885 t_3=0.7 (others 0): rank J_A=103  m=0.525976
+alpha=0.6283 beta=1.885 t_3=2.3 (others 0): rank J_A=103  m=0.525993
+alpha=0.6283 beta=1.885 t_4=0.7 (others 0): rank J_A=103  m=0.531310
+alpha=0.6283 beta=1.885 t_4=2.3 (others 0): rank J_A=103  m=0.531310
+one t_j different: min m = 0.477216, max m = 0.581322 over 30 points
+generic (all seven angles random): rank J_A=104  m=0.581322
+generic (all seven angles random): rank J_A=104  m=0.581322
+generic (all seven angles random): rank J_A=104  m=0.581322
+generic (all seven angles random): rank J_A=104  m=0.581322
+generic (alpha=beta=0, t random): rank J_A=104  m=0.581322
+generic (alpha=beta=0, t random): rank J_A=104  m=0.581322
+generic (alpha=beta=0, t random): rank J_A=104  m=0.581322

@@ -166,18 +166,45 @@ theorem sosc_of_normal {k : ℕ} (Φ : EuclideanSpace ℝ (Fin k) → Param G m)
 
 /-! ## 5. The final theorems in terms of the certified statement -/
 
-/-- **The certified statement**: `λ_min(K_C(p)|N_p) ≥ m₀ > 0` on the normal space
-`N_p = span(Φ p, DΦ(p))^⟂` of the S₃ trap family, for every `p`. This is literally what Theorem U
-(with Prop. R) certifies, at `C = μ₀ ≈ 0.19` with `m₀ ≥ 0.2304999999948583`. -/
-def S3SOSCN (C : ℝ) : Prop :=
-  ∃ m₀ : ℝ, 0 < m₀ ∧ ∀ p n, inner ℝ (fam p) n = 0 → (∀ v, inner ℝ n (famD p v) = 0) →
+/-- **The certified bound with an explicit constant**: `λ_min(K_C(p)|N_p) ≥ m₀` on the normal space
+`N_p = span(Φ p, DΦ(p))^⟂` of the S₃ trap family, for every `p` (Theorem 8.7 of the paper, for a
+fixed `m₀`). Theorem U (with Prop. R) gives it at `C = μ₀ ≈ 0.19` with `m₀ = ε₀ − η − δ`
+(`S3SOSCNBound_of_SOSCert`), hence with `m₀ = 0.2304` (`uniform_bound_of_SOSCert`). -/
+def S3SOSCNBound (C m₀ : ℝ) : Prop :=
+  ∀ p n, inner ℝ (fam p) n = 0 → (∀ v, inner ℝ n (famD p v) = 0) →
     m₀ * ‖n‖ ^ 2 ≤ Qform (1 / (9 * κ)) C Afam (fam p) n
+
+/-- **The certified statement**: `λ_min(K_C(p)|N_p) ≥ m₀ > 0` on the normal space
+`N_p = span(Φ p, DΦ(p))^⟂` of the S₃ trap family, for every `p` and some `m₀ > 0`
+(`S3SOSCNBound C m₀`). This is what Theorem U (with Prop. R) certifies, at `C = μ₀ ≈ 0.19` with
+`m₀ ≥ 0.2304999999948583`; the explicit constant is kept by `S3SOSCNBound`. -/
+def S3SOSCN (C : ℝ) : Prop :=
+  ∃ m₀ : ℝ, 0 < m₀ ∧ S3SOSCNBound C m₀
+
+/-- A smaller constant is still a bound. -/
+theorem S3SOSCNBound_mono {C m m' : ℝ} (hm : m ≤ m') (h : S3SOSCNBound C m') :
+    S3SOSCNBound C m := fun p n hn hT ↦
+  (mul_le_mul_of_nonneg_right hm (sq_nonneg ‖n‖)).trans (h p n hn hT)
+
+/-- **Corollary 8.8 (Bridge), with explicit constants**: the bound `m₀` on the normal spaces gives
+the trap-family form on `range DΦ(p)^⟂` with the same `m₀` and `B = (m₀ + 2)/R²`, where
+`R = √90 κ = ‖Φ(p)‖` for every `p` (`norm_fam_eq`). -/
+theorem S3SOSCBound_of_S3SOSCNBound {C m₀ : ℝ} (hm₀ : 0 < m₀) (h : S3SOSCNBound C m₀) :
+    S3SOSCBound C m₀ ((m₀ + 2) / (√90 * κ) ^ 2) := by
+  have hR : 0 < √90 * κ := mul_pos (Real.sqrt_pos.2 (by norm_num)) κ_pos
+  exact sosc_of_normal fam famD hasFDerivAt_famD hR norm_fam_eq Afam_nonempty
+    (fun p x hx ↦ margin_fam_of_mem_Afam p hx) kkt_fam hm₀ h
+
+/-- The same, with `R = ‖Φ(p)‖` written as in the paper (`‖Φ(p)‖` does not depend on `p`). -/
+theorem S3SOSCBound_of_S3SOSCNBound' {C m₀ : ℝ} (hm₀ : 0 < m₀) (h : S3SOSCNBound C m₀)
+    (p₀ : EuclideanSpace ℝ (Fin 7)) :
+    S3SOSCBound C m₀ ((m₀ + 2) / ‖fam p₀‖ ^ 2) := by
+  rw [norm_fam_eq]
+  exact S3SOSCBound_of_S3SOSCNBound hm₀ h
 
 theorem S3SOSC_of_S3SOSCN {C : ℝ} (h : S3SOSCN C) : S3SOSC C := by
   obtain ⟨m₀, hm₀, hN⟩ := h
-  have hR : 0 < √90 * κ := mul_pos (Real.sqrt_pos.2 (by norm_num)) κ_pos
-  exact ⟨m₀, (m₀ + 2) / (√90 * κ) ^ 2, hm₀, sosc_of_normal fam famD hasFDerivAt_famD hR
-    norm_fam_eq Afam_nonempty (fun p x hx ↦ margin_fam_of_mem_Afam p hx) kkt_fam hm₀ hN⟩
+  exact ⟨m₀, (m₀ + 2) / (√90 * κ) ^ 2, hm₀, S3SOSCBound_of_S3SOSCNBound hm₀ hN⟩
 
 /-- **Main theorem.** The certified second-order condition on the normal spaces of the S₃ trap
 family (for some `C ∈ (0, 1/2]`) refutes `O56At m τ` for every width `m ≥ 10` and every `τ`. -/

@@ -1,5 +1,5 @@
 """Tightness of the bidegree-(1,1) Gram SDP at eps0 = 0.2 (float; untrusted; not part of any proof).
-Written during the curation of this folder, to reproduce two numbers of exploration/c1-sos (whose run log was not kept):
+Written during the curation of this folder, to reproduce two numbers of the original SOS search (that folder was not copied; see certificates/theorem-U/find_sos/README.md and exploration/README.md, "What was not copied"):
   (a) the optimum t* of the Gram SDP for the reduced polynomial S_eps0(z) (Clarabel), and
   (b) the minimum of lambda_min(S_eps0(z)) on an n x n grid of the torus.
 It imports the search code of ../certificates/theorem-U/find_sos (build_K, reduce, sos_sdp) but writes nothing there:

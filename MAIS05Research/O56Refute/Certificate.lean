@@ -23,6 +23,9 @@ explicitly defined matrices.
 * `Kfam_qform`: on `NE`, `vᵀ Kfam(α, β) v = QformExt(L x₀; L y)`.
 * `extPos_of_sos`: the SOS residual bound and a bound on the off-affine Fourier mass give `ExtPos`.
 * `SOSCert`: the finite hypothesis; `not_O56_of_SOSCert`: **¬ O56** from it.
+* Explicit constants (Theorem 8.7 and Corollary 8.8): `S3SOSCNBound_of_SOSCert` gives
+  `λ_min(K_{μ₀}|N_p) ≥ ε₀ − η − δ`; with the certified witnesses, `uniform_bound_of_SOSCert` gives
+  `m₀ = 0.2304` and `bridge_bound_of_SOSCert` gives the full-space form with `B = (m₀ + 2)/R²`.
 
 Everything in `SOSCert` is determined by the `169` sample matrices `Kfam(2πa/13, 2πb/13)`, the
 factor `Y` and three real numbers: it is checked by interval arithmetic in
@@ -279,6 +282,35 @@ lemma μ₀_le_half : μ₀ ≤ 1 / 2 := by
 theorem S3SOSCN_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}
     {ε₀ η δ : ℝ} (h : SOSCert Y ε₀ η δ) : S3SOSCN μ₀ :=
   S3SOSCN_of_ExtPos h.2.2 (extPos_of_sos Y ε₀ η δ h.1 h.2.1)
+
+/-- **Theorem 8.7 (Theorem U), with the explicit constant**: `SOSCert Y ε₀ η δ` gives
+`λ_min(K_{μ₀}(p)|N_p) ≥ ε₀ − η − δ` for every `p`. -/
+theorem S3SOSCNBound_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}
+    {ε₀ η δ : ℝ} (h : SOSCert Y ε₀ η δ) : S3SOSCNBound μ₀ (ε₀ - η - δ) :=
+  S3SOSCNBound_of_ExtPos (extPos_of_sos Y ε₀ η δ h.1 h.2.1)
+
+/-- **Theorem 8.7 (Theorem U), numerically**: with the certified witnesses of
+`certificates/theorem-U/certify_lean_hyp.py` (`ε₀ = 0.2305` as the binary float
+`8304637712871195 / 2⁵⁵`, `η = 5.142 · 10⁻¹²`, `δ = 1.897 · 10⁻³⁰`), `SOSCert` gives
+`λ_min(K_{μ₀}(p)|N_p) ≥ m₀ = 0.2304` for every `p`. -/
+theorem uniform_bound_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}
+    (h : SOSCert Y (8304637712871195 / 2 ^ 55) (5142 / 10 ^ 15) (1897 / 10 ^ 33)) :
+    S3SOSCNBound μ₀ (2304 / 10000) :=
+  S3SOSCNBound_mono (by norm_num) (S3SOSCNBound_of_SOSCert h)
+
+/-- **Corollary 8.8 (Bridge), from `SOSCert`, with explicit constants**: `m₀ = ε₀ − η − δ` and
+`B = (m₀ + 2)/R²`, `R = √90 κ`. -/
+theorem S3SOSCBound_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}
+    {ε₀ η δ : ℝ} (h : SOSCert Y ε₀ η δ) :
+    S3SOSCBound μ₀ (ε₀ - η - δ) ((ε₀ - η - δ + 2) / (√90 * κ) ^ 2) :=
+  S3SOSCBound_of_S3SOSCNBound h.2.2 (S3SOSCNBound_of_SOSCert h)
+
+/-- **Corollary 8.8 (Bridge), numerically**: with the certified witnesses, `C = μ₀`, `m₀ = 0.2304`,
+`R = √90 κ` and `B = (m₀ + 2)/R²`. -/
+theorem bridge_bound_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}
+    (h : SOSCert Y (8304637712871195 / 2 ^ 55) (5142 / 10 ^ 15) (1897 / 10 ^ 33)) :
+    S3SOSCBound μ₀ (2304 / 10000) ((2304 / 10000 + 2) / (√90 * κ) ^ 2) :=
+  S3SOSCBound_of_S3SOSCNBound (by norm_num) (uniform_bound_of_SOSCert h)
 
 /-- **Conjecture 5.6 (O56) is false**, given the finite hypothesis `SOSCert`. -/
 theorem not_O56_of_SOSCert {ρ : Type} [Fintype ρ] {Y : Fin 2 × Fin 2 → Matrix ρ ExtIdx ℂ}

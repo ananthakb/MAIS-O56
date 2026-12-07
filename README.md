@@ -31,7 +31,8 @@ therefore computer-assisted: Lean checks every mathematical step; Arb checks one
 | `numerics/phase8-o56-numerics/` | Gradient-flow simulations cited in the paper (numerical evidence only, not part of the proof) |
 | `exploration/` | Floating-point scripts behind the numerical observations of Appendices E and F.4 of the paper (evidence only; `exploration/README.md` maps every number to a script and output) |
 | `numerics/phase5-certify/model.py` | Independent loop implementation used by `numerics/phase8-o56-numerics/check_grad.py` |
-| `scripts/`, `docs/BLUEPRINT.md` | Blueprint build pipeline; `scripts/check_artifacts.py` checks that every advertised file is present |
+| `scripts/`, `docs/BLUEPRINT.md` | Blueprint build pipeline; `scripts/check_artifacts.py` checks that the advertised files are present and nonempty (see below) |
+| `THIRD_PARTY_NOTICES.md` | Licences and copyright notices of the third-party files vendored in `blueprint/web/` |
 
 ## Verify
 
@@ -45,19 +46,38 @@ lake build
 Final theorem: `MAIS05.O56.not_O56_of_SOSCert : SOSCert Y ε₀ η δ → ¬ O56` in
 `MAIS05Research/O56Refute/Certificate.lean`. Check its axioms with `#print axioms MAIS05.O56.not_O56_of_SOSCert`.
 
+Independent kernel check with `lake comparator` (needs `bubblewrap`; `nanoda_bin` ships in the Lean toolchain's
+`bin/` folder, which must be on `PATH`). `Challenge.lean` restates the three headline theorems with `sorry`;
+`Solution.lean` proves them; `comparator.json` permits only `propext`, `Quot.sound`, `Classical.choice` and adds
+the nanoda kernel:
+
+```bash
+PATH="$(dirname "$(elan which lean)"):$PATH" lake comparator
+```
+
+It checks that the statements match, that no other axiom is used, and that Lean's kernel and nanoda both accept the
+proofs and everything they depend on. It passed on 2026-12-07.
+
 The finite hypothesis (Python 3, `pip install -r certificates/requirements.txt`; about 140 s):
 
 ```bash
 cd certificates/theorem-U && python3 -I certify_lean_hyp.py
 ```
 
-It prints `CERTIFIED` with ε₀ − η − δ ≥ 0.230499999994858 and exits with status 0; on any failed check it prints
-`NOT CERTIFIED` and exits with status 2. `certificates/theorem-U/LEAN_HYP.md` maps each Lean definition to the Python
+It prints `CERTIFIED` with ε₀ − η − δ ≥ 0.230499999994858 and exits with status 0. On any failure (a failed check, a
+missing or changed input, an invalid command line, or an exception) it prints `NOT CERTIFIED: <reason>` and exits with
+status 2; the run manifest hashes the data, the verifier script, `certkit.py` and the modules it imports
+(`certificates/README.md`). `certificates/theorem-U/LEAN_HYP.md` maps each Lean definition to the Python
 function that mirrors it.
 
 ## License
 
-Code (Lean, Python, scripts): Apache-2.0 (`LICENSE`). Paper, blueprint text and data: CC BY 4.0 (`LICENSE-CC-BY-4.0`).
+* Code (Lean, Python, shell scripts, and the project's own CSS and JavaScript): Apache-2.0 (`LICENSE`).
+* The paper, the blueprint text, the documentation (the Markdown files, such as this README, the folder READMEs and
+  `docs/`) and the data (certificate data, numerical results and outputs): CC BY 4.0 (`LICENSE-CC-BY-4.0`).
+* Third-party files vendored in `blueprint/web/` (jQuery, D3, d3-graphviz, @hpcc-js/wasm with Graphviz and Expat,
+  svgxuse, and plasTeX / leanblueprint / plastexdepgraph assets) keep their own licences, which are not changed by
+  the above; see `THIRD_PARTY_NOTICES.md`, which also says which of them the published pages load.
 
 ## Continuous integration
 
@@ -65,3 +85,10 @@ Code (Lean, Python, scripts): Apache-2.0 (`LICENSE`). Paper, blueprint text and 
 `.github/workflows/certificate.yml`: artifact check, certkit self-test, `certify_lean_hyp.py` (primary), the three
 cross-check certificates, and the gradient checks of the numerical model. `.github/workflows/pages.yml` deploys the
 prebuilt blueprint site `blueprint/web/`. CI checks reproducibility; it does not replace reading the definitions.
+
+The artifact check, `python3 -I scripts/check_artifacts.py`, requires every advertised file to exist and be nonempty:
+about fifty files listed one by one, and every file of the advertised directory sets, namely all `exploration/`
+scripts and their `out_*.txt` outputs, all 58 numerical results in `numerics/phase8-o56-numerics/results/` (including
+the 48 raw `cell_*.jsonl`), every Lean module reachable by imports from `MAIS05.lean` and `MAIS05Research.lean` (all
+of `MAIS05/` and `MAIS05Research/O56Refute/`), all of `certificates/theorem-U/find_sos/`, and the 13 blueprint pages.
+It checks presence, not content; the content is checked by the build, the certificates and the gradient checks.

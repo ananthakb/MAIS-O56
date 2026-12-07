@@ -38,7 +38,7 @@ Floating point enters as follows.
 |---|---|---|---|---|
 | `theorem-A/` | Theorem A (cross-check, not used by the proof) at the std-only base point θ⋆ = Φ(0): margins, KKT with the uniform multiplier μ₀, rank of the family tangent T = 7, and the augmented K_C positive definite (λ_min ≥ 0.371371, C = 1/100) | `python3 -I certify_std.py` | ~1 s | `out_certify_std.txt` |
 | `theorem-U/` | **`SOSCert` (primary; the Lean hypothesis):** rebuilds `Kfam` from the Lean definitions, runs the exact 13×13 DFT, and bounds η ≥ Σ_e ‖R_e‖_F (≤ 5.142e−12) and δ ≥ off-affine Fourier mass (≤ 1.897e−30); requires ε₀ − η − δ > 0 (≥ 0.230499999994858) | `python3 -I certify_lean_hyp.py` | about 140 s | `out_certify_lean_hyp.txt` |
-| `theorem-U/` | Theorem U, paper form (cross-check, SOS): λ_min(K_C(p)\|N_p) ≥ 0.230499999994858… for every p ∈ 𝕋⁷, with C = μ₀. It runs the 13×13 DFT, bounds the remainder ε_E ≤ 9.01e−31, and checks the identity K̂(z) − ε₀I = Ψ(z)\*(F\*F)Ψ(z) + R(z) with the data `sos_factors_eps0.2305.npz` (residual ρ ≤ 5.15e−12). Fails unless the bound is ≥ m₀ = 0.2304 | `python3 -I certify_ut_sos.py` | ~110 s (~90 s building coefficients) | `out_certify_ut_sos.txt` |
+| `theorem-U/` | Theorem U, paper form (cross-check, SOS): λ_min(K_C(p)\|N_p) ≥ 0.230499999994858… for every p ∈ 𝕋⁷, with C = μ₀. It runs the 13×13 DFT, bounds the remainder ε_E ≤ 9.01e−31, and checks the identity K̂(z) − ε₀I = Ψ(z)\*(F\*F)Ψ(z) + R(z) with the data `sos_factors_eps0.2305.npz` (residual ρ ≤ 5.15e−12). Fails unless the bound is ≥ m₀ = 0.2304 | `python3 -I certify_ut_sos.py` | about 100 s (most of it building the coefficients) | `out_certify_ut_sos.txt` |
 | `theorem-U/` | Theorem U (alternative vertex grid, for cross-checking): λ_min ≥ 0.135501…, using bidisk concavity and Gershgorin at all 32×32 vertex pairs (ε_E ≤ 1.81e−30, doubled count) | `python3 -I certify_ut.py 32 2` | 3–8 min | `out_certify_ut.txt` |
 | `certkit/` | shared helpers (no mathematics) | self-test: `python3 -I test_certkit.py` | < 1 s | — |
 
@@ -48,10 +48,25 @@ set `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` themselves.
 **Behaviour:**
 * **Run directories.** Each run writes into a new run directory: `--out DIR`, or by default `runs/<script>-<UTC>-<pid>/`,
   which is git-ignored. Files are created exclusively, so a run never overwrites the committed reference outputs. A
-  `manifest.json` records the arguments, library versions, input hashes and output hashes.
-* **Fail-closed.** A script prints `CERTIFIED: ...` and exits with status 0 only after every check passes. Otherwise it
-  prints `NOT CERTIFIED: <reason>` and exits with status 2. An undecided ball comparison counts as a failure.
-  `certify_ut_sos.py` also requires its final bound to be at least m₀ = 0.2304, the constant quoted in the proof.
+  `manifest.json` records the arguments, library versions, input hashes and output hashes. The hashed inputs are the
+  data file (if any), the verifier script itself, `certkit/certkit.py`, and every first-party module the script
+  imports (`leanmodel.py`, `ucoeffs.py`, `extarb.py`, `../theorem-A/margin.py`, as applicable). They are hashed
+  before and after the run, and a change fails the run. The manifest also lists the first-party modules that were
+  actually loaded, so an omission from the hashed list would be visible.
+* **Fail-closed; exit-status contract.** A script prints `CERTIFIED: ...` and exits with status 0 only after every
+  check passes. Every other outcome prints a line `NOT CERTIFIED: <reason>` and exits with status 2:
+  * a failed check (an undecided ball comparison counts as a failure; `certify_ut_sos.py` also requires its final
+    bound to be at least m₀ = 0.2304, the constant quoted in the proof);
+  * a missing input file, or an input that changed during the run;
+  * an invalid command line;
+  * any unhandled exception, including one during initialization (for example an unreadable data file or a missing
+    module). Each script imports `certkit` before anything else, and importing it installs a top-level guard
+    (`sys.excepthook`) that prints the traceback and `NOT CERTIFIED: unhandled exception ...` and exits with status 2;
+    a failure to import `certkit` itself is caught in the script and handled the same way.
+
+  When the failure happens after the run directory exists, `manifest.json` records status `NOT CERTIFIED` and the
+  reason. Status 0 never occurs without the `CERTIFIED` line. (`--help` prints the usage and exits with status 0;
+  it certifies nothing.)
 * **Rounding.** Printed lower bounds are rounded down from the arb endpoints, and upper bounds are rounded up.
 * **Expected differences** from the reference outputs:
   * timings;

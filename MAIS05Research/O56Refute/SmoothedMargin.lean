@@ -12,6 +12,7 @@ For a finite group `G` and `σ = x²`:
 * `O56.expSum θ p = E_p = ∑_{c ≠ ab} e^{−q_{p,c}}` and
   `O56.smoothedLoss θ = ℒ = ∑_p log(1 + E_p)`, which equals `|G|²·CE` (`smoothedLoss_eq`);
 * `O56.qmin θ = min_k q_k(θ)` (nontrivial `G`), `O56.gammaBar θ = qmin θ / ‖θ‖³`;
+  `γ̄(θ) > 0` forces `ℓ̃_θ ≠ 0` (`centeredLogit_ne_zero_of_gammaBar_pos`, Lemma 3.3(b) of the paper);
 * `O56.smoothedMargin θ = S(θ) = −log(e^ℒ − 1) / ‖θ‖³` (the smoothed margin `γ̃` of the paper), with the
   two-sided comparison `smoothedMargin_le_gammaBar` and `smoothedMargin_ge` (Lemma 5.1 of the paper);
 * Euler's identity for `ℒ` (`fderiv_smoothedLoss_self`; Lemma 5.2 of the paper):
@@ -157,6 +158,21 @@ lemma exists_margin_eq_qmin (θ : Param G m) :
 lemma le_qmin {θ : Param G m} {a : ℝ} (h : ∀ p, ∀ c ∈ rivals p, a ≤ margin θ p c) :
     a ≤ qmin θ :=
   Finset.le_inf' _ _ fun x hx ↦ h x.1 x.2 (mem_marginSet.1 hx)
+
+/-- **Lemma 3.3(b)**: if `γ̄(θ) > 0` then `ℓ̃_θ ≠ 0`. If `ℓ̃_θ = 0`, each `f_θ(a,b)(·)` is
+constant, so every margin is `0`, and so is `q_min(θ)`. -/
+theorem centeredLogit_ne_zero_of_gammaBar_pos {θ : Param G m} (h : 0 < gammaBar θ) :
+    centeredLogit .quad θ ≠ 0 := by
+  intro h0
+  have hm : ∀ p c, margin θ p c = 0 := fun p c ↦ by
+    have h1 := congrFun h0 (p.1, p.2, p.1 * p.2)
+    have h2 := congrFun h0 (p.1, p.2, c)
+    simp only [centeredLogit, Pi.zero_apply] at h1 h2
+    simp only [margin, logitVec]
+    linarith
+  obtain ⟨p, c, -, hq⟩ := exists_margin_eq_qmin θ
+  rw [gammaBar, ← hq, hm, zero_div] at h
+  exact lt_irrefl _ h
 
 lemma qmin_smul {s : ℝ} (hs : 0 ≤ s) (θ : Param G m) : qmin (s • θ) = s ^ 3 * qmin θ := by
   have hs3 : 0 ≤ s ^ 3 := pow_nonneg hs 3

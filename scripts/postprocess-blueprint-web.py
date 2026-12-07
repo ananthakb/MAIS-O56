@@ -208,25 +208,39 @@ def parse_content():
 
 
 # ---------------------------------------------------------------- TeX to Unicode (labels)
-SYM = {"Omega": "Ω", "omega": "ω", "Psi": "Ψ", "psi": "ψ", "Phi": "Φ", "phi": "φ", "chi": "χ",
-       "rho": "ρ", "nabla": "∇", "subseteq": "⊆", "subsetneq": "⊊", "subset": "⊂", "prec": "≺",
-       "cong": "≅", "times": "×", "to": "→", "cap": "∩", "cup": "∪", "sqcup": "⊔", "in": "∈",
-       "le": "≤", "ge": "≥", "neq": "≠", "ne": "≠", "emptyset": "∅", "circ": "∘", "cdot": "·",
-       "pm": "±", "dots": "…", "vee": "∨", "natural": "♮", "prod": "∏", "S": "§", "kappa": "κ",
-       "alpha": "α", "beta": "β", "varepsilon": "ε", "mu": "μ", "lambda": "λ", "Rightarrow": "⟹",
-       "neg": "¬", "texttt": "", "mathbb": "", "varphi": "φ", "gamma": "γ", "sum": "Σ"}
+GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "Gamma": "Γ", "delta": "δ", "Delta": "Δ", "epsilon": "ϵ",
+         "varepsilon": "ε", "zeta": "ζ", "eta": "η", "theta": "θ", "Theta": "Θ", "vartheta": "ϑ", "iota": "ι",
+         "kappa": "κ", "lambda": "λ", "Lambda": "Λ", "mu": "μ", "nu": "ν", "xi": "ξ", "Xi": "Ξ", "pi": "π",
+         "Pi": "Π", "rho": "ρ", "sigma": "σ", "Sigma": "Σ", "tau": "τ", "upsilon": "υ", "phi": "φ", "Phi": "Φ",
+         "varphi": "φ", "chi": "χ", "psi": "ψ", "Psi": "Ψ", "omega": "ω", "Omega": "Ω"}
+SYM = dict(GREEK, **{
+    "nabla": "∇", "subseteq": "⊆", "subsetneq": "⊊", "subset": "⊂", "prec": "≺", "cong": "≅", "times": "×",
+    "to": " → ", "mapsto": " ↦ ", "rightarrow": " → ", "Rightarrow": " ⟹ ", "cap": "∩", "cup": "∪",
+    "sqcup": "⊔", "in": "∈", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "neq": "≠", "ne": "≠",
+    "emptyset": "∅", "circ": "∘", "cdot": "·", "pm": "±", "dots": "…", "ldots": "…", "cdots": "⋯",
+    "vee": "∨", "natural": "♮", "prod": "∏", "sum": "Σ", "S": "§", "infty": "∞", "neg": "¬", "otimes": "⊗",
+    "oplus": "⊕", "perp": "⊥", "langle": "⟨", "rangle": "⟩", "quad": " ", "qquad": " ",
+    "texttt": "", "mathbb": "", "textrm": "", "text": "", "mathrm": "", "operatorname": ""})
 SUP = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
 SUB = dict(zip("0123456789aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
-BB = {"G": "𝔾", "Q": "ℚ", "Z": "ℤ", "R": "ℝ", "N": "ℕ", "C": "ℂ"}
+BB = {"G": "𝔾", "Q": "ℚ", "Z": "ℤ", "R": "ℝ", "N": "ℕ", "C": "ℂ", "T": "𝕋"}
+CAL = {"F": "ℱ", "H": "ℋ", "L": "ℒ", "B": "ℬ", "E": "ℰ", "M": "ℳ", "R": "ℛ", "I": "ℐ"}
+END = "\x00"  # marks the end of a control word, so that a later substitution cannot fuse it with letters
 
 
 def unicode_title(t):
-    t = re.sub(r"\$([^$]*)\$", lambda m: m.group(1), t)
-    t = re.sub(r"\\mathbb\s*\{?(\w)\}?", lambda m: BB.get(m.group(1), m.group(1)), t)
-    t = re.sub(r"\\(?:mathcal|mathfrak|mathsf|mathrm|operatorname)\s*\{([^}]*)\}", r"\1", t)
-    t = re.sub(r"\\(?:mathcal|mathfrak|mathsf|mathrm)\s*(\w)", r"\1", t)
-    t = re.sub(r"\\bar\s*\{?(\w)\}?", lambda m: m.group(1) + "\u0304", t)
-    t = re.sub(r"\\([A-Za-z]+)", lambda m: SYM.get(m.group(1), m.group(1)), t)
+    """TeX title -> plain Unicode label.  Control words are first delimited as TeX reads them (the letters after
+    the backslash; following spaces are swallowed), so `\\to\\mathbb T` cannot become `toT`."""
+    t = re.sub(r"\$([^$]*)\$", lambda m: m.group(1).replace("'", "′"), t)
+    t = re.sub(r"\\[,;:> ]", " ", t).replace("\\!", "")                   # spacing commands
+    t = re.sub(r"(\\[A-Za-z]+)\s*", lambda m: m.group(1) + END, t)
+    t = re.sub(r"\\mathbb" + END + r"(?:\{(\w)\}|(\w))", lambda m: BB.get(m.group(1) or m.group(2), m.group(1) or m.group(2)), t)
+    t = re.sub(r"\\mathcal" + END + r"(?:\{(\w)\}|(\w))", lambda m: CAL.get(m.group(1) or m.group(2), m.group(1) or m.group(2)), t)
+    t = re.sub(r"\\(?:mathfrak|mathsf|mathrm|mathit|operatorname|texttt|textrm|text)" + END + r"\{([^}]*)\}", r"\1", t)
+    t = re.sub(r"\\(?:mathfrak|mathsf|mathrm|mathit)" + END + r"(\w)", r"\1", t)
+    t = re.sub(r"\\bar" + END + r"(?:\{(\w)\}|(\w))", lambda m: (m.group(1) or m.group(2)) + "\u0304", t)
+    t = re.sub(r"\\([A-Za-z]+)" + END, lambda m: SYM.get(m.group(1), m.group(1)), t)
+    t = t.replace(END, "")
     t = re.sub(r"\^\{([0-9+\-]+)\}", lambda m: m.group(1).translate(SUP), t)
     t = re.sub(r"\^([0-9+\-])", lambda m: m.group(1).translate(SUP), t)
     t = re.sub(r"_\{?([0-9a-z])\}?(?![0-9A-Za-z])", lambda m: SUB.get(m.group(1), "_" + m.group(1)), t)
@@ -409,6 +423,14 @@ def landing(page, chapters, nodes):
     proved = sum(1 for x in nodes.values() if x["status"] == "proved")
     defs = sum(1 for x in nodes.values() if x["status"] == "stated" and not x["outside"])
     outside = sum(1 for x in nodes.values() if x["outside"])
+    informal = [x for x in nodes.values() if x["status"] == "informal"]
+    if proved + defs + outside + len(informal) != total:
+        raise AssertionError("the landing-page figures do not add up to the number of nodes")
+    if informal and all(x["kind"] == "computation" for x in informal):
+        rest = (f", with {len(informal)} independent cross-check computation{'s' if len(informal) != 1 else ''} "
+                "not in Lean")
+    else:
+        rest = f", with {len(informal)} not in Lean" if informal else ""
     hero = f'''<div class="bt-hero">
   <div class="bt-hero-text">
   <span class="bt-meta">{html.escape(SUBTITLE)}</span>
@@ -425,7 +447,7 @@ def landing(page, chapters, nodes):
     <div class="bt-fig dark"><span class="n">{proved}</span><span class="l">results proved in Lean</span></div>
     <div class="bt-fig"><span class="n">{defs}</span><span class="l">definitions stated in Lean</span></div>
     <div class="bt-fig"><span class="n">{outside}</span><span class="l">results resting on the one Arb computation</span></div>
-    <div class="bt-fig"><span class="n">{total}</span><span class="l">nodes in the graph</span></div>
+    <div class="bt-fig"><span class="n">{total}</span><span class="l">nodes in the graph{rest}</span></div>
   </div>
 </div>
 <div class="bt-section-head"><h2>Chapters</h2>
@@ -654,6 +676,47 @@ def graph_page(page, chapters, nodes):
     return page
 
 
+# ---------------------------------------------------------------- label check
+# Residues of an incomplete TeX-to-Unicode conversion: a backslash, a TeX command word left in the text (alone or
+# fused with letters, as in "mapsto", "toT", "theta"), "pi" as a symbol, or a thin space "\," left as a comma.
+BAD_LABEL = re.compile(
+    r"\\"
+    r"|mapsto|mathrm|mathcal|mathbb|mathfrak|mathsf|texttt|textrm|operatorname|varepsilon|varphi|vartheta"
+    r"|subseteq|subsetneq|emptyset|nabla|Rightarrow|rightarrow|otimes|oplus|ldots|cdots|infty"
+    r"|(?<![A-Za-z])to[A-Z]|(?<=[0-9⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉)])to(?![a-z])"
+    r"|(?<![A-Za-z])pi(?![a-z])"
+    r"|\b(?:alpha|beta|gamma|Gamma|delta|Delta|epsilon|zeta|eta|theta|Theta|iota|kappa|lambda|Lambda|mu|nu|xi|"
+    r"Xi|Pi|rho|sigma|Sigma|tau|upsilon|phi|Phi|chi|psi|Psi|omega|Omega|cdot|circ|times|leq|geq|neq)\b"
+    r"|[a-z]{2},[A-Za-z\u0370-\u03ff]")
+
+
+def page_labels(name, page):
+    """The generated short labels of a page: graph node texts and their panel names, landing-page tallies and
+    card titles, the graph legend, and the page title."""
+    labels = [m.group(1) for m in re.finditer(r"<title>(.*?)</title>", page, re.S)]
+    labels += re.findall(r'<span class="bt-cell [a-z]+" title="([^"]*)"', page)
+    labels += re.findall(r'<a class="bt-card[^"]*"[^>]*>\s*<span class="bt-meta">[^<]*</span>\s*<h2>(.*?)</h2>', page, re.S)
+    if name == "dep_graph_document.html":
+        svg = page[page.index('<svg id="bt-graph"'):page.index("</svg>")]
+        labels += re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S)
+        labels += re.findall(r'<li><span class="bt-sw c\d+"></span>(.*?)</li>', page)
+        meta = re.search(r"var META = (\{.*?\}), EDGES", page, re.S)
+        labels += [v["name"] for v in json.loads(meta.group(1)).values()]
+    return [html.unescape(x) for x in labels]
+
+
+def check_labels(web, pages):
+    bad = []
+    for f in pages:
+        for lab in page_labels(f, open(os.path.join(web, f), encoding="utf-8").read()):
+            m = BAD_LABEL.search(lab)
+            if m:
+                bad.append(f"{f}: {lab!r} (at {m.group(0)!r})")
+    if bad:  # an explicit raise, so that `python3 -O` cannot skip the check
+        raise AssertionError("malformed labels (TeX not converted):\n  " + "\n  ".join(bad))
+    return sum(len(page_labels(f, open(os.path.join(web, f), encoding="utf-8").read())) for f in pages)
+
+
 # ---------------------------------------------------------------- main
 def main():
     chapters, nodes = parse_content()
@@ -683,6 +746,7 @@ def main():
     counts = {s: sum(1 for n in nodes.values() if n["status"] == s) for s in PILL}
     print(f"post-processed {len(pages)} pages: {len(nodes)} nodes {counts}, "
           f"{len(locs)} declaration locations, {unlinked} Lean links left unresolved")
+    print(f"label check: {check_labels(WEB, pages)} labels, none malformed")
     dirty = lean_dirty()
     if dirty:
         print(f"warning: Lean files differ from {REF[:7]} ({', '.join(dirty)}); line links may be off "

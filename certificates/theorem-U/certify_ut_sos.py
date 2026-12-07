@@ -36,8 +36,10 @@ Steps checked here (every number is a ball containing the exact value):
 F was found by an SDP (find_sos/, untrusted search tools); nothing about how it was found is used here.
 Fail-closed: the data format (4 x r x 210, complex, finite; eps0 > 0, c > 0), eps_E finite, the consistency checks,
 rho finite and the final bound eps0 - rho - c eps_E > 0 are required; if any fails the script prints
-"NOT CERTIFIED: <reason>" and exits with status 2.  Printed certified bounds are arb endpoints rounded outward
-(certkit.lo / certkit.hi).  Inputs (data file and code modules) are hashed into the manifest.
+"NOT CERTIFIED: <reason>" and exits with status 2; so does every other failure (a missing input, an invalid command
+line, an exception; certkit's guard).  Printed certified bounds are arb endpoints rounded outward
+(certkit.lo / certkit.hi).  The manifest hashes, before and after the run, the data file, this script, certkit.py and
+the first-party modules ucoeffs.py, extarb.py and ../theorem-A/margin.py.
 Usage: python3 -I certify_ut_sos.py [data.npz] [--prec P] [--out DIR]   (defaults sos_factors_eps0.2305.npz, 128)
        -> DIR/out_certify_ut_sos.txt (same text as stdout), DIR/manifest.json; default DIR: runs/certify_ut_sos-<UTC>-<pid>/
 """
@@ -46,11 +48,15 @@ os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_N
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "certkit"))
+try:
+    import certkit      # first: installs the guard (any later failure prints "NOT CERTIFIED: ..." and exits 2)
+except BaseException as e:                              # noqa: BLE001
+    print(f"NOT CERTIFIED: cannot import certkit: {e!r}", flush=True)
+    sys.exit(2)
 import numpy as np
 from flint import arb, arb_mat, acb, acb_mat
 import extarb as X
 import ucoeffs as U
-import certkit
 from certkit import lo, hi
 
 ap = certkit.parser(__doc__)

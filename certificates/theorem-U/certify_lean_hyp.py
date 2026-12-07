@@ -32,7 +32,10 @@ D2bil(θ,h,h) = D2ext, symmetry of D2bil, logitExt = Σ_j pairTri, a central fin
 evaluated directly on random vectors vs the matrix Q, and frameF (literal) vs the matrix L on a random vector;
 (e) Prop. F' (Proposition 8.3, "Fourier degree", of paper/o56.tex) sanity: Kfam at an off-grid point vs its reconstruction Σ_{|k|,|l|≤6} e^{i(kα+lβ)} cfMat(k,l).
 Fail-closed: data format, c = 2 (the Lean statement fixes C = μ₀, i.e. penalty 2μ₀/C = 2), Afam.card = 108,
-symmetry, η, δ finite and ε₀ − η − δ > 0 are required; otherwise "NOT CERTIFIED: <reason>", exit status 2.
+symmetry, η, δ finite and ε₀ − η − δ > 0 are required; otherwise "NOT CERTIFIED: <reason>", exit status 2.  Every
+other failure (a missing input, an invalid command line, an exception) also prints "NOT CERTIFIED: <reason>" and
+exits with status 2 (certkit's guard).  The manifest hashes, before and after the run, the data file, this script,
+certkit.py and the first-party modules leanmodel.py, ucoeffs.py, extarb.py and ../theorem-A/margin.py.
 Usage: python3 -I certify_lean_hyp.py [data.npz] [--prec P] [--out DIR]
        -> DIR/out_certify_lean_hyp.txt, DIR/manifest.json; default DIR: runs/certify_lean_hyp-<UTC>-<pid>/
 """
@@ -41,11 +44,15 @@ os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_N
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "certkit"))
+try:
+    import certkit      # first: installs the guard (any later failure prints "NOT CERTIFIED: ..." and exits 2)
+except BaseException as e:                              # noqa: BLE001
+    print(f"NOT CERTIFIED: cannot import certkit: {e!r}", flush=True)
+    sys.exit(2)
 from fractions import Fraction
 import numpy as np
 from flint import arb, arb_mat, acb, acb_mat
 import leanmodel as LM
-import certkit
 from certkit import lo, hi
 
 ap = certkit.parser(__doc__)

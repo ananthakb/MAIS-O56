@@ -1196,10 +1196,10 @@ def ExtPos (C m₀ : ℝ) : Prop :=
   ∀ α β : ℝ, ∀ y ∈ NE,
     m₀ * ‖y‖ ^ 2 ≤ QformExt (1 / (9 * κ)) C Afam (frameMap α β x₀E) (frameMap α β y)
 
-/-- **Prop. R** (the reduction `𝕋⁷ → 𝕋²`): the extended-model statement implies the certified
-statement `S3SOSCN C` on the true model. -/
-theorem S3SOSCN_of_ExtPos {C m₀ : ℝ} (hm : 0 < m₀) (h : ExtPos C m₀) : S3SOSCN C := by
-  refine ⟨m₀, hm, fun p n hn hT ↦ ?_⟩
+/-- **Prop. R** (the reduction `𝕋⁷ → 𝕋²`), with the constant kept: the extended-model statement
+with constant `m₀` implies the certified bound `S3SOSCNBound C m₀` on the true model. -/
+theorem S3SOSCNBound_of_ExtPos {C m₀ : ℝ} (h : ExtPos C m₀) : S3SOSCNBound C m₀ := by
+  intro p n hn hT
   obtain ⟨hyN, hny⟩ := normal_transport p n hn hT
   set M := pairRot (fun j ↦ -tvec p j)
   set F := frameMap (p 0) (p 1)
@@ -1210,6 +1210,11 @@ theorem S3SOSCN_of_ExtPos {C m₀ : ℝ} (hm : 0 < m₀) (h : ExtPos C m₀) : S
   rw [← QformExt_pairRot _ _ _ (fun j ↦ -tvec p j)] at this
   change m₀ * ‖y‖ ^ 2 ≤ QformExt _ C Afam (M (F x₀E)) (M (F y)) at this
   rwa [e1, hy, QformExt_extEmb, hny] at this
+
+/-- **Prop. R** (the reduction `𝕋⁷ → 𝕋²`): the extended-model statement implies the certified
+statement `S3SOSCN C` on the true model. -/
+theorem S3SOSCN_of_ExtPos {C m₀ : ℝ} (hm : 0 < m₀) (h : ExtPos C m₀) : S3SOSCN C :=
+  ⟨m₀, hm, S3SOSCNBound_of_ExtPos h⟩
 
 /-! ## 11. The trigonometric structure of the frame map (for Prop. F′) -/
 
