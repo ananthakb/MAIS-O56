@@ -16,5 +16,7 @@ jobs:
           printf 'import MAIS05Research\n#print axioms MAIS05.O56.not_O56_of_SOSCert\n#print axioms MAIS05.O56.not_O56At_of_SOSCert\n#print axioms MAIS05.O56.not_tendsto_liminf_of_S3SOSCN\n' > Axioms.lean
           lake env lean Axioms.lean | tee axioms.txt
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 3
+      - name: Comparator modules build (Challenge.lean states the headline theorems with sorry, by design)
+        run: lake build Challenge Solution
       - name: Every blueprint Lean name exists
         run: lake exe checkdecls blueprint/lean_decls

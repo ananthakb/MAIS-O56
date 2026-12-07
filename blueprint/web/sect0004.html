@@ -102,7 +102,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">18</span>
+    <span class="lemma_thmlabel">19</span>
     <span class="lemma_thmtitle">Uniform Finsler lemma</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -113,66 +113,6 @@
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#lem:finsler">#</a>
-    
-    <a class="icon proof" href="sect0004.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Abstract.lean#L47" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.finsler_uniform</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <p>   Let \(Q_G\ge 0\), and let \(Q_H{\gt}0\) wherever \(Q_G=0\) on the unit sphere, with both continuous over a compact parameter space. Then \(Q_H+cQ_G\ge a{\gt}0\) on the unit sphere, for one \(c\ge 0\) and one \(a{\gt}0\). In words: if a quadratic form is positive wherever a nonnegative one vanishes, then adding a large enough multiple of the second makes the first uniformly positive, with one multiple for the whole compact family. </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000030">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▼</span>
-  </div>
-  <div class="proof_content">
-  <p>The open sets where \(Q_H+kQ_G{\gt}0\), for \(k=0,1,2,\ldots \), increase and cover the compact set of parameters and unit vectors, so one of them covers it; take \(c=k\) and the minimum of \(Q_H+kQ_G\) there. </p>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:var" data-status="proved">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">19</span>
-    <span class="lemma_thmtitle">Variance penalty</span>
-    <span class="bt-pill proved">Proved in Lean</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#lem:var">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000031"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -190,7 +130,67 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Abstract.lean#L92" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.variance_penalty_bound</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Abstract.lean#L47" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.finsler_uniform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(Q_G\ge 0\), and let \(Q_H{\gt}0\) wherever \(Q_G=0\) on the unit sphere, with both continuous over a compact parameter space. Then \(Q_H+cQ_G\ge a{\gt}0\) on the unit sphere, for one \(c\ge 0\) and one \(a{\gt}0\). In words: if a quadratic form is positive wherever a nonnegative one vanishes, then adding a large enough multiple of the second makes the first uniformly positive, with one multiple for the whole compact family. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000031">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The open sets where \(Q_H+kQ_G{\gt}0\), for \(k=0,1,2,\ldots \), increase and cover the compact set of parameters and unit vectors, so one of them covers it; take \(c=k\) and the minimum of \(Q_H+kQ_G\) there. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:var" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">20</span>
+    <span class="lemma_thmtitle">Variance penalty</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:var">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Abstract.lean#L92" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.variance_penalty_bound</a></li>
           
         </ul>
     
@@ -205,7 +205,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000031">
+<div class="proof_wrapper" id="a0000000032">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -222,7 +222,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">20</span>
+    <span class="definition_thmlabel">21</span>
     <span class="definition_thmtitle">Strict local maximum modulo a compact set</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -247,7 +247,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          <li><a href="sect0003.html#def:margin">Definition 10</a></li>
           
         </ul>
     
@@ -267,7 +267,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Abstract.lean#L214" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Abstract.lean#L214" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo</a></li>
           
         </ul>
     
@@ -287,7 +287,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">21</span>
+    <span class="theorem_thmlabel">22</span>
     <span class="theorem_thmtitle">Barrier from a strict local maximum</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -299,7 +299,7 @@
 
     <a class="icon proof" href="sect0004.html#thm:smm-barrier">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -315,11 +315,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#cor:barrier">Corollary 14</a></li>
+          <li><a href="sect0003.html#cor:barrier">Corollary 15</a></li>
           
-          <li><a href="sect0003.html#def:sgn">Definition 12</a></li>
+          <li><a href="sect0003.html#def:sgn">Definition 13</a></li>
           
-          <li><a href="sect0004.html#def:smm">Definition 20</a></li>
+          <li><a href="sect0004.html#def:smm">Definition 21</a></li>
           
         </ul>
     
@@ -339,9 +339,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Abstract.lean#L140" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginBarrier_of_strictMaxModulo</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Abstract.lean#L140" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginBarrier_of_strictMaxModulo</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Abstract.lean#L220" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_StrictMaxModulo</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Abstract.lean#L220" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_StrictMaxModulo</a></li>
           
         </ul>
     
@@ -352,11 +352,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Suppose \(M\) satisfies Definition&#160;<a href="sect0004.html#def:smm">20</a> with \(b_T{\lt}\varepsilon \) and nonzero centred logits on \(M\). Then \((W_\varepsilon )\) holds. If moreover \(b_{\mathrm{sgn}}\equiv 0\) on \(M\), then \(\texttt{O56At}(m,\tau )\) fails. In words: a strict local maximum modulo a set on which the class is nearly absent yields a barrier, and if the sign class is absent altogether, the conjecture fails at that width. </p>
+  <p>    Suppose \(M\) satisfies Definition&#160;<a href="sect0004.html#def:smm">21</a> with \(b_T{\lt}\varepsilon \) and nonzero centred logits on \(M\). Then \((W_\varepsilon )\) holds. If moreover \(b_{\mathrm{sgn}}\equiv 0\) on \(M\), then \(\texttt{O56At}(m,\tau )\) fails. In words: a strict local maximum modulo a set on which the class is nearly absent yields a barrier, and if the sign class is absent altogether, the conjecture fails at that width. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000032">
+<div class="proof_wrapper" id="a0000000033">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -373,7 +373,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">22</span>
+    <span class="definition_thmlabel">23</span>
     <span class="definition_thmtitle">Linear and quadratic parts of the margins</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -418,13 +418,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L34" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD1</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L34" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD1</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L38" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD2</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L38" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logitD2</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L42" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD1</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.marginD2</a></li>
           
         </ul>
     
@@ -444,7 +444,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">23</span>
+    <span class="lemma_thmlabel">24</span>
     <span class="lemma_thmtitle">Exact cubic expansion of the margins</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -456,7 +456,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:expansion">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -472,9 +472,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:expansion">Definition 22</a></li>
+          <li><a href="sect0004.html#def:expansion">Definition 23</a></li>
           
-          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          <li><a href="sect0003.html#def:margin">Definition 10</a></li>
           
         </ul>
     
@@ -494,15 +494,15 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L59" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logit_add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L59" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.logit_add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L67" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L67" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.margin_add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L176" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD1_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L176" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD1_le</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD2_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_marginD2_le</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Expansion.lean#L190" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_margin_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Expansion.lean#L190" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_margin_le</a></li>
           
         </ul>
     
@@ -517,7 +517,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000033">
+<div class="proof_wrapper" id="a0000000034">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -534,7 +534,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">24</span>
+    <span class="definition_thmlabel">25</span>
     <span class="definition_thmtitle">Penalized Lagrangian and second variation</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -559,9 +559,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:expansion">Definition 22</a></li>
+          <li><a href="sect0004.html#def:expansion">Definition 23</a></li>
           
-          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          <li><a href="sect0003.html#def:margin">Definition 10</a></li>
           
         </ul>
     
@@ -581,9 +581,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L126" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L130" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L130" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform</a></li>
           
         </ul>
     
@@ -603,7 +603,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">25</span>
+    <span class="lemma_thmlabel">26</span>
     <span class="lemma_thmtitle">Second variation of \(F_C\)</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -614,88 +614,6 @@
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#lem:FCexp">#</a>
-    
-    <a class="icon proof" href="sect0004.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
-          
-          <li><a href="sect0004.html#lem:expansion">Lemma 23</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L148" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC_expansion</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <p>    Let \(\theta \) be a KKT point whose active margins equal \(1\). Then \(F_C(\theta +h)\le \mu _0|A|+2\langle \theta ,h\rangle +\| h\| ^2-Q(h)/2+C_r\| h\| ^3\) for \(\| h\| \le 1\), with an explicit constant \(C_r\). In words: near the KKT point, \(F_C\) lies below its second-order expansion, whose quadratic part is governed by \(-Q/2\), up to a uniform cubic remainder. </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000034">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▼</span>
-  </div>
-  <div class="proof_content">
-  <p>Combine the exact cubic expansion of the margins with its explicit bounds. </p>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:qminFC" data-status="proved">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">26</span>
-    <span class="lemma_thmtitle">Variance penalty for margins</span>
-    <span class="bt-pill proved">Proved in Lean</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#lem:qminFC">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -713,9 +631,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
+          <li><a href="sect0004.html#def:FC">Definition 25</a></li>
           
-          <li><a href="sect0004.html#lem:var">Lemma 19</a></li>
+          <li><a href="sect0004.html#lem:expansion">Lemma 24</a></li>
           
         </ul>
     
@@ -735,7 +653,89 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin_le_FC</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L148" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC_expansion</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\theta \) be a KKT point whose active margins equal \(1\). Then \(F_C(\theta +h)\le \mu _0|A|+2\langle \theta ,h\rangle +\| h\| ^2-Q(h)/2+C_r\| h\| ^3\) for \(\| h\| \le 1\), with an explicit constant \(C_r\). In words: near the KKT point, \(F_C\) lies below its second-order expansion, whose quadratic part is governed by \(-Q/2\), up to a uniform cubic remainder. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000035">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Combine the exact cubic expansion of the margins with its explicit bounds. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:qminFC" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">27</span>
+    <span class="lemma_thmtitle">Variance penalty for margins</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:qminFC">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:FC">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#lem:var">Lemma 20</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L253" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qmin_le_FC</a></li>
           
         </ul>
     
@@ -750,7 +750,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000035">
+<div class="proof_wrapper" id="a0000000036">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -758,7 +758,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>On \(V_C\) the minimum margin is attained on \(A\); apply Lemma&#160;<a href="sect0004.html#lem:var">19</a>. </p>
+  <p>On \(V_C\) the minimum margin is attained on \(A\); apply Lemma&#160;<a href="sect0004.html#lem:var">20</a>. </p>
 
   </div>
 </div>
@@ -767,7 +767,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">27</span>
+    <span class="lemma_thmlabel">28</span>
     <span class="lemma_thmtitle">Nearest-point Morse–Bott lemma</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -779,7 +779,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:MB">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -795,7 +795,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L35" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.morseBott_sphere</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L35" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.morseBott_sphere</a></li>
           
         </ul>
     
@@ -810,7 +810,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000036">
+<div class="proof_wrapper" id="a0000000037">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -827,7 +827,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">28</span>
+    <span class="theorem_thmlabel">29</span>
     <span class="theorem_thmtitle">Strict maximum from the second-order condition</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -839,7 +839,7 @@
 
     <a class="icon proof" href="sect0004.html#thm:SO">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -855,13 +855,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:smm">Definition 20</a></li>
+          <li><a href="sect0004.html#def:smm">Definition 21</a></li>
           
-          <li><a href="sect0004.html#lem:FCexp">Lemma 25</a></li>
+          <li><a href="sect0004.html#lem:FCexp">Lemma 26</a></li>
           
-          <li><a href="sect0004.html#lem:MB">Lemma 27</a></li>
+          <li><a href="sect0004.html#lem:MB">Lemma 28</a></li>
           
-          <li><a href="sect0004.html#lem:qminFC">Lemma 26</a></li>
+          <li><a href="sect0004.html#lem:qminFC">Lemma 27</a></li>
           
         </ul>
     
@@ -881,7 +881,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/MorseBott.lean#L301" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.strictMaxModulo_of_secondOrder</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/MorseBott.lean#L301" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.strictMaxModulo_of_secondOrder</a></li>
           
         </ul>
     
@@ -892,11 +892,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Take a compact family of KKT points on the sphere of radius \(R\), with active margins \(1\), inactive margins \(\ge 1+C\) and the second-order condition. Normalized to the unit sphere, the family satisfies Definition&#160;<a href="sect0004.html#def:smm">20</a>. In words: such a family is a strict local maximum of the normalized margin modulo itself. </p>
+  <p>    Take a compact family of KKT points on the sphere of radius \(R\), with active margins \(1\), inactive margins \(\ge 1+C\) and the second-order condition. Normalized to the unit sphere, the family satisfies Definition&#160;<a href="sect0004.html#def:smm">21</a>. In words: such a family is a strict local maximum of the normalized margin modulo itself. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000037">
+<div class="proof_wrapper" id="a0000000038">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -904,7 +904,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Combine Lemmas&#160;<a href="sect0004.html#lem:MB">27</a>, <a href="sect0004.html#lem:FCexp">25</a> and&#160;<a href="sect0004.html#lem:qminFC">26</a>: the Morse–Bott lemma makes \(F_C\) strictly smaller off the family, and the variance penalty passes this on to \(q_{\min }\). </p>
+  <p>Combine Lemmas&#160;<a href="sect0004.html#lem:MB">28</a>, <a href="sect0004.html#lem:FCexp">26</a> and&#160;<a href="sect0004.html#lem:qminFC">27</a>: the Morse–Bott lemma makes \(F_C\) strictly smaller off the family, and the variance penalty passes this on to \(q_{\min }\). </p>
 
   </div>
 </div>
@@ -913,7 +913,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">29</span>
+    <span class="definition_thmlabel">30</span>
     <span class="definition_thmtitle">Padding map</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -958,7 +958,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Padding.lean#L41" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.padParam</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Padding.lean#L41" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.padParam</a></li>
           
         </ul>
     
@@ -978,7 +978,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">30</span>
+    <span class="theorem_thmlabel">31</span>
     <span class="theorem_thmtitle">Padding</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -990,7 +990,7 @@
 
     <a class="icon proof" href="sect0004.html#thm:pad">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1008,11 +1008,11 @@
           
           <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
           
-          <li><a href="sect0004.html#def:pad">Definition 29</a></li>
+          <li><a href="sect0004.html#def:pad">Definition 30</a></li>
           
-          <li><a href="sect0004.html#def:smm">Definition 20</a></li>
+          <li><a href="sect0004.html#def:smm">Definition 21</a></li>
           
-          <li><a href="sect0004.html#lem:expansion">Lemma 23</a></li>
+          <li><a href="sect0004.html#lem:expansion">Lemma 24</a></li>
           
         </ul>
     
@@ -1032,9 +1032,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Padding.lean#L222" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo.pad</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Padding.lean#L222" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.StrictMaxModulo.pad</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Padding.lean#L118" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.classWeight_padParam</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Padding.lean#L118" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.classWeight_padParam</a></li>
           
         </ul>
     
@@ -1049,7 +1049,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000038">
+<div class="proof_wrapper" id="a0000000039">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1066,7 +1066,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">31</span>
+    <span class="definition_thmlabel">32</span>
     <span class="definition_thmtitle">Trap family</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -1091,7 +1091,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
+          <li><a href="sect0004.html#def:FC">Definition 25</a></li>
           
           <li><a href="sect0002.html#def:keyset">Definition 2</a></li>
           
@@ -1113,7 +1113,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Assembly.lean#L31" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Assembly.lean#L31" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily</a></li>
           
         </ul>
     
@@ -1133,7 +1133,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">32</span>
+    <span class="theorem_thmlabel">33</span>
     <span class="theorem_thmtitle">Trap-family theorem</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -1144,96 +1144,6 @@
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#thm:trapfam">#</a>
-    
-    <a class="icon proof" href="sect0004.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0004.html#def:trapfam">Definition 31</a></li>
-          
-          <li><a href="sect0004.html#thm:SO">Theorem 28</a></li>
-          
-          <li><a href="sect0004.html#thm:pad">Theorem 30</a></li>
-          
-          <li><a href="sect0004.html#thm:smm-barrier">Theorem 21</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Assembly.lean#L58" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily.strictMaxModulo</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Assembly.lean#L65" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_trapFamily</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/Assembly.lean#L78" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56_of_trapFamily</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="theorem_thmcontent">
-  <p>    A trap family at width \(n\) (for \(S_3\) and the sign class) refutes \(\texttt{O56At}(m,\tau )\) for every \(m\ge n\) and every \(\tau \). In words: one trap family at a small width rules out deterministic selection at every larger width. </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000039">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▼</span>
-  </div>
-  <div class="proof_content">
-  <p>The plan has three steps: Theorem&#160;<a href="sect0004.html#thm:SO">28</a> makes the family a strict maximum modulo itself, padding carries this to width \(m\), and Theorem&#160;<a href="sect0004.html#thm:smm-barrier">21</a> turns it into a barrier that refutes \(\texttt{O56At}\). </p>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:single" data-status="proved">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">33</span>
-    <span class="lemma_thmtitle">Single-neuron bound</span>
-    <span class="bt-pill proved">Proved in Lean</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#lem:single">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -1251,7 +1161,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#def:margin">Definition 9</a></li>
+          <li><a href="sect0004.html#def:trapfam">Definition 32</a></li>
+          
+          <li><a href="sect0004.html#thm:SO">Theorem 29</a></li>
+          
+          <li><a href="sect0004.html#thm:pad">Theorem 31</a></li>
+          
+          <li><a href="sect0004.html#thm:smm-barrier">Theorem 22</a></li>
           
         </ul>
     
@@ -1271,11 +1187,95 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleNeuron.lean#L27" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleNeuronConst</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Assembly.lean#L58" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily.strictMaxModulo</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleNeuron.lean#L51" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_logit_single_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Assembly.lean#L65" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56At_of_trapFamily</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SingleNeuron.lean#L84" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_margin_single_le</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/Assembly.lean#L78" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.not_O56_of_trapFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    A trap family at width \(n\) (for \(S_3\) and the sign class) refutes \(\texttt{O56At}(m,\tau )\) for every \(m\ge n\) and every \(\tau \). In words: one trap family at a small width rules out deterministic selection at every larger width. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000040">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The plan has three steps: Theorem&#160;<a href="sect0004.html#thm:SO">29</a> makes the family a strict maximum modulo itself, padding carries this to width \(m\), and Theorem&#160;<a href="sect0004.html#thm:smm-barrier">22</a> turns it into a barrier that refutes \(\texttt{O56At}\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:single" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">34</span>
+    <span class="lemma_thmtitle">Single-neuron bound</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:single">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:margin">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SingleNeuron.lean#L27" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.singleNeuronConst</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SingleNeuron.lean#L51" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_logit_single_le</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SingleNeuron.lean#L84" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.abs_margin_single_le</a></li>
           
         </ul>
     
@@ -1286,11 +1286,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    For a single neuron \(\omega =(u,v,w)\) and every margin index \(k\), \(|q_k(\omega )|\le C_s\| \omega \| ^3\) with \(C_s=8/(3\sqrt3)\), for every finite group. In words: a small neuron gains margin only cubically in its norm. (Padding, Theorem&#160;<a href="sect0004.html#thm:pad">30</a>, uses the cruder bound \(8m\| \omega \| ^3\) instead.) </p>
+  <p>    For a single neuron \(\omega =(u,v,w)\) and every margin index \(k\), \(|q_k(\omega )|\le C_s\| \omega \| ^3\) with \(C_s=8/(3\sqrt3)\), for every finite group. In words: a small neuron gains margin only cubically in its norm. (Padding, Theorem&#160;<a href="sect0004.html#thm:pad">31</a>, uses the cruder bound \(8m\| \omega \| ^3\) instead.) </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000040">
+<div class="proof_wrapper" id="a0000000041">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1307,7 +1307,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">34</span>
+    <span class="definition_thmlabel">35</span>
     <span class="definition_thmtitle">The forms \(H\), \(J\) and \(\Gamma \)</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -1332,7 +1332,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:expansion">Definition 22</a></li>
+          <li><a href="sect0004.html#def:expansion">Definition 23</a></li>
           
         </ul>
     
@@ -1352,11 +1352,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Hform</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L46" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Hform</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L51" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Jrow</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L51" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Jrow</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L55" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Gform</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L55" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Gform</a></li>
           
         </ul>
     
@@ -1376,7 +1376,7 @@
     <span class="corollary_thmcaption">
     Corollary
     </span>
-    <span class="corollary_thmlabel">35</span>
+    <span class="corollary_thmlabel">36</span>
     <span class="corollary_thmtitle">Qualitative positivity suffices</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -1388,7 +1388,7 @@
 
     <a class="icon proof" href="sect0004.html#cor:qual">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1404,11 +1404,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:FC">Definition 24</a></li>
+          <li><a href="sect0004.html#def:FC">Definition 25</a></li>
           
-          <li><a href="sect0004.html#def:HJG">Definition 34</a></li>
+          <li><a href="sect0004.html#def:HJG">Definition 35</a></li>
           
-          <li><a href="sect0004.html#lem:finsler">Lemma 18</a></li>
+          <li><a href="sect0004.html#lem:finsler">Lemma 19</a></li>
           
         </ul>
     
@@ -1428,11 +1428,11 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L59" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform_eq_Hform_add</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L59" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.Qform_eq_Hform_add</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L157" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.tangentCurve_of_hasFDerivAt</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L157" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.tangentCurve_of_hasFDerivAt</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/QualitativePositivity.lean#L206" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qualitative_positivity</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/QualitativePositivity.lean#L206" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.qualitative_positivity</a></li>
           
         </ul>
     
@@ -1447,7 +1447,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000041">
+<div class="proof_wrapper" id="a0000000042">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1455,7 +1455,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Apply Lemma&#160;<a href="sect0004.html#lem:finsler">18</a> with \(Q_\Gamma =\Gamma +\| \Pi _p\cdot \| ^2\); all \(\theta _p\) have the same norm, so \(\theta _p\perp T_p\). </p>
+  <p>Apply Lemma&#160;<a href="sect0004.html#lem:finsler">19</a> with \(Q_\Gamma =\Gamma +\| \Pi _p\cdot \| ^2\); all \(\theta _p\) have the same norm, so \(\theta _p\perp T_p\). </p>
 
   </div>
 </div>
@@ -1464,7 +1464,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">36</span>
+    <span class="definition_thmlabel">37</span>
     <span class="definition_thmtitle">Riemannian Hessian on a sphere</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -1489,9 +1489,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SphereHessian.lean#L38" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.greatCircle</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SphereHessian.lean#L38" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.greatCircle</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SphereHessian.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SphereHessian.lean#L48" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess</a></li>
           
         </ul>
     
@@ -1511,7 +1511,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">37</span>
+    <span class="lemma_thmlabel">38</span>
     <span class="lemma_thmtitle">Second variation of \(F_C\): value, gradient and Hessian</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -1522,104 +1522,6 @@
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#lem:secondvar">#</a>
-    
-    <a class="icon proof" href="sect0004.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0004.html#def:sphereHess">Definition 36</a></li>
-          
-          <li><a href="sect0004.html#lem:FCexp">Lemma 25</a></li>
-          
-          <li><a href="sect0006.html#lem:radial">Lemma 50</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SphereHessian.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess_eq</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L115" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC_eq_of_active</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L128" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.hasGradientAt_FC</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L289" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess_FC</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L352" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L519" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil_self_right</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L475" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil_fderiv_eq_zero</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/SecondVariation.lean#L534" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.secondVariation_FC</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <p>    Let \(\theta \) be a KKT point with uniform multiplier \(\mu _0\) on \(A\) and active margins \(1\). Then \(F_C(\theta )=\mu _0|A|\), \(\nabla F_C(\theta )=2\theta \), the Riemannian Hessian of \(F_C\) on the sphere through \(\theta \) is \(-K_C\) on \(\theta ^\perp \), and \(K_C\theta =-2\theta \). If \(\theta =\Phi (p)\) for a differentiable \(\Phi \) whose values near \(p\) are KKT points of the same kind, then \(K_C(p)D\Phi (p)=0\). In words: the remaining statements of the paper’s lemma on the second variation, beyond the expansion of Lemma&#160;<a href="sect0004.html#lem:FCexp">25</a>. </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000042">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▼</span>
-  </div>
-  <div class="proof_content">
-  <p>The linear part \(D_1\) is the derivative of each margin; the penalty and its gradient vanish where the active margins are equal; differentiate along great circles. </p>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:4U" data-status="proved">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">38</span>
-    <span class="lemma_thmtitle">Compact Morse–Bott lemma (extrinsic form)</span>
-    <span class="bt-pill proved">Proved in Lean</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#lem:4U">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -1637,7 +1539,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#def:sphereHess">Definition 36</a></li>
+          <li><a href="sect0004.html#def:sphereHess">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#lem:FCexp">Lemma 26</a></li>
+          
+          <li><a href="sect0006.html#lem:radial">Lemma 51</a></li>
           
         </ul>
     
@@ -1657,9 +1563,103 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/CompactMorseBott.lean#L133" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.compact_morseBott</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SphereHessian.lean#L166" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess_eq</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/CompactMorseBott.lean#L338" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.compact_morseBott_range</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L115" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.FC_eq_of_active</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L128" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.hasGradientAt_FC</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L289" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.sphereHess_FC</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L352" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L519" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil_self_right</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L475" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.KCbil_fderiv_eq_zero</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/SecondVariation.lean#L534" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.secondVariation_FC</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let \(\theta \) be a KKT point with uniform multiplier \(\mu _0\) on \(A\) and active margins \(1\). Then \(F_C(\theta )=\mu _0|A|\), \(\nabla F_C(\theta )=2\theta \), the Riemannian Hessian of \(F_C\) on the sphere through \(\theta \) is \(-K_C\) on \(\theta ^\perp \), and \(K_C\theta =-2\theta \). If \(\theta =\Phi (p)\) for a differentiable \(\Phi \) whose values near \(p\) are KKT points of the same kind, then \(K_C(p)D\Phi (p)=0\). In words: the remaining statements of the paper’s lemma on the second variation, beyond the expansion of Lemma&#160;<a href="sect0004.html#lem:FCexp">26</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The linear part \(D_1\) is the derivative of each margin; the penalty and its gradient vanish where the active margins are equal; differentiate along great circles. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:4U" data-status="proved">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">39</span>
+    <span class="lemma_thmtitle">Compact Morse–Bott lemma (extrinsic form)</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:4U">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:sphereHess">Definition 37</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/CompactMorseBott.lean#L133" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.compact_morseBott</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/CompactMorseBott.lean#L338" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.compact_morseBott_range</a></li>
           
         </ul>
     
@@ -1674,7 +1674,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000043">
+<div class="proof_wrapper" id="a0000000044">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1691,7 +1691,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">39</span>
+    <span class="definition_thmlabel">40</span>
     <span class="definition_thmtitle">Trap set (set form of a trap family)</span>
     <span class="bt-pill stated">Stated in Lean</span>
     <div class="thm_header_extras">
@@ -1716,9 +1716,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0004.html#cor:qual">Corollary 35</a></li>
+          <li><a href="sect0004.html#cor:qual">Corollary 36</a></li>
           
-          <li><a href="sect0004.html#def:trapfam">Definition 31</a></li>
+          <li><a href="sect0004.html#def:trapfam">Definition 32</a></li>
           
         </ul>
     
@@ -1738,9 +1738,9 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L267" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L267" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L356" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily.toTrapSet</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L356" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapFamily.toTrapSet</a></li>
           
         </ul>
     
@@ -1751,7 +1751,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    A <b class="bfseries">trap set</b> at width \(n\) for a class \(T\) is a compact nonempty set \(M\) of parameters of norm \(R{\gt}0\), with tangent directions \(\texttt{Tan}\, x\) that are velocities of curves in \(M\), a nonempty active set \(A\) and numbers \(\mu _0,C{\gt}0\), such that (T1)–(T5) of Definition&#160;<a href="sect0004.html#def:trapfam">31</a> hold at every \(x\in M\), with \(h\perp \texttt{Tan}\, x\) in (T5). Every trap family is a trap set, with \(M=\mathrm{range}\, \Phi \). In words: a trap family without a global parametrization. </p>
+  <p>    A <b class="bfseries">trap set</b> at width \(n\) for a class \(T\) is a compact nonempty set \(M\) of parameters of norm \(R{\gt}0\), with tangent directions \(\texttt{Tan}\, x\) that are velocities of curves in \(M\), a nonempty active set \(A\) and numbers \(\mu _0,C{\gt}0\), such that (T1)–(T5) of Definition&#160;<a href="sect0004.html#def:trapfam">32</a> hold at every \(x\in M\), with \(h\perp \texttt{Tan}\, x\) in (T5). Every trap family is a trap set, with \(M=\mathrm{range}\, \Phi \). In words: a trap family without a global parametrization. </p>
 
   </div>
 </div>
@@ -1760,7 +1760,7 @@
     <span class="lemma_thmcaption">
     Lemma
     </span>
-    <span class="lemma_thmlabel">40</span>
+    <span class="lemma_thmlabel">41</span>
     <span class="lemma_thmtitle">Nearest-point lemma for compact sets</span>
     <span class="bt-pill proved">Proved in Lean</span>
     <div class="thm_header_extras">
@@ -1771,92 +1771,6 @@
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#lem:MBset">#</a>
-    
-    <a class="icon proof" href="sect0004.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0004.html#def:smm">Definition 20</a></li>
-          
-          <li><a href="sect0004.html#lem:FCexp">Lemma 25</a></li>
-          
-          <li><a href="sect0004.html#lem:qminFC">Lemma 26</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L96" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.morseBott_set</a></li>
-          
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.strictMaxModulo_of_secondOrder_set</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <p>    If \(F\) has the cubic upper expansion (E) at every point of a compact set \(M\) on a sphere, and the quadratic forms satisfy (S) on \(\{ h:h\perp \texttt{Tan}\, x\} \) with velocity tangent sets, then \(F{\lt}F_0\) on the sphere near, but off, \(M\); for a trap set, \(\bar\gamma \) has a strict local maximum modulo \(R^{-1}M\) with value \(R^{-3}\). In words: Lemma&#160;<a href="sect0004.html#lem:MB">27</a> and Theorem&#160;<a href="sect0004.html#thm:SO">28</a> without a parametrization. </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000044">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▼</span>
-  </div>
-  <div class="proof_content">
-  <p>As for Lemma&#160;<a href="sect0004.html#lem:MB">27</a>: the displacement to a nearest point of \(M\) is orthogonal to every velocity of a curve in \(M\). </p>
-
-  </div>
-</div>
-<div class="theorem_thmwrapper theorem-style-plain" id="thm:trapset" data-status="proved">
-  <div class="theorem_thmheading">
-    <span class="theorem_thmcaption">
-    Theorem
-    </span>
-    <span class="theorem_thmlabel">41</span>
-    <span class="theorem_thmtitle">Trap-family theorem for every finite group</span>
-    <span class="bt-pill proved">Proved in Lean</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#thm:trapset">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -1874,15 +1788,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#cor:law-general">Corollary 17</a></li>
+          <li><a href="sect0004.html#def:smm">Definition 21</a></li>
           
-          <li><a href="sect0004.html#def:trapset">Definition 39</a></li>
+          <li><a href="sect0004.html#lem:FCexp">Lemma 26</a></li>
           
-          <li><a href="sect0004.html#lem:MBset">Lemma 40</a></li>
-          
-          <li><a href="sect0004.html#thm:pad">Theorem 30</a></li>
-          
-          <li><a href="sect0004.html#thm:smm-barrier">Theorem 21</a></li>
+          <li><a href="sect0004.html#lem:qminFC">Lemma 27</a></li>
           
         </ul>
     
@@ -1902,13 +1812,103 @@
         
         <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L303" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.strictMaxModulo</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L96" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.morseBott_set</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L311" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.marginBarrier</a></li>
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L183" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.strictMaxModulo_of_secondOrder_set</a></li>
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L327" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.selectionLaw_le</a></li>
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    If \(F\) has the cubic upper expansion (E) at every point of a compact set \(M\) on a sphere, and the quadratic forms satisfy (S) on \(\{ h:h\perp \texttt{Tan}\, x\} \) with velocity tangent sets, then \(F{\lt}F_0\) on the sphere near, but off, \(M\); for a trap set, \(\bar\gamma \) has a strict local maximum modulo \(R^{-1}M\) with value \(R^{-3}\). In words: Lemma&#160;<a href="sect0004.html#lem:MB">28</a> and Theorem&#160;<a href="sect0004.html#thm:SO">29</a> without a parametrization. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000045">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>As for Lemma&#160;<a href="sect0004.html#lem:MB">28</a>: the displacement to a nearest point of \(M\) is orthogonal to every velocity of a curve in \(M\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:trapset" data-status="proved">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">42</span>
+    <span class="theorem_thmtitle">Trap-family theorem for every finite group</span>
+    <span class="bt-pill proved">Proved in Lean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:trapset">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
           
-          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/0b08703464f6254a61818dfe975abcd24456bdf5/MAIS05Research/O56Refute/General/TrapSet.lean#L347" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.not_detSelectedAt</a></li>
+          <li><a href="sect0003.html#cor:law-general">Corollary 18</a></li>
+          
+          <li><a href="sect0004.html#def:trapset">Definition 40</a></li>
+          
+          <li><a href="sect0004.html#lem:MBset">Lemma 41</a></li>
+          
+          <li><a href="sect0004.html#thm:pad">Theorem 31</a></li>
+          
+          <li><a href="sect0004.html#thm:smm-barrier">Theorem 22</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L303" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.strictMaxModulo</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L311" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.marginBarrier</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L327" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.selectionLaw_le</a></li>
+          
+          <li><a href="https://github.com/ananthakb/MAIS-O56/blob/c6a3ec7661a5db0c94bd69257b0ffe8ce8065588/MAIS05Research/O56Refute/General/TrapSet.lean#L347" target="_blank" rel="noopener" class="lean_decl">MAIS05.O56.TrapSet.not_detSelectedAt</a></li>
           
         </ul>
     
@@ -1923,7 +1923,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000045">
+<div class="proof_wrapper" id="a0000000046">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1931,7 +1931,7 @@
     <span class="expand-proof">▼</span>
   </div>
   <div class="proof_content">
-  <p>Lemma&#160;<a href="sect0004.html#lem:MBset">40</a>, padding, Theorem&#160;<a href="sect0004.html#thm:smm-barrier">21</a>, the capture theorem and Corollary&#160;<a href="sect0003.html#cor:law-general">17</a>. </p>
+  <p>Lemma&#160;<a href="sect0004.html#lem:MBset">41</a>, padding, Theorem&#160;<a href="sect0004.html#thm:smm-barrier">22</a>, the capture theorem and Corollary&#160;<a href="sect0003.html#cor:law-general">18</a>. </p>
 
   </div>
 </div>

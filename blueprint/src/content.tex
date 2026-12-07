@@ -172,6 +172,18 @@ How can one tell, from the output table alone, which representation a network us
   The subtracted term depends on $(a,b)$ only; apply Lemma~\ref{lem:templates}(a).
 \end{proof}
 
+\begin{lemma}[A positive margin needs nonzero centred logits]
+  \label{lem:elem-b}
+  \lean{MAIS05.O56.centeredLogit_ne_zero_of_gammaBar_pos}
+  \leanok
+  \uses{def:keyset, def:margin}
+  For a nontrivial finite group, if $\bar\gamma(\theta)>0$ then $\tilde\ell_\theta\ne0$ (part (b) of the paper's Elementary properties). In words: a network that classifies the whole table has centred logits that are not identically zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $\tilde\ell_\theta=0$, each $f_\theta(a,b)(\cdot)$ is constant, so every margin is $0$.
+\end{proof}
+
 \begin{proposition}[A sign-only network cannot classify]
   \label{ex:signonly}
   \lean{MAIS05.O56.thetaSgn, MAIS05.O56.signonly_logit, MAIS05.O56.signonly_centeredLogit, MAIS05.O56.signonly_orthogonal, MAIS05.O56.signonly_classWeight_std, MAIS05.O56.signonly_classWeight_sgn, MAIS05.O56.signonly_keySet, MAIS05.O56.signonly_margin, MAIS05.O56.margin_eq_zero_of_w_sign, MAIS05.O56.qmin_nonpos_of_w_sign}
@@ -610,7 +622,7 @@ Can a network classify the whole multiplication table of $S_3$ while ignoring th
 
 \begin{definition}[The pentagon trap family, given the second-order condition]
   \label{def:s3trap}
-  \lean{MAIS05.O56.S3SOSC, MAIS05.O56.s3TrapFamily}
+  \lean{MAIS05.O56.S3SOSCBound, MAIS05.O56.S3SOSC, MAIS05.O56.s3TrapFamily}
   \leanok
   \uses{def:trapfam, lem:K, lem:famreg, prop:sgn}
   The proposition $\texttt{S3SOSC}\,C$ is the second-order condition in the \texttt{TrapFamily} form, for the pentagon family with multiplier $1/(9\kappa)$ and penalty $C$. Given it with $0<C\le1/2$, the data above form a \texttt{TrapFamily S3 10 7 sgnClass}: a trap family at width $10$, with seven parameters, for the sign class.
@@ -657,7 +669,7 @@ Does the second-order condition hold at every point of the seven-dimensional pen
 
 \begin{definition}[Normal-space positivity \texttt{S3SOSCN}]
   \label{def:SOSCN}
-  \lean{MAIS05.O56.S3SOSCN}
+  \lean{MAIS05.O56.S3SOSCNBound, MAIS05.O56.S3SOSCN}
   \leanok
   \uses{def:FC, def:fam}
   The proposition $\texttt{S3SOSCN}\,C$ says that there is $m_0>0$ such that $m_0\|n\|^2\le n^\top K_C(p)\,n$ for all $p\in\mathbb R^7$ and all $n\perp\Phi(p)$ with $n\perp\mathrm{range}\,D\Phi(p)$, with $\mu_0=1/(9\kappa)=5^{1/3}/9$. Equivalently, $\lambda_{\min}(K_C(p)|_{N_p})\ge m_0$ for every $p$. In words: the second-order form is uniformly positive on the normal spaces of the family.
@@ -665,10 +677,10 @@ Does the second-order condition hold at every point of the seven-dimensional pen
 
 \begin{lemma}[Bridge: from the normal space to the trap-family condition]
   \label{lem:bridge}
-  \lean{MAIS05.O56.sosc_of_normal, MAIS05.O56.S3SOSC_of_S3SOSCN}
+  \lean{MAIS05.O56.S3SOSCNBound_mono, MAIS05.O56.S3SOSCBound_of_S3SOSCNBound, MAIS05.O56.S3SOSCBound_of_S3SOSCNBound', MAIS05.O56.sosc_of_normal, MAIS05.O56.S3SOSC_of_S3SOSCN}
   \leanok
   \uses{def:SOSCN, def:s3trap, lem:radial, lem:tangent}
-  If $Q\ge m_0\|n\|^2$ on $N_p$, then $Q(h)\ge m_0\|h\|^2-\frac{m_0+2}{R^2}\langle\Phi_p,h\rangle^2$ for all $h\perp\mathrm{range}\,D\Phi_p$. Hence $\texttt{S3SOSCN}\,C$ implies $\texttt{S3SOSC}\,C$. In words: positivity on the normal spaces gives the trap-family condition, which also allows the radial direction, at the price of a radial correction term.
+  If $Q\ge m_0\|n\|^2$ on $N_p$, then $Q(h)\ge m_0\|h\|^2-\frac{m_0+2}{R^2}\langle\Phi_p,h\rangle^2$ for all $h\perp\mathrm{range}\,D\Phi_p$, with $R=\|\Phi_p\|=\sqrt{90}\,\kappa$; in Lean this keeps the constants explicit ($\texttt{S3SOSCNBound}\,C\,m_0$ gives $\texttt{S3SOSCBound}\,C\,m_0\,B$ with $B=(m_0+2)/R^2$). Hence $\texttt{S3SOSCN}\,C$ implies $\texttt{S3SOSC}\,C$. In words: positivity on the normal spaces gives the trap-family condition, which also allows the radial direction, at the price of a radial correction term.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -813,10 +825,10 @@ The five angles $t_j$ rotate the hidden basis of pair $j$. For the true network 
 
 \begin{theorem}[Two-angle reduction $\mathbb T^7\to\mathbb T^2$ (Prop. R)]
   \label{thm:R}
-  \lean{MAIS05.O56.S3SOSCN_of_ExtPos}
+  \lean{MAIS05.O56.S3SOSCNBound_of_ExtPos, MAIS05.O56.S3SOSCN_of_ExtPos}
   \leanok
   \uses{def:ExtPos, def:SOSCN, lem:slice, thm:pairRot, thm:transport}
-  If $m_0>0$ and $\texttt{ExtPos}\,C\,m_0$ holds, then $\texttt{S3SOSCN}\,C$ holds. In words: to bound the second-order form at all seven angles, it suffices to bound the extended form at the two frame angles.
+  If $\texttt{ExtPos}\,C\,m_0$ holds, then $\texttt{S3SOSCNBound}\,C\,m_0$ holds (the same constant); hence, if $m_0>0$, $\texttt{S3SOSCN}\,C$ holds. In words: to bound the second-order form at all seven angles, it suffices to bound the extended form at the two frame angles.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -1046,10 +1058,10 @@ The sum-of-squares lemma reduces the second-order condition to a statement about
 
 \begin{theorem}[Uniform second-order bound]
   \label{thm:S3SOSCN-of-SOSCert}
-  \lean{MAIS05.O56.S3SOSCN_of_SOSCert}
+  \lean{MAIS05.O56.S3SOSCNBound_of_SOSCert, MAIS05.O56.uniform_bound_of_SOSCert, MAIS05.O56.S3SOSCBound_of_SOSCert, MAIS05.O56.bridge_bound_of_SOSCert, MAIS05.O56.S3SOSCN_of_SOSCert}
   \leanok
-  \uses{def:SOSCert, thm:R, thm:extPos-of-sos}
-  If $\texttt{SOSCert}\,Y\,\varepsilon_0\,\eta\,\delta$ holds, then $\texttt{S3SOSCN}\,\mu_0$ holds. In words: the finite certificate gives a uniform positive lower bound for the second-order form on the normal spaces, at every point of the pentagon family.
+  \uses{def:SOSCert, lem:bridge, thm:R, thm:extPos-of-sos}
+  If $\texttt{SOSCert}\,Y\,\varepsilon_0\,\eta\,\delta$ holds, then $\texttt{S3SOSCN}\,\mu_0$ holds, with the explicit constant $m_0=\varepsilon_0-\eta-\delta$ ($\texttt{S3SOSCNBound}\,\mu_0\,(\varepsilon_0-\eta-\delta)$). At the certified witnesses ($\varepsilon_0$ the binary double $0.2305$, $\eta=5.142\times10^{-12}$, $\delta=1.897\times10^{-30}$) this gives $m_0=0.2304$, and the bridge with $B=(m_0+2)/R^2$. In words: the finite certificate gives a uniform lower bound $0.2304$ for the second-order form on the normal spaces, at every point of the pentagon family.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -1116,7 +1128,7 @@ Everything is now in place. This chapter gives the Lean theorem that derives $\n
   \label{thm:localtrap}
   \lean{MAIS05.O56.StrictMaxModulo.localTrap, MAIS05.O56.gammaBar_fam, MAIS05.O56.localTrap_of_SOSCert, MAIS05.O56.localTrap_pad_of_SOSCert, MAIS05.O56.isLocalMax_gammaBar_of_SOSCert, MAIS05.O56.isLocalMax_gammaBar_pad_of_SOSCert}
   \leanok
-  \uses{lem:bridge, lem:fam-fibres, lem:mu0, thm:S3SOSCN-of-SOSCert, thm:trapfam}
+  \uses{lem:fam-fibres, lem:mu0, thm:S3SOSCN-of-SOSCert, thm:trapfam}
   Assume $\texttt{SOSCert}\,Y\,\varepsilon_0\,\eta\,\delta$. For every $\varepsilon>0$ there is an open cone $U\subseteq\Theta_{10}$ containing the ray $\mathbb R_{>0}\Phi(0)$ with $\bar\gamma\le\gamma^*=1/(54\sqrt{10})$ on $U$, and equality on $U$ exactly on $\mathbb R_{>0}\Phi(B(0,\varepsilon))$; the same holds for $\Phi(0)\oplus0$ at every width $m\ge10$, and $\Phi(0)$ is a local maximum of $\bar\gamma$. In words: the paper's local trap. The paper proves it from the local certificate at $p=0$ (Computation~\ref{comp:A}); Lean proves it from \texttt{SOSCert}, through the strict maximum of Theorem~\ref{thm:SO} for the pentagon family, so the Lean version is not independent of the main theorem's hypothesis.
 \end{theorem}
 \begin{proof}

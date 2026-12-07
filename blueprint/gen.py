@@ -652,7 +652,7 @@ NODES = [
          r"The outer products $p_jq^\top$ and $p_jr_j^\top$ of unit vectors determine their factors up "
          r"to one common sign."),
     node("def:s3trap", "definition", "The pentagon trap family, given the second-order condition",
-         L(O, "S3SOSC s3TrapFamily"),
+         L(O, "S3SOSCBound S3SOSC s3TrapFamily"),
          r"The proposition $\texttt{S3SOSC}\,C$ is the second-order condition in the "
          r"\texttt{TrapFamily} form, for the pentagon family with multiplier $1/(9\kappa)$ and penalty "
          r"$C$. Given it with $0<C\le1/2$, the data above form a \texttt{TrapFamily S3 10 7 sgnClass}: "
@@ -687,14 +687,14 @@ NODES = [
          r"The function $\|\Phi\|^2$ is constant, so its derivative vanishes; by uniqueness of the "
          r"derivative, that derivative is $2\langle\Phi(p),D\Phi(p)v\rangle$."),
     node("def:SOSCN", "definition", r"Normal-space positivity \texttt{S3SOSCN}",
-         [O + "S3SOSCN"],
+         L(O, "S3SOSCNBound S3SOSCN"),
          r"The proposition $\texttt{S3SOSCN}\,C$ says that there is $m_0>0$ such that "
          r"$m_0\|n\|^2\le n^\top K_C(p)\,n$ for all $p\in\mathbb R^7$ and all $n\perp\Phi(p)$ with "
          r"$n\perp\mathrm{range}\,D\Phi(p)$, with $\mu_0=1/(9\kappa)=5^{1/3}/9$. Equivalently, "
          r"$\lambda_{\min}(K_C(p)|_{N_p})\ge m_0$ for every $p$. In words: the second-order form is "
          r"uniformly positive on the normal spaces of the family."),
     node("lem:bridge", "lemma", "Bridge: from the normal space to the trap-family condition",
-         L(O, "S3SOSCBound S3SOSCNBound_mono S3SOSCBound_of_S3SOSCNBound S3SOSCBound_of_S3SOSCNBound' "
+         L(O, "S3SOSCNBound_mono S3SOSCBound_of_S3SOSCNBound S3SOSCBound_of_S3SOSCNBound' "
                "sosc_of_normal S3SOSC_of_S3SOSCN"),
          r"If $Q\ge m_0\|n\|^2$ on $N_p$, then "
          r"$Q(h)\ge m_0\|h\|^2-\frac{m_0+2}{R^2}\langle\Phi_p,h\rangle^2$ for all "
@@ -817,8 +817,9 @@ NODES = [
          r"$\alpha,\beta\in\mathbb R$ and all $y\in\tilde N$. In words: at every pair of frame angles, "
          r"the extended second variation is uniformly positive on the transported fixed normal space."),
     node("thm:R", "theorem", r"Two-angle reduction $\mathbb T^7\to\mathbb T^2$ (Prop. R)",
-         [O + "S3SOSCN_of_ExtPos"],
-         r"If $m_0>0$ and $\texttt{ExtPos}\,C\,m_0$ holds, then $\texttt{S3SOSCN}\,C$ holds. In words: "
+         L(O, "S3SOSCNBound_of_ExtPos S3SOSCN_of_ExtPos"),
+         r"If $\texttt{ExtPos}\,C\,m_0$ holds, then $\texttt{S3SOSCNBound}\,C\,m_0$ holds (the same constant); "
+         r"hence, if $m_0>0$, $\texttt{S3SOSCN}\,C$ holds. In words: "
          r"to bound the second-order form at all seven angles, it suffices to bound the extended form "
          r"at the two frame angles.",
          r"Given $p$ and $n\in N_p$, transport $n$ to $y\in\tilde N$ (Theorem~\ref{thm:transport}). "
@@ -995,7 +996,7 @@ NODES = [
          r"normal-space positivity.",
          r"We have $\kappa^3=1/5>(2/9)^3$."),
     node("thm:S3SOSCN-of-SOSCert", "theorem", "Uniform second-order bound",
-         L(O, "S3SOSCNBound S3SOSCNBound_of_ExtPos S3SOSCNBound_of_SOSCert uniform_bound_of_SOSCert "
+         L(O, "S3SOSCNBound_of_SOSCert uniform_bound_of_SOSCert "
                "S3SOSCBound_of_SOSCert bridge_bound_of_SOSCert S3SOSCN_of_SOSCert"),
          r"If $\texttt{SOSCert}\,Y\,\varepsilon_0\,\eta\,\delta$ holds, then $\texttt{S3SOSCN}\,\mu_0$ "
          r"holds, with the explicit constant $m_0=\varepsilon_0-\eta-\delta$ "

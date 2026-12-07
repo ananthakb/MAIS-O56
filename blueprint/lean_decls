@@ -24,6 +24,7 @@ MAIS05.O56.isotypicSubspace_conjBy
 MAIS05.O56.templates_c_of_rep
 MAIS05.O56.templates_c_irr
 MAIS05.O56.elem_c
+MAIS05.O56.centeredLogit_ne_zero_of_gammaBar_pos
 MAIS05.O56.thetaSgn
 MAIS05.O56.signonly_logit
 MAIS05.O56.signonly_centeredLogit
@@ -135,6 +136,7 @@ MAIS05.O56.hasFDerivAt_famD
 MAIS05.O56.isCompact_range_fam
 MAIS05.O56.fam_eq_iff
 MAIS05.O56.fam_injOn_ball
+MAIS05.O56.S3SOSCBound
 MAIS05.O56.S3SOSC
 MAIS05.O56.s3TrapFamily
 MAIS05.O56.not_O56At_of_S3SOSC
@@ -142,7 +144,11 @@ MAIS05.O56.not_O56_of_S3SOSC
 MAIS05.O56.marginD2_add_smul_self
 MAIS05.O56.Qform_add_smul_self
 MAIS05.O56.inner_fderiv_eq_zero_of_norm_const
+MAIS05.O56.S3SOSCNBound
 MAIS05.O56.S3SOSCN
+MAIS05.O56.S3SOSCNBound_mono
+MAIS05.O56.S3SOSCBound_of_S3SOSCNBound
+MAIS05.O56.S3SOSCBound_of_S3SOSCNBound'
 MAIS05.O56.sosc_of_normal
 MAIS05.O56.S3SOSC_of_S3SOSCN
 MAIS05.O56.not_O56_of_S3SOSCN
@@ -191,6 +197,7 @@ MAIS05.O56.extEmb_famD
 MAIS05.O56.famD_eq_famDir
 MAIS05.O56.normal_transport
 MAIS05.O56.ExtPos
+MAIS05.O56.S3SOSCNBound_of_ExtPos
 MAIS05.O56.S3SOSCN_of_ExtPos
 MAIS05.O56.frameMono
 MAIS05.O56.frameCoef
@@ -266,6 +273,10 @@ MAIS05.O56.SOSCert
 MAIS05.O56.two_ninths_le_κ
 MAIS05.O56.μ₀_pos
 MAIS05.O56.μ₀_le_half
+MAIS05.O56.S3SOSCNBound_of_SOSCert
+MAIS05.O56.uniform_bound_of_SOSCert
+MAIS05.O56.S3SOSCBound_of_SOSCert
+MAIS05.O56.bridge_bound_of_SOSCert
 MAIS05.O56.S3SOSCN_of_SOSCert
 MAIS05.O56.SOSCert
 MAIS05.O56.not_O56_of_SOSCert
