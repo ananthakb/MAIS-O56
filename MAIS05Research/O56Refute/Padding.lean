@@ -3,7 +3,7 @@ module
 public import MAIS05Research.O56Refute.Expansion
 
 /-!
-# O56 refutation, part 8: padding by zero neurons (`paper/companion/o56-refutation-proof.tex`, R3)
+# O56 refutation, part 8: padding by zero neurons (`paper/o56.tex` §6.2, Proposition 6.4)
 
 For `n ≤ m`, `padParam hnm : Param G n →ₗᵢ[ℝ] Param G m` extends a width-`n` parameter by zero
 neurons `n, …, m − 1` (neuron `i < n` of the image is neuron `i` of the input). It preserves the
@@ -219,8 +219,8 @@ lemma qmin_le_core_add (hnm : n ≤ m) (θ : Param G m) :
   have h2 := (le_abs_self _).trans (abs_margin_le (padRest n θ) p c)
   linarith
 
-/-- **Padding (R3).** A strict local maximum of `γ̄` modulo a compact set at width `n` gives one
-at every width `m ≥ n`, with the same value. -/
+/-- **Padding (Proposition 6.4 of the paper).** A strict local maximum of `γ̄` modulo a compact set at
+width `n` gives one at every width `m ≥ n`, with the same value. -/
 theorem StrictMaxModulo.pad (hnm : n ≤ m) {M : Set (Param G n)} {γs : ℝ}
     (h : StrictMaxModulo G n M γs) : StrictMaxModulo G m (padParam hnm '' M) γs := by
   obtain ⟨hMc, hMne, hMs, hγs, hγM, V, hVo, hMV, hmax⟩ := h

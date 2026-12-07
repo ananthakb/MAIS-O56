@@ -109,7 +109,7 @@ the problem is degenerate. For `G = S₃` and `m = 1` the centered logits factor
 `s(a,b) w̃(c)` with `s ≥ 0`. This gives `b_sgn ≤ 1/√2` (the correlation of a nonnegative vector
 with a balanced `±1` vector) and `b_std ≤ 1/2`, so `K_{0.9}(θ) = ∅` for *every* `θ`. Then
 `μ_∞ = δ_∅`, and "computing" it needs no dynamics: see `MAIS05.O5cAt_of_forall_keySet_eq_empty`.
-The bound itself is checked by hand and numerically, not in Lean. We therefore read (c) under
+The bound itself is proved in the text and checked numerically, not in Lean. We therefore read (c) under
 the §5 convention ("each statement is asserted for Lebesgue-almost every sufficiently small `ε`"),
 with the answer `p ε` allowed to depend on `ε`: `O5cAtSmallEps`, and `O5c` built from it. The
 fixed-`ε` template `O5cAt` is kept, because it is the literal wording. -/

@@ -6,8 +6,11 @@ public import MAIS05Research.O56Refute.FourierSOS
 /-!
 # O56 refutation, part 13: the certified matrix family and the final finite hypothesis
 
-`paper/companion/o56-refutation-proof.tex` §6.3–6.5 (Prop. F′, Certificate U). This file closes the last
-pen-and-paper gap: the hypothesis of the refutation becomes a **finite arithmetic statement** about
+`paper/o56.tex` §8.5–8.8 (Definition 8.2, the certified matrix family; Proposition 8.3, Fourier degree, called
+Prop. F′ in the Lean docstrings; Lemma 8.4, Sum of squares; Definition 8.5, `SOSCert`, whose evaluation is
+Certified computation 8.6; Theorem 8.7, the uniform second-order bound, called Theorem U). This file
+formalizes the last
+remaining step: the hypothesis of the refutation becomes a **finite arithmetic statement** about
 explicitly defined matrices.
 
 * `Kfam α β : Matrix ExtIdx ExtIdx ℝ` (`210 × 210`) is the matrix of the extended second variation

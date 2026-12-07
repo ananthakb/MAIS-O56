@@ -41,7 +41,7 @@ it did not re-resolve or rebuild Mathlib.
     dependencies (through helper declarations that belong to no node), so they cannot drift from
     the code.
   - **Manual nodes** own no declaration: the certified computation that proves `SOSCert`
-    (`thm:SOSCert-holds`), the main theorem (`thm:main`), and the three older cross-check
+    (`thm:SOSCert-holds`), the main theorem (`thm:main`), and the three independent cross-check
     computations. Their edges are written in `gen.py` (`uses` for the statement, `puses` for the
     proof). They may display Lean names without owning them (`refs`), in which case the statement
     gets `\leanok` but the proof never does.
@@ -66,9 +66,6 @@ it did not re-resolve or rebuild Mathlib.
   ```
   Labels are `def:` (definitions), `lem:`/`prop:`/`thm:`/`cor:` (results, whose `proof` block
   carries `\leanok` once proved in Lean) and `comp:` (computations outside Lean).
-- `blueprint/old/`: the previous hand-written blueprint (`content.tex` with 43 nodes, written when
-  Prop. R, Prop. F′ and the SOS lemma were still pen and paper) and its pipeline
-  (`parse_blueprint.py`, `make_artifact.py`). Superseded; kept for reference only.
 
 ## 3. Build: `scripts/build-blueprint.sh`
 
@@ -114,7 +111,7 @@ stale ones give stale edges and line numbers.
    - **Landing page:** hero text, four figures (results proved in Lean, definitions stated in Lean,
      results resting on the Arb computation, nodes) and one card per chapter (from `CHAPTER_REF`
      and `CHAPTER_INFO`) with its node count and a status tally, in place of plasTeX's title page.
-     Buttons link to the graph, the trust-base chapter, the proof PDF, the audits and the source.
+     Buttons link to the graph, the trust-base chapter, the paper (`paper/o56.pdf`) and the source.
    - **Lean links:** each `\lean{}` name links to `github.com/<repo>/blob/<commit>/<file>#L<line>`
      if it is a project declaration (pinned to the commit the site was built from, `git rev-parse
      HEAD`), and to the Mathlib docs otherwise. If a `.lean` file differs from that commit, the

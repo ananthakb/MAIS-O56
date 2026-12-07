@@ -3,7 +3,7 @@ module
 public import MAIS05Research.Existence
 
 /-!
-# O56 refutation, part 1: margins and the smoothed margin (`paper/companion/o56-refutation-proof.tex` §2–3)
+# O56 refutation, part 1: margins and the smoothed margin (`paper/o56.tex` §2.2–2.3 and §5.2)
 
 For a finite group `G` and `σ = x²`:
 
@@ -12,9 +12,9 @@ For a finite group `G` and `σ = x²`:
 * `O56.expSum θ p = E_p = ∑_{c ≠ ab} e^{−q_{p,c}}` and
   `O56.smoothedLoss θ = ℒ = ∑_p log(1 + E_p)`, which equals `|G|²·CE` (`smoothedLoss_eq`);
 * `O56.qmin θ = min_k q_k(θ)` (nontrivial `G`), `O56.gammaBar θ = qmin θ / ‖θ‖³`;
-* `O56.smoothedMargin θ = S(θ) = −log(e^ℒ − 1) / ‖θ‖³`, with the two-sided comparison
-  `smoothedMargin_le_gammaBar` and `smoothedMargin_ge`;
-* Euler's identity for `ℒ` (`fderiv_smoothedLoss_self`):
+* `O56.smoothedMargin θ = S(θ) = −log(e^ℒ − 1) / ‖θ‖³` (the smoothed margin `γ̃` of the paper), with the
+  two-sided comparison `smoothedMargin_le_gammaBar` and `smoothedMargin_ge` (Lemma 5.1 of the paper);
+* Euler's identity for `ℒ` (`fderiv_smoothedLoss_self`; Lemma 5.2 of the paper):
   `Dℒ(θ)θ = −3 ∑_p (∑_c q e^{−q}) / (1 + E_p)`.
 -/
 

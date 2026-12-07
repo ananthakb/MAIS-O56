@@ -7,20 +7,24 @@ public import MAIS05Research.O56Refute.Family
 # O56 refutation, part 10: the final theorem
 
 `fam` (`Family.lean`) is the explicit 7-parameter family of 10-neuron std-only networks of the paper
-(Prop. F). This file packages it as a `TrapFamily S3 10 7 sgnClass`, given the second-order
-sufficient condition `S3SOSC C` along the family.
+`paper/o56.tex` (Prop. F, i.e. Proposition 4.1 there). This file packages it as a
+`TrapFamily S3 10 7 sgnClass`, given the second-order sufficient condition `S3SOSC C` along the family.
 
 The **only hypothesis** of `not_O56_of_S3SOSC` is `S3SOSC C` for some `C ∈ (0, 1/2]`:
 `hᵀ K_C(p) h ≥ m₀‖h‖² − B⟪Φ(p), h⟫²` for every `p ∈ ℝ⁷` and every `h ⟂ range DΦ(p)`, where `Qform`
-is the second variation `hᵀ K_C h` of the paper. It is discharged by **Theorem U** together with
-Prop. R (`S3SOSCN_of_ExtPos`, Lean) along the whole family; `Certificate.lean` derives it from the finite
-statement `SOSCert`, checked by `certificates/theorem-U/certify_lean_hyp.py` at `C = μ₀ = 5^{1/3}/9 ≈ 0.19`
-(i.e. `c = 2`), giving `m₀ ≥ 0.2304999999948583` on `N_p = span(Φ p, DΦ(p))^⟂`. Theorem A, which is
-certified at `C = 1/100`, is not needed for this hypothesis.
+is the second variation `hᵀ K_C h` of the paper. It is discharged by **Theorem U** (Theorem 8.7 of the
+paper) together with Prop. R (Proposition 8.1; `S3SOSCN_of_ExtPos`, Lean) along the whole family;
+`Certificate.lean` derives it from the finite statement `SOSCert`, checked by
+`certificates/theorem-U/certify_lean_hyp.py` at `C = μ₀ = 5^{1/3}/9 ≈ 0.19` (i.e. `c = 2`), giving
+`m₀ ≥ 0.2304999999948583` on `N_p = span(Φ p, DΦ(p))^⟂`. Theorem A (the local certificate at one point,
+Certified computation 8.10 and Theorem 8.11 of the paper), which is certified at `C = 1/100`, is not
+needed for this hypothesis.
 
 The form `− B⟪Φ p, h⟫²` absorbs the radial direction, since `K_C Φ(p) = −2 Φ(p)`; one can take
 `B = (m₀ + 2)/R²`. Everything else (Prop. F, Lemma K, `b_sgn = 0`, Lemma 1, Morse–Bott, padding,
-the margin barrier, Theorem T and the reduction to the selection law) is proved here.
+the margin barrier, Theorem T and the reduction to the selection law; in the paper Proposition 4.1,
+Lemma 7.1 and Corollary 7.2, Lemma 7.7, Proposition 6.4, Proposition 6.2, Theorem 5.6 and Corollary 5.7)
+is proved here.
 -/
 
 @[expose] public noncomputable section

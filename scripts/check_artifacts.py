@@ -1,4 +1,4 @@
-"""Fail (exit 1) if any file that the READMEs or papers advertise as part of this repository is missing.
+"""Fail (exit 1) if any file that the READMEs or the paper advertise as part of this repository is missing.
 Run from the repository root: python3 -I scripts/check_artifacts.py"""
 import os, sys
 
@@ -7,8 +7,7 @@ REQUIRED = """
 README.md LICENSE LICENSE-CC-BY-4.0 lakefile.toml lake-manifest.json lean-toolchain
 MAIS05/Agenda.lean MAIS05/Defs.lean MAIS05Research/O56Refute/Certificate.lean MAIS05Research/O56Refute/ExtModel.lean
 MAIS05Research/O56Refute/Bridge.lean MAIS05Research/Existence.lean
-paper/o56-expository.tex paper/o56-expository.pdf
-paper/companion/o56-refutation-proof.tex paper/companion/o56-refutation-proof.pdf
+paper/o56.tex paper/o56.pdf
 certificates/README.md certificates/requirements.txt certificates/certkit/certkit.py certificates/certkit/test_certkit.py
 certificates/theorem-A/certify_std.py certificates/theorem-A/margin.py certificates/theorem-A/out_certify_std.txt
 certificates/theorem-U/README.md certificates/theorem-U/LEAN_HYP.md certificates/theorem-U/certify_lean_hyp.py

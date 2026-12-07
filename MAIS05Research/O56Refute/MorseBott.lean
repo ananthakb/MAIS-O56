@@ -5,7 +5,8 @@ public import MAIS05Research.O56Refute.Expansion
 /-!
 # O56 refutation, part 8: from the second-order condition to a strict local maximum
 
-* `morseBott_sphere` (**Lemma 4U, abstract and one-sided**): let `Φ` parametrize a compact family on
+* `morseBott_sphere` (**Lemma 4U, abstract and one-sided**; Lemma 7.7 of `paper/o56.tex`, Nearest-point
+  Morse–Bott): let `Φ` parametrize a compact family on
   the sphere of radius `R`, and let `F` satisfy a uniform expansion
   `F(Φ p + h) ≤ F₀ + 2⟪Φ p, h⟫ + ‖h‖² − Q_p(h)/2 + C_r ‖h‖³` with `Q_p(h) ≥ m₀‖h‖² − B⟪Φ p, h⟫²` for
   `h ⟂ range DΦ(p)`. Then `F < F₀` at every point of the sphere near the family but off it. The
@@ -14,7 +15,7 @@ public import MAIS05Research.O56Refute.Expansion
 * `FC`, `Qform`: the variance-penalized Lagrangian `F_C` of the paper and its second variation;
   `FC_expansion`: the uniform cubic-remainder expansion of `F_C` at a KKT point with all active
   margins equal to `1`, from the exact cubic expansion of the margins (`Expansion.lean`).
-* `qmin_le_FC` (**Lemma 1 for margins**): on `V_C`, `μ₀|A| q_min ≤ F_C`.
+* `qmin_le_FC` (**Lemma 1 for margins**; Corollary 7.2 of the paper): on `V_C`, `μ₀|A| q_min ≤ F_C`.
 * `strictMaxModulo_of_secondOrder` (**assembly**): a compact family of KKT points with active margins
   `1`, slack `≥ C` elsewhere, and the second-order condition gives `StrictMaxModulo`.
 -/

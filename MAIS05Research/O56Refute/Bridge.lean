@@ -5,10 +5,11 @@ public import MAIS05Research.O56Refute.Final
 /-!
 # O56 refutation, part 11: the bridge to the certified statement, and fixed thresholds
 
-The numerical certificates (Theorem U with Prop. R) certify the second-order condition **on the
-normal space** `N_p = span(Φ p, DΦ(p))^⟂`:  `hᵀ K_C(p) h ≥ m₀ ‖h‖²` for `h ∈ N_p`. This file proves,
+The numerical certificates (Theorem U with Prop. R: Theorem 8.7 with Proposition 8.1 of `paper/o56.tex`)
+certify the second-order condition **on the normal space** `N_p = span(Φ p, DΦ(p))^⟂`:
+`hᵀ K_C(p) h ≥ m₀ ‖h‖²` for `h ∈ N_p`. This file proves,
 in Lean, that this implies the form used by `TrapFamily.sosc` (positivity up to the radial direction
-on `range DΦ(p)^⟂`), with `B = (m₀ + 2)/R²`. The proof uses three facts:
+on `range DΦ(p)^⟂`), with `B = (m₀ + 2)/R²` (Corollary 8.8 of the paper). The proof uses three facts:
 
 * **Euler identities for the cubic margins.** `D₁(θ, θ) = 3 q(θ)` and
   `D₂(θ, h + tθ) = D₂(θ, h) + 2t D₁(θ, h) + 3t² q(θ)` (`marginD1_self`, `marginD2_add_smul_self`).

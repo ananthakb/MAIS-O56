@@ -31,71 +31,120 @@ import sys
 
 # ---------------------------------------------------------------- configuration
 REPO = "ananthakb/MAIS-O56"
-BRANCH = "main"  # used only if `git rev-parse HEAD` fails; links are pinned to the commit
+BRANCH = "main"  # the paper link, and the fallback if `git rev-parse HEAD` fails; other links are pinned
 TITLE = "Conjecture 5.6 (O56) is false"
 SUBTITLE = ("MAIS-A5 Conjecture 5.6: a computer-assisted refutation, formalized in Lean 4 "
             "up to one certified finite computation")
 HERO = ("Conjecture 5.6 of the MAIS-A5 agenda says that training a quadratic network on S₃ selects "
-        "both nontrivial classes {sgn, std} with probability tending to 1. It is false: an open set "
-        "of initializations never learns sgn. Lean proves ¬O56 from SOSCert, a finite statement "
-        "about the 169 samples of an explicit 210 × 210 matrix family; one fail-closed Arb "
-        "computation establishes SOSCert. Every node is linked to the Lean declarations that state "
-        "it, and edges are computed from the Lean code.")
-AUDIT = "notes/audits-2026-12-06"  # the audits (a directory), linked from the landing page
-PROOF = "proof/o56-refutation-proof.pdf"  # the proof document, linked from the landing page
+        "both nontrivial classes {sgn, std} with probability tending to 1, first as t → ∞ and then as "
+        "λ → 0. It is false: for every threshold ε, an open set of initializations keeps the sign "
+        "weight below ε at all times, for every small weight decay. Lean proves ¬O56 from SOSCert, a "
+        "finite statement about the 169 samples of an explicit 210 × 210 matrix family, and one "
+        "fail-closed Arb computation establishes SOSCert. The last chapter formalizes the paper's "
+        "results beyond S₃, which the refutation does not use. Every node with a Lean counterpart links to "
+        "its declarations, and its edges are computed from the Lean code.")
+PROOF = "paper/o56.pdf"  # the paper, linked from the landing page (on BRANCH, not pinned to REF)
 CHAPTER_REF = [  # the eyebrow of each chapter card
     "Overview",
-    "MAIS05/Defs.lean, Agenda.lean",
-    "Proof §3–§4",
-    "Proof §5–§6",
-    "Proof §5",
-    "Proof §6.6",
-    "Proof §6.2–6.3",
-    "Proof §6.4",
-    "Proof §6.3–6.5",
-    "Proof §7",
+    "Paper §2–§3",
+    "Paper §5",
+    "Paper §6–§7",
+    "Paper §4",
+    "Paper §8.8–8.9",
+    "Paper §8.4–8.5",
+    "Paper §8.5–8.6",
+    "Paper §8.5–8.8",
+    "Paper §8.10–8.11",
+    "Paper §9, App. F",
 ]
 CHAPTER_INFO = [
-    "The claim, the one-line argument, what Lean checks, what Arb checks, the axioms and the "
-    "audits.",
-    "Parameters, logits, class weights, key sets, the selection law, and Conjecture 5.6 as the Lean "
-    "proposition O56.",
-    "The smoothed margin is monotone along rays (L2); a margin barrier captures an open set of "
-    "initializations uniformly in λ (Theorem T) and refutes O56At.",
-    "Finsler, Lemma 1, the exact cubic expansion, the one-sided Morse–Bott lemma and padding: a "
-    "trap family refutes O56 at every larger width.",
-    "The seven-parameter family Φ: ℝ⁷ → Θ₁₀ for S₃ (Prop. F, Lemma K, b_sgn = 0), and the "
-    "second-order condition S3SOSC.",
-    "K_C Φ = −2Φ, so positivity on the normal spaces (S3SOSCN) suffices.",
-    "The extended pair model, pair rotations, frame maps and Prop. R: S3SOSCN on 𝕋⁷ follows from "
-    "ExtPos on a fixed normal space, for all frame angles.",
+    "The claim, the argument in one line, what Lean checks, what the one Arb computation checks, "
+    "and the audits.",
+    "The quadratic network, class weights, key sets, the selection law, and Conjecture 5.6 as the "
+    "Lean proposition O56.",
+    "For every finite group, the smoothed margin is nondecreasing along rays, and a margin barrier "
+    "traps an open set of initializations uniformly in λ (Capture).",
+    "Barriers from strict local maxima, padding, the variance penalty and the nearest-point "
+    "Morse–Bott lemma: a trap family refutes O56 at every larger width.",
+    "A seven-parameter family Φ: ℝ⁷ → Θ₁₀ of S₃ networks with exact logits, no sign content and one "
+    "KKT multiplier, and the second-order condition S3SOSC.",
+    "The radial direction is an eigenvector of K_C with eigenvalue −2, so positivity on the normal "
+    "spaces (S3SOSCN) suffices.",
+    "Pair rotations and frame maps give the two-angle reduction: S3SOSCN on 𝕋⁷ follows from ExtPos, "
+    "a bound on one fixed normal space at all frame angles.",
     "Exact sampling of trigonometric polynomials by the 13 × 13 DFT, and the sum-of-Hermitian-"
     "squares bound.",
-    "The explicit matrix family Kfam, Prop. F′, the finite hypothesis SOSCert, and the one "
-    "certified computation that establishes it; older cross-checks.",
-    "SOSCert ⟹ ¬O56 in Lean, and the main theorem: Lean plus the certified computation.",
+    "The explicit matrix family Kfam, its Fourier degree, the finite certificate SOSCert and the "
+    "one computation that establishes it, with three independent cross-checks.",
+    "In Lean, SOSCert implies ¬O56; with the certified computation, Conjecture 5.6 is false "
+    "(Pentagon trap). The local trap at the base point also follows from SOSCert.",
+    "Single-irrep configurations for every group, the Hessian spectrum, nuclear decompositions, "
+    "the conditional trap (its hypothesis holds for S₃), aliasing, and no aliasing for Dₙ, n ≥ 7.",
 ]
 NODE_NAMES = {  # label -> graph label, overriding the title from content.tex
-    "thm:SO": "Second-order condition ⟹ strict maximum",
-    "lem:bridge": "Bridge: S3SOSCN ⟹ S3SOSC",
-    "thm:final-SOSCN": "S3SOSCN ⟹ ¬O56",
-    "thm:S3SOSC": "S3SOSC ⟹ ¬O56",
-    "thm:S3SOSCN-of-SOSCert": "SOSCert ⟹ S3SOSCN",
-    "thm:extPos-of-sos": "SOS data ⟹ ExtPos",
-    "thm:not-O56-of-SOSCert": "SOSCert ⟹ ¬O56 (Lean)",
-    "thm:SOSCert-holds": "SOSCert holds (Arb computation)",
-    "thm:main": "Conjecture 5.6 is false",
-    "comp:ut-sos": "Certificate U, paper form (cross-check)",
-    "comp:ut-gersh": "Certificate U, Gershgorin (cross-check)",
-    "comp:A": "Certificate A at p = 0 (cross-check)",
-    "def:fam": "The family Φ, κ, ρ, active set",
-    "lem:conv": "Convention check ι(Φ(p)) = M̂ L x₀",
-    "thm:R": "Prop. R: the reduction 𝕋⁷ → 𝕋²",
-    "lem:radial": "K_C Φ = −2Φ: the radial direction",
-    "lem:mu0": "0 < μ₀ ≤ 1/2",
-    "thm:Fprime": "Prop. F′: exact Fourier structure",
-    "lem:FCexp": "Expansion of F_C, cubic remainder",
+    "thm:SO": "Strict maximum from second order",
+    "lem:bridge": "Bridge: S3SOSCN to S3SOSC",
+    "thm:final-SOSCN": "S3SOSCN refutes O56",
+    "thm:S3SOSC": "S3SOSC refutes O56",
+    "thm:S3SOSCN-of-SOSCert": "Uniform second-order bound",
+    "thm:extPos-of-sos": "From SOS data to ExtPos",
+    "thm:not-O56-of-SOSCert": "Pentagon trap from SOSCert (Lean)",
+    "thm:SOSCert-holds": "Finite certificate (Arb computation)",
+    "thm:main": "Pentagon trap: Conjecture 5.6 is false",
+    "comp:ut-sos": "SOS certificate, paper form (cross-check)",
+    "comp:ut-gersh": "Vertex-grid certificate (cross-check)",
+    "comp:A": "Local certificate at p = 0 (cross-check)",
+    "def:fam": "The pentagon network Φ",
+    "def:O56": "Conjecture 5.6 in Lean",
+    "def:s3trap": "Pentagon trap family",
+    "prop:F": "Pentagon family: exact logits (Prop. F)",
+    "lem:K": "One KKT multiplier (Lemma K)",
+    "thm:T": "Capture: Theorem T",
+    "def:NE": "Base point and fixed normal space",
+    "prop:sgn": "Pentagon family: no sign content",
+    "lem:famreg": "Pentagon family: smooth, compact",
+    "lem:conv": "Pentagon family in the extended model",
+    "thm:R": "Two-angle reduction 𝕋⁷ → 𝕋² (Prop. R)",
+    "lem:radial": "Radial direction: K_C Φ = −2Φ",
+    "lem:mu0": "Bounds on μ₀",
+    "thm:Fprime": "Fourier degree (Prop. F′)",
+    "lem:FCexp": "Second variation of F_C",
+    "ex:onecon": "One-constraint sanity check",
+    "lem:elem-c": "Centring keeps template correlations",
+    "ex:signonly": "Sign-only network cannot classify",
+    "ex:singlemargin": "Equality for a single margin",
+    "def:det": "Deterministic selection, any G",
+    "cor:law-general": "No deterministic selection, any G",
+    "def:HJG": "The forms H, J and Γ",
+    "def:sphereHess": "Riemannian Hessian on a sphere",
+    "lem:secondvar": "Second variation: value, gradient, Hessian",
+    "lem:4U": "Compact Morse–Bott (extrinsic)",
+    "def:trapset": "Trap set (set form)",
+    "lem:MBset": "Nearest point for compact sets",
+    "thm:trapset": "Trap-family theorem, any G",
+    "lem:fam-fibres": "Φ is two-to-one on 𝕋⁷",
+    "thm:localtrap": "Local trap from SOSCert",
+    "def:orthrep": "Schur orthogonality",
+    "lem:split-particular": "Splitting: trivial, real-type parts",
+    "ex:nuS3": "The splitting for S₃",
+    "cor:2I": "H = 2I off ρ",
+    "def:config": "The configuration θ(F)",
+    "thm:config": "Single-irrep configurations (1)–(5)",
+    "thm:config6": "Symmetry orbit (item 6)",
+    "ex:S3config": "The S₃ instance",
+    "lem:torus": "Torus orbit; rank DΦ(p) = 7",
+    "def:soschyp": "Second-order hypothesis (set form)",
+    "thm:condtrap-S3": "The hypothesis holds for S₃",
+    "prop:orbit-fails": "Orbit form fails for S₃",
+    "prop:alias": "Aliasing, any G",
+    "prop:alias-S3": "Aliasing for S₃",
+    "prop:nogo": "No-go for invariant penalties",
+    "prop:Dn": "No aliasing for Dₙ, n ≥ 7",
 }
+# Chapters beyond the ten colour slots of the theme: (light hue, light label ink, dark hue, dark label
+# ink). Chapter 10 (Beyond S₃) is a neutral grey, distinct from the ink of chapters 0 and 9 and from
+# the eight categorical hues.
+EXTRA_CHAPTER_COLOURS = {10: ("#8a8a85", "#0b0b0b", "#9a9a95", "#0b0b0b")}
 MATHJAX = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
 FONTS = ("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700"
          "&family=JetBrains+Mono:wght@400;500&display=swap")
@@ -254,7 +303,22 @@ def fix_head(page, title=None):
     if title:
         page = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page, count=1, flags=re.S)
     page = re.sub(r'(<h1 id="doc_title">(?:<a [^>]*>)?)[^<]*', lambda m: m.group(1) + html.escape(TITLE), page, count=1)
-    return page
+    return header_bar(page)
+
+
+def header_bar(page):
+    """The page header: every page shows the title (truncated on phones) and, on wide screens, quick links."""
+    m = re.search(r"<body>\s*<header>(.*?)</header>", page, flags=re.S)
+    if not m:
+        return page
+    inner = m.group(1)
+    if 'id="doc_title"' not in inner:
+        inner = inner.rstrip() + f'\n<h1 id="doc_title"><a href="index.html">{html.escape(TITLE)}</a></h1>\n'
+    links = ('<nav class="bt-header-links" aria-label="Site">'
+             '<a href="dep_graph_document.html">Graph</a>'
+             f'<a href="https://github.com/{REPO}/blob/{BRANCH}/{PROOF}" target="_blank" rel="noopener">Paper</a>'
+             f'<a href="https://github.com/{REPO}" target="_blank" rel="noopener">GitHub</a></nav>\n')
+    return page[:m.start(1)] + inner + links + page[m.end(1):]
 
 
 # ---------------------------------------------------------------- chapter pages: status
@@ -300,6 +364,27 @@ def add_status(page, nodes):
     return "".join(out)
 
 
+def extra_chapter_css():
+    """Theme rules for the chapters listed in EXTRA_CHAPTER_COLOURS, in the pattern of the theme."""
+    out = []
+    for i, (light, kl, dark, kd) in sorted(EXTRA_CHAPTER_COLOURS.items()):
+        out.append(f":root {{ --bt-c{i}: {light}; --bt-k{i}: {kl}; }}")
+        out.append(f'@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) '
+                   f"{{ --bt-c{i}: {dark}; --bt-k{i}: {kd}; }} }}")
+        out.append(f':root[data-theme="dark"] {{ --bt-c{i}: {dark}; --bt-k{i}: {kd}; }}')
+        shapes = lambda st: ", ".join(f".bt-graph-box svg .node.ch{i}.{st} {el}"
+                                      for el in ("polygon", "ellipse", "path"))
+        out.append(f"{shapes('proved')} {{ fill: var(--bt-c{i}); stroke: var(--bt-c{i}); }}")
+        out.append(f".bt-graph-box svg .node.ch{i}.proved text {{ fill: var(--bt-k{i}); }}")
+        out.append(f"{shapes('stated')} {{ fill: color-mix(in srgb, var(--bt-c{i}) 20%, var(--bt-bg)); "
+                   f"stroke: var(--bt-c{i}); }}")
+        out.append(f"{shapes('informal')} {{ fill: var(--bt-bg); stroke: var(--bt-c{i}); "
+                   f"stroke-dasharray: 4 3; }}")
+        out.append(f".bt-sw.c{i} {{ background: var(--bt-c{i}); border-color: var(--bt-c{i}); }}")
+        out.append(f".bt-card.c{i} {{ border-top-color: var(--bt-c{i}); }}")
+    return "\n".join(out) + "\n" if out else ""
+
+
 # ---------------------------------------------------------------- landing page
 def landing(page, chapters, nodes):
     order = {"proved": 0, "stated": 1, "informal": 2}
@@ -332,8 +417,7 @@ def landing(page, chapters, nodes):
   <div class="bt-actions">
     <a class="bt-button primary" href="dep_graph_document.html">Dependency graph</a>
     <a class="bt-button" href="sect0001.html">Trust base</a>
-    <a class="bt-button" href="https://github.com/{REPO}/blob/{REF}/{PROOF}" target="_blank" rel="noopener">Proof (PDF)</a>
-    <a class="bt-button" href="https://github.com/{REPO}/tree/{REF}/{AUDIT}" target="_blank" rel="noopener">Audits</a>
+    <a class="bt-button" href="https://github.com/{REPO}/blob/{BRANCH}/{PROOF}" target="_blank" rel="noopener">Paper (PDF)</a>
     <a class="bt-button" href="https://github.com/{REPO}/tree/{REF}" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   </div>
@@ -499,7 +583,21 @@ GRAPH_JS = r"""
   });
   document.getElementById("bt-panel-close").onclick = clear;
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") clear(); });
+  // Phones: legend folded, graph at a readable zoom, scrolled to the main theorem.
+  if (window.matchMedia("(max-width: 700px)").matches) {
+    document.getElementById("bt-legend-box").open = false;
+    zoom = 0.75;
+  }
   size();
+  if (zoom !== null) {
+    var mainId = Object.keys(META).filter(function (k) { return META[k].label === "thm:main"; })[0];
+    var main = mainId && document.getElementById(mainId);
+    if (main) {
+      var r = main.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += r.left - b.left - (box.clientWidth - r.width) / 2;
+      box.scrollTop += r.top - b.top - (box.clientHeight - r.height) / 2;
+    }
+  }
 })();
 </script>
 """
@@ -523,8 +621,10 @@ def graph_page(page, chapters, nodes):
       <button type="button" id="bt-zoom-fit" aria-label="Fit to width"><span id="bt-zoom-level">Fit</span></button>
       <button type="button" id="bt-zoom-in" aria-label="Zoom in">+</button>
     </div>
+    <details class="bt-legend-box" id="bt-legend-box" open><summary>Legend</summary>
     <ul class="bt-legend" aria-label="Status">{legend_status}</ul>
     <ul class="bt-legend" aria-label="Chapter">{legend_ch}</ul>
+    </details>
   </div>
   <div class="bt-graph-box" id="bt-graph-box">
 {svg}
@@ -532,8 +632,8 @@ def graph_page(page, chapters, nodes):
   <p class="bt-graph-note">Boxes are definitions, ellipses are results, hexagons are computations
   outside Lean; a double border marks a result whose proof is outside Lean. Arrows point from a
   node to the nodes that use it (dashed: used by the statement, solid: used only by the proof). The
-  colour of a node is its chapter; its fill shows the status: solid with ✓ = proved in Lean, light
-  tint = stated in Lean, dashed outline = not in Lean. Select a node, or focus it with Tab and press Enter, to see
+  colour of a node is its chapter, and its fill shows the status: a solid fill with ✓ for proved in
+  Lean, a light tint for stated in Lean, and a dashed outline for not in Lean. Select a node, or focus it with Tab and press Enter, to see
   its statement and highlight everything it depends on and everything that depends on it; Esc clears.</p>
 </div>
 <aside class="bt-panel" id="bt-panel" hidden aria-live="polite">
@@ -559,6 +659,8 @@ def main():
     chapters, nodes = parse_content()
     locs = load_locations()
     shutil.copy(THEME, os.path.join(WEB, "styles", "bt-theme.css"))
+    with open(os.path.join(WEB, "styles", "bt-theme.css"), "a", encoding="utf-8") as css:
+        css.write(extra_chapter_css())
     pages = sorted(f for f in os.listdir(WEB) if f.endswith(".html"))
     for f in pages:
         path = os.path.join(WEB, f)

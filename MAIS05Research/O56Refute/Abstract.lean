@@ -5,7 +5,7 @@ public import MAIS05Research.O56Refute.Refute
 /-!
 # O56 refutation, part 6: the abstract layer of the margin barrier
 
-The proof (`paper/companion/o56-refutation-proof.tex`, §5–§7) obtains the margin barrier (W_ε) from a
+The proof (`paper/o56.tex`, §6–§8) obtains the margin barrier (W_ε) (Definition 5.5 of the paper) from a
 second-order analysis around a compact family `𝓜` of maximizers. This file proves the **abstract,
 problem-independent** parts of that argument, so that what remains outside Lean is a single
 concrete statement about `S₃`.
@@ -13,11 +13,14 @@ concrete statement about `S₃`.
 * `finsler_uniform` (**Finsler's lemma, uniform version**): if `Q_G ≥ 0` and `Q_H > 0` wherever
   `Q_G = 0` on the unit sphere, uniformly over a compact parameter space, then
   `Q_H + c Q_G ≥ a > 0` on the unit sphere for one `c ≥ 0` and one `a > 0`. This is why only the
-  *qualitative* second-order condition along the family is needed (§3 of the simplification note).
-* `variance_penalty_bound` (**Lemma 1**, the variance-penalty dual bound, finite form): if
+  *qualitative* second-order condition along the family is needed (§7.3 of the paper, Lemma 7.3 and
+  Corollary 7.5).
+* `variance_penalty_bound` (**Lemma 1**, the variance-penalty dual bound, finite form; Lemma 7.1 of the
+  paper): if
   `m ≤ q_k ≤ m + C` and `q̄` is the `μ`-weighted mean, then
   `(Σμ) m ≤ Σ μ q − (1/C) Σ μ (q − q̄)²`.
-* `marginBarrier_of_strictMaxModulo` (**barrier from a strict local maximum modulo a compact set**):
+* `marginBarrier_of_strictMaxModulo` (**barrier from a strict local maximum modulo a compact set**;
+  Proposition 6.2 of the paper):
   if `γ̄ ≡ γ* > 0` on a compact `𝓜` in the unit sphere, `γ̄ < γ*` on `(V ∩ S) ∖ 𝓜` for an open
   `V ⊇ 𝓜`, and `b_T < ε` on `𝓜` (with nonzero centred logits there), then (W_ε) holds.
 * `not_O56At_of_strictMaxModulo`, `not_O56At_of_sgnStrictMaxModulo`: hence, if such an `𝓜` exists at
@@ -25,7 +28,8 @@ concrete statement about `S₃`.
 
 So the hypothesis of the Lean refutation becomes: *there is a compact set of unit-norm parameters,
 on which the sign weight vanishes, that is a strict local maximum of the normalized margin modulo
-itself*. That is Theorem A + (UT) + padding of the paper.
+itself*. In the paper this is Theorem 7.11(a) for the pentagon family (Proposition 4.1, with the second-order
+condition (T5) from Theorem 8.7 and Corollary 8.8), followed by padding (Proposition 6.4).
 -/
 
 @[expose] public noncomputable section

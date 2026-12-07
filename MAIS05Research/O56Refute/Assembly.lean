@@ -8,13 +8,14 @@ public import MAIS05Research.O56Refute.Padding
 
 `not_O56At_of_trapFamily`: a compact family of KKT points at width `n` satisfying the second-order
 condition, on which the sign weight vanishes, refutes `O56At m τ` at every width `m ≥ n` and every
-`τ`. This combines Morse–Bott (`strictMaxModulo_of_secondOrder`), padding (`StrictMaxModulo.pad`)
-and the barrier (`not_O56At_of_StrictMaxModulo`).
+`τ` (the trap-family theorem, Theorem 7.11 of `paper/o56.tex`). This combines Morse–Bott
+(`strictMaxModulo_of_secondOrder`), padding (`StrictMaxModulo.pad`) and the barrier
+(`not_O56At_of_StrictMaxModulo`).
 
 The hypotheses are bundled in `TrapFamily`. All of them except `sosc` are exact algebraic facts
 about the concrete family of the paper (formalized in `Family.lean`). `sosc` is the second-order
-sufficient condition along the family, which the paper certifies by interval arithmetic
-(Theorem A and Theorem U).
+sufficient condition along the family, which the paper derives from the finite certificate checked by
+interval arithmetic (Theorem 8.7, called Theorem U in the Lean docstrings, and Corollary 8.8).
 -/
 
 @[expose] public noncomputable section

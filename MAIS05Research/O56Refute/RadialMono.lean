@@ -5,7 +5,8 @@ public import MAIS05Research.O56Refute.SmoothedMargin
 /-!
 # O56 refutation, part 2: radial monotonicity of the smoothed margin (Lemma L2)
 
-`paper/companion/o56-refutation-proof.tex` §3 (Lemma L2). The main result is `O56.radial_mono`:
+`paper/o56.tex` §5.2, Lemma 5.3 (Radial monotonicity; called Lemma L2 in the Lean docstrings). The main
+result is `O56.radial_mono`:
 `e^{ℒ(θ)} · (−Dℒ(θ)θ) ≥ −3 Z log Z` with `Z = e^ℒ − 1`, i.e. `r ∂_r S ≥ 0`.
 
 Instead of expanding `Z = ∑_J x_J` over partial choice functions, we use the equivalent closure
@@ -14,7 +15,8 @@ logarithmic radial derivative `t ∂_t v` in `t = r³`) contain `(e^{−q}, −q
 under sums and under products with the Leibniz rule. `Z = ∏_p (1 + E_p) − 1` is built from these
 operations (`good_prod_sub_one`).
 
-`O56.phase1_inner_nonneg` is the algebraic heart of Phase 1 of Theorem T: along
+`O56.phase1_inner_nonneg` is the algebraic heart of Phase 1 of Theorem T (the capture theorem, Theorem 5.6
+of the paper; the phases are in its proof, Appendix A.1): along
 `θ' = −g − 2λθ`, if `r' ≥ 0` and L2 holds, then `dS/dt ≥ 0` (Cauchy–Schwarz).
 -/
 

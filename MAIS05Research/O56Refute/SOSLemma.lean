@@ -5,8 +5,8 @@ public import MAIS05Research.O56Refute.Expansion
 /-!
 # O56 refutation: the sum-of-squares bound for bidegree-(1,1) matrix trigonometric polynomials
 
-This file formalizes the generic part of the paper's Lemma "SOS bound" (`lem:sos`, §6.4 of
-`paper/companion/o56-refutation-proof.tex`). Fix finite index types `ι` (the dimension) and `ρ` (the rows of
+This file formalizes the generic part of the paper's Lemma "Sum of squares" (`lem:sos`, Lemma 8.4 in §8.6
+of `paper/o56.tex`). Fix finite index types `ι` (the dimension) and `ρ` (the rows of
 the factor), coefficients `K̂ : ℤ × ℤ → Matrix ι ι ℂ` (used on `e ∈ {-1,0,1}²`), factor blocks
 `Y : Fin 2 × Fin 2 → Matrix ρ ι ℂ` (one per monomial `q ∈ {0,1}²`) and `ε₀ ∈ ℝ`. Put
 

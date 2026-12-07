@@ -3,7 +3,9 @@
 The primary certificate is certify_ut_sos.py (sum-of-squares identity, bound 0.2304...); this script is kept for
 cross-checking.  Both share step (1) through ucoeffs.py.
 
-Mathematics (paper/companion/o56-refutation-proof.tex, Theorem U):
+Mathematics (paper/o56.tex, Appendix B.6, "A vertex-grid certificate"): a weaker constant (0.1355...) for the bound
+of Theorem 8.7 ("Uniform second-order bound", thm:U, Section 8.8; called Theorem U in this folder), through the
+extended pair model and the two-angle reduction of Section 8.4 (Proposition 8.1, prop:R; called Prop. R below):
   K_ext(alpha, beta) := H~ + c G~(alpha, beta) on N~ = span(x0, T0)^perp in E = R^210, with
     H~ = 2I - Hess F^(x0),  G~(a,b) = L(a,b)^T J_ext(a,b)^T J_ext(a,b) L(a,b)  (centred active margins, frame-pulled back).
   If lambda_min(K_ext(a,b)|N~) >= m > 0 for all (a,b), then for every p in T^7 the true K_C(p) = H + (2/C) G

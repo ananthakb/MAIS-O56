@@ -5,7 +5,9 @@ public import MAIS05Research.O56Refute.Expansion
 /-!
 # O56 refutation, part 8: the concrete trap family `𝓜 = Φ(ℝ⁷)` (Prop. F and Lemma K)
 
-`paper/companion/o56-refutation-proof.tex` §5. For `p = (α, β, t₀, …, t₄) ∈ ℝ⁷` the width-10 parameter
+`paper/o56.tex` §4.2, Proposition 4.1 (Pentagon family). "Prop. F" and "Lemma K" in the Lean docstrings
+are Proposition 4.1 of the paper; Lemma K is its part (d), the KKT identity with a uniform multiplier.
+For `p = (α, β, t₀, …, t₄) ∈ ℝ⁷` the width-10 parameter
 `Φ(p) = fam p` has, for the pair `(j, s)` (neuron `i`, `j = i / 2`, `s = i % 2`),
 `u(a) = κ p_jᵀρ(a)q`, `v(b) = κ qᵀρ(b)r_j`, `w(c) = κ p_jᵀρ(c)r_j`, with `κ = 5^{-1/3}`,
 `p_j = e(α + jπ/5)`, `r_j = e(β + 3jπ/5)`, `q = e(t_j + sπ/2)`, `e(x) = (cos x, sin x)`, and `ρ` the
@@ -277,6 +279,28 @@ def pvec (α : ℝ) (j : Fin 5) : Fin 2 → ℝ := ev (α + (j : ℕ) * π / 5)
 
 /-- `r_j = e(β + 3jπ/5)`. -/
 def rvec (β : ℝ) (j : Fin 5) : Fin 2 → ℝ := ev (β + 3 * (j : ℕ) * π / 5)
+
+/-- Shifting the angle by `n π` multiplies `e(x)` by `(-1)^n`. -/
+lemma ev_add_nat_mul_pi (x : ℝ) (n : ℕ) : ev (x + n * π) = (-1 : ℝ) ^ n • ev x := by
+  ext i; fin_cases i <;> simp [ev, cos_add_nat_mul_pi, sin_add_nat_mul_pi]
+
+/-- **Pentagon and pentagram.** With `w_k = e(2πk/5)` (a regular pentagon), the frame matrix
+`M_j = p_j r_jᵀ` equals `e(α + 2π·3j/5) e(β + 2π·4j/5)ᵀ`: after reversing the signs of `p_j` and `r_j`
+for odd `j` (which does not change `M_j`), the vectors `r_j` run once around a regular pentagon and the
+`p_j` run around the same pentagon three steps at a time, i.e. along a pentagram. -/
+theorem pvec_rvec_pentagon (α β : ℝ) (j : Fin 5) :
+    Matrix.vecMulVec (pvec α j) (rvec β j) =
+      Matrix.vecMulVec (ev (α + 2 * π * (3 * (j : ℕ)) / 5)) (ev (β + 2 * π * (4 * (j : ℕ)) / 5)) := by
+  have hp : α + 2 * π * (3 * (j : ℕ)) / 5 = (α + (j : ℕ) * π / 5) + (j : ℕ) * π := by ring
+  have hr : β + 2 * π * (4 * (j : ℕ)) / 5 = (β + 3 * (j : ℕ) * π / 5) + (j : ℕ) * π := by ring
+  rw [hp, hr, ev_add_nat_mul_pi, ev_add_nat_mul_pi]
+  ext a b
+  simp only [Matrix.vecMulVec_apply, Pi.smul_apply, smul_eq_mul, pvec, rvec]
+  have : ((-1 : ℝ) ^ (j : ℕ)) * (-1) ^ (j : ℕ) = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
+  calc ev (α + (j : ℕ) * π / 5) a * ev (β + 3 * (j : ℕ) * π / 5) b
+      = ((-1 : ℝ) ^ (j : ℕ) * (-1) ^ (j : ℕ)) *
+          (ev (α + (j : ℕ) * π / 5) a * ev (β + 3 * (j : ℕ) * π / 5) b) := by rw [this, one_mul]
+    _ = _ := by ring
 
 lemma bil_ev (a b : ℝ) (X : Matrix (Fin 2) (Fin 2) ℝ) :
     bil (ev a) X (ev b) = (1 / 2) * (X 0 0 * (Real.cos (a - b) + Real.cos (a + b))

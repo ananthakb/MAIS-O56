@@ -5,10 +5,12 @@ public import MAIS05Research.O56Refute.Bridge
 /-!
 # O56 refutation, part 12: the extended pair model and Prop. R (the reduction `𝕋⁷ → 𝕋²`)
 
-`paper/companion/o56-refutation-proof.tex` §6.2–6.3. This file reduces the certified statement `S3SOSCN C`
+`paper/o56.tex` §8.4–8.5 (Proposition 8.1, Two-angle reduction, called Prop. R in the Lean docstrings; the
+frame angles of §8.5). This file reduces the certified statement `S3SOSCN C`
 (positivity of the second variation on the normal spaces of the whole 7-parameter family) to the
 statement `ExtPos C m₀` about a **fixed** extended model at the base point, depending only on the
-two frame angles `(α, β)`; this is what the sum-of-squares certificate of Theorem U verifies.
+two frame angles `(α, β)`; this is what the sum-of-squares certificate verifies (via `Certificate.lean`;
+Theorem 8.7 of the paper, called Theorem U in the Lean docstrings).
 
 ## Conventions
 
@@ -43,7 +45,8 @@ two frame angles `(α, β)`; this is what the sum-of-squares certificate of Theo
 * `normal_transport` and **Prop. R**: `S3SOSCN_of_ExtPos`.
 * `frameMap_fourier`, `frameMap_apply_fourier`: `L(α, β) = Σ_{m < 9} frameMono m α β • frameCoef m`
   with the nine monomials `1, cos α, sin α, cos β, sin β, cos α cos β, cos α sin β, sin α cos β,
-  sin α sin β` and fixed linear maps `frameCoef m` (for the Fourier step, Prop. F′).
+  sin α sin β` and fixed linear maps `frameCoef m` (for the Fourier step, Prop. F′, i.e. Proposition 8.3 of
+  the paper).
 -/
 
 @[expose] public noncomputable section

@@ -30,7 +30,7 @@ extarb/ucoeffs at a few sample points, also split into the Hessian and penalty p
 (b) x₀E vs x0, Tvec vs T0; (c) symmetry of every Kfam sample; (d) the cubic expansion of logitExt / marginExt,
 D2bil(θ,h,h) = D2ext, symmetry of D2bil, logitExt = Σ_j pairTri, a central finite difference, QbilExt / QformExt
 evaluated directly on random vectors vs the matrix Q, and frameF (literal) vs the matrix L on a random vector;
-(e) Prop. F' sanity: Kfam at an off-grid point vs its reconstruction Σ_{|k|,|l|≤6} e^{i(kα+lβ)} cfMat(k,l).
+(e) Prop. F' (Proposition 8.3, "Fourier degree", of paper/o56.tex) sanity: Kfam at an off-grid point vs its reconstruction Σ_{|k|,|l|≤6} e^{i(kα+lβ)} cfMat(k,l).
 Fail-closed: data format, c = 2 (the Lean statement fixes C = μ₀, i.e. penalty 2μ₀/C = 2), Afam.card = 108,
 symmetry, η, δ finite and ε₀ − η − δ > 0 are required; otherwise "NOT CERTIFIED: <reason>", exit status 2.
 Usage: python3 -I certify_lean_hyp.py [data.npz] [--prec P] [--out DIR]
@@ -255,7 +255,7 @@ for k in FREQS:
 del Pb
 log(f"DFT (cfMat, 169 frequency pairs) done ({time.time() - t0:.0f}s)")
 
-# (e) Prop. F' sanity check: at an off-grid point, Kfam(α, β) = Σ_{|k|,|l| ≤ 6} exp(i(kα + lβ)) cfMat(k, l)
+# (e) Prop. F' (Proposition 8.3 of paper/o56.tex) sanity check: at an off-grid point, Kfam(α, β) = Σ_{|k|,|l| ≤ 6} exp(i(kα + lβ)) cfMat(k, l)
 #     (true when every entry has degree ≤ 6 in each variable; aliasing from higher degrees would show up here)
 alE, beE = arb("0.7310585786300049"), arb("-2.0943951023931957")
 KE, _, _ = LM.Kfam_sample(alE, beE, A, x0, aug)

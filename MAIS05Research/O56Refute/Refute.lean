@@ -16,7 +16,8 @@ public import MAIS05.Agenda
 * `O56.not_O56At_of_barrier`: if (W_ε) holds for some class `T ∈ 𝓡(S₃)` and every `ε` in an
   interval `(0, ε₁)`, then `¬ O56At m τ`.
 
-The barrier itself (certified by p₈ for `ε > 3.27·10⁻⁴`, or by (UT) for all `ε`) is a hypothesis.
+The barrier itself is a hypothesis here; for all `ε` it is supplied by the trap-family theorem,
+Theorem 7.11(b) of `paper/o56.tex`, applied to the pentagon family.
 -/
 
 @[expose] public noncomputable section
@@ -172,13 +173,13 @@ def sgnClass : Set (S3 → ℂ) := conjClass sgnChar
 
 lemma sgnClass_mem_RG : sgnClass ∈ RG S3 := ⟨sgnChar, sgnChar_mem_nontrivIrrChar, rfl⟩
 
-/-- **`¬ O56At` from the sign-class margin barrier** (the form of R2 in the note: (W_ε) for the
+/-- **`¬ O56At` from the sign-class margin barrier** (hypothesis: (W_ε) for the
 sign class at width `m` for all small `ε`). -/
 theorem not_O56At_of_sgnBarrier {m : ℕ} {ε₁ : ℝ} (hε₁ : 0 < ε₁)
     (hB : ∀ ε ∈ Ioo 0 ε₁, MarginBarrier S3 m sgnClass ε) (τ : ℝ) : ¬ O56At m τ :=
   not_O56At_of_barrier sgnClass_mem_RG hε₁ hB τ
 
-/-- **Fixed-threshold refutation from the sign-class barrier** (the form of R1 in the note): if
+/-- **Fixed-threshold refutation from the sign-class barrier** (one threshold `ε`): if
 (W_ε) holds for the sign class at width `m` and threshold `ε`, then for every `τ > 0` and every family
 of selections, `lim_{λ→0⁺} liminf_t μ_t^λ({𝓡(S₃)}) = 1` fails at that `ε`. -/
 theorem not_tendsto_liminf_of_sgnBarrier {m : ℕ} {ε τ : ℝ} (hτ : 0 < τ)

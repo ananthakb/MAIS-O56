@@ -1,24 +1,26 @@
 # Theorem U certificates
 
-Theorem U (proof §6): λ_min(K_C(p)|N_p) ≥ m₀ for every p ∈ 𝕋⁷, with C = μ₀ = 5^{1/3}/9 ≈ 0.19 (c = 2) and m₀ = 0.2304.
+Theorem U (Theorem 8.7, "Uniform second-order bound", §8.8 of `paper/o56.pdf`): λ_min(K_C(p)|N_p) ≥ m₀ for every
+p ∈ 𝕋⁷, with C = μ₀ = 5^{1/3}/9 ≈ 0.19 (c = 2) and m₀ = 0.2304.
 
 **Role.** Since the Lean file `MAIS05Research/O56Refute/Certificate.lean`, the only input the Lean formalization does
 not prove is the finite statement `SOSCert Y ε₀ η δ`. Lean proves `not_O56_of_SOSCert : SOSCert Y ε₀ η δ → ¬ O56`,
-including Prop. R (`S3SOSCN_of_ExtPos`), Prop. F′ (`Kfam_trigPoly`), the exact DFT reconstruction and the SOS lemma
-(`fourier_sos_bound`). `SOSCert` says: the nine SOS residuals of the DFT coefficients of the Lean-defined 210 × 210
-family `Kfam` at the frequencies 3·{−1,0,1}² have total Frobenius norm ≤ η, the other 160 coefficients have total
-Frobenius norm ≤ δ, and ε₀ − η − δ > 0.
+including Prop. R (`S3SOSCN_of_ExtPos`; Proposition 8.1 of `paper/o56.pdf`), Prop. F′ (`Kfam_trigPoly`; Proposition
+8.3), the exact DFT reconstruction (Lemma B.1) and the SOS lemma (`fourier_sos_bound`; Lemma 8.4). `SOSCert` says:
+the nine SOS residuals of the DFT coefficients of the Lean-defined 210 × 210 family `Kfam` at the frequencies
+3·{−1,0,1}² have total Frobenius norm ≤ η, the other 160 coefficients have total Frobenius norm ≤ δ, and
+ε₀ − η − δ > 0.
 
-**Primary check of the Lean hypothesis:** `python3 -I certify_lean_hyp.py` (≈140 s; reference output
+**Primary check of the Lean hypothesis:** `python3 -I certify_lean_hyp.py` (about 140 s; reference output
 `out_certify_lean_hyp.txt`). It rebuilds `Kfam` from the Lean definitions in `leanmodel.py` (which imports nothing
 from `extarb.py`/`ucoeffs.py`; those are used only for logged cross-checks), takes Y = F from
 `sos_factors_eps0.2305.npz` (the index map from Lean's `ExtIdx` to the extarb order is the identity), and certifies
-`SOSCert` with ε₀ = 0.2305 (exact binary float), η = 5.142e−12, δ = 1.897e−30, so ε₀ − η − δ ≥ 0.2304999999948583.
-Cross-checks: `Kfam` agrees with H̃ + 2G̃ + T₀T₀ᵀ + 3x₀x₀ᵀ/|x₀|² of the older scripts to ≤ 3.2e−34 at sample points;
+`SOSCert` with ε₀ = 0.2305 (exact binary float), η = 5.142e−12, δ = 1.897e−30, so ε₀ − η − δ ≥ 0.230499999994858.
+Cross-checks: `Kfam` agrees with H̃ + 2G̃ + T₀T₀ᵀ + 3x₀x₀ᵀ/|x₀|² as built by the independent scripts below to ≤ 3.2e−34 at sample points;
 tamper tests: changing the augmentation coefficient 3 to −3 in a copy of `leanmodel.py` gives ε₀ − η − δ ≈ −5.77, and scaling F by 10 gives ≈ −1.1e5, both `NOT CERTIFIED` with exit 2. (Small changes of F or a larger ε₀ are not tampering: they give a different valid instance with a larger η, e.g. ε₀ = 0.232 is certified with ε₀ − η − δ ≥ 0.2103.) `LEAN_HYP.md` is the Lean-name → Python table.
 
-The older scripts below check the paper's formulation of Theorem U (with the constant H̃) and remain as
-independent cross-checks.
+The scripts below were written independently of `leanmodel.py` and check Theorem U in the form stated in the text (with the constant H̃; Appendix B.6 of `paper/o56.pdf`)
+and remain as independent cross-checks.
 
 Two independent checks of the same statement share step (1): the exact construction of H̃, x₀, T₀, the 169 Fourier
 coefficients of G̃ (13 × 13 DFT) and the remainder bound ε_E, all in `ucoeffs.py`.
@@ -48,7 +50,7 @@ recomputation), attained at all four points (3α, 3β) ∈ {0, π}². So ε₀ =
     augmentation T₀T₀ᵀ + 3x₀x₀ᵀ/|x₀|² vanishes on Ñ.
   * ε_E is counted once per frequency pair (≤ 9.01e−31). The docstring gives the justification.
   * The data file and the code modules are hashed into `manifest.json`.
-* `certify_ut.py`: the alternative vertex-grid certificate. It keeps the older, doubled ε_E count (≤ 1.81e−30).
+* `certify_ut.py`: the alternative vertex-grid certificate. It uses a doubled ε_E count (≤ 1.81e−30), a safe overestimate.
 * `find_sos/`: how the SOS data were found (Gram SDP with a Schur reduction and a ℤ₁₀ symmetry).
   **Untrusted search tools, not part of the trust base**; see `find_sos/README.md`.
 

@@ -1,5 +1,10 @@
-"""Certificate (arb ball arithmetic, python-flint) for the std-only family point d (paper/companion/o56-refutation-proof.tex, Theorem A)
-(alpha = beta = 0, t = 0, kap = 5^(-1/3)), S3, x^2, width 10.
+"""Certificate (arb ball arithmetic, python-flint) for the std-only family point d = Phi(0)
+(alpha = beta = 0, t = 0, kap = 5^(-1/3)), S3, x^2, width 10: the base point theta_star of paper/o56.tex.
+
+Mathematics (paper/o56.tex, Section 8.11 "A local certificate at one point"): this script is Certified computation 8.10
+("Local certificate", cert:A), from which the text proves Theorem 8.11 ("Local trap", thm:A; called Theorem A in this
+folder); it is listed among the independent cross-check certificates of Appendix B.6.  Neither the main theorem nor
+the Lean proof uses it (Lean proves the rank statement (3) at every point of the family, famD_injective).
 
 Checked in arb (every number is a ball containing the exact value):
   (1) margins: the 108 'transposition' constraints equal 1, the other 72 equal 3/2;

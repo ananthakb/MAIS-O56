@@ -1,6 +1,11 @@
-"""PRIMARY certificate for Theorem U: a sum-of-squares identity checked in arb ball arithmetic (python-flint).
+"""Cross-check certificate (paper form, Appendix B.6 of paper/o56.pdf): a sum-of-squares identity checked in arb ball arithmetic (python-flint).
 
-Mathematics (paper/companion/o56-refutation-proof.tex, Section 6, Theorem U and Certificate U):
+Mathematics (paper/o56.tex, Appendix B.6, "The paper form of the sum-of-squares certificate"): an independent
+certificate of the bound of Theorem 8.7 ("Uniform second-order bound", thm:U, Section 8.8; called Theorem U in this
+folder), by the sum-of-squares method of Lemma 8.4 (Section 8.6) with the same factor as Certified computation 8.6,
+but built from separate code; it is not the check of the Lean hypothesis SOSCert (that is certify_lean_hyp.py).
+"Prop. R" and "Prop. F'" below are Proposition 8.1 ("Two-angle reduction", Section 8.4) and Proposition 8.3
+("Fourier degree", Section 8.5) of paper/o56.tex.
   K_ext(alpha, beta) := H~ + c G~(alpha, beta) on N~ = span(x0, T0)^perp in E = R^210 (Props. R and F').  If
   lambda_min(K_ext(a,b)|N~) >= m > 0 for all (a,b), then lambda_min(K_C(p)|N_p) >= m for every p in T^7,
   with C = 2 mu0 / c  (Prop. R).
@@ -120,7 +125,7 @@ log(f"rho = sum_e ||R_e||_F <= {hi(rho, 4, 'e')};  c eps_E <= {hi(CPEN * epsE, 4
 final = (EPS0 - rho - CPEN * epsE).lower()
 log(f"total time {time.time() - t0:.0f}s")
 RUN.require(final > 0, f"final bound eps0 - rho - c eps_E is not positive ({final})")
-M0_CLAIMED = arb("0.2304")   # the constant m0 quoted in the proof (Theorem U); fail closed if not reached
+M0_CLAIMED = arb("0.2304")   # the constant m0 of Theorem 8.7 of paper/o56.tex (Theorem U); fail closed if not reached
 RUN.require(final >= M0_CLAIMED, f"final bound {final} is below the stated constant m0 = 0.2304")
 log("for all (alpha,beta) in T^2: lambda_min(Khat) >= eps0 - rho, hence lambda_min(K_ext|N~) >= eps0 - rho - c eps_E >=",
     lo(final, 30))

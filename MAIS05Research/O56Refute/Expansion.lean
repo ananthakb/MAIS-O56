@@ -10,8 +10,9 @@ cubic form in `θ`, so its Taylor expansion at any point is **exact** and has th
 
   `f_{θ+h} = f_θ + D₁(θ,h) + D₂(θ,h) + f_h`,
 
-with `D₁` linear and `D₂` quadratic in `h` (`logit_add`, `margin_add`). This replaces the calculus of
-the paper's Lemma 3 / Lemma 4U (second derivatives, Taylor remainders) by algebra. The explicit
+with `D₁` linear and `D₂` quadratic in `h` (`logit_add`, `margin_add`; equation (3) of `paper/o56.tex`).
+This replaces the calculus (second derivatives, Taylor remainders) of the second-variation and
+Morse–Bott lemmas, Lemmas 7.6 and 7.7 of the paper, by algebra. The explicit
 bounds `|D₁| ≤ 12 m ‖θ‖²‖h‖`, `|D₂| ≤ 12 m ‖θ‖‖h‖²` and `|f_h| ≤ 4 m ‖h‖³` (and twice these for
 margins) give the uniform cubic remainder used in the Morse–Bott argument.
 -/

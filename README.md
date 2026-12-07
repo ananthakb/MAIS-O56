@@ -17,20 +17,19 @@ matrices of an explicitly defined 210 × 210 matrix family. `SOSCert` is checked
 (Arb, python-flint 0.9.0) by a program that rebuilds the matrices from the Lean definitions. The refutation is
 therefore computer-assisted: Lean checks every mathematical step; Arb checks one finite inequality.
 
-**Author.** Anantha Krishna B (Department of Mathematics, IISc). The mathematics, Lean code, certificates and text were produced by Claude (Anthropic) under his direction; an independent audit was carried out with Kimi K3.1 Pro on [Open Math OS](https://os.openmathmodel.org/app/). See "Use of AI" in the papers. We thank the SAIR Foundation's [Open Math Model](https://www.openmathmodel.org/) initiative for access to open-weight models.
+**Author.** Anantha Krishna B (Department of Mathematics, IISc). The mathematics, Lean code, certificates and text were produced by Claude (Anthropic) under the author's direction. The author set the standards and checked the results against them, but did not verify the mathematics line by line; confidence in the main theorem rests on the Lean formalization and the certified computation, which anyone can rerun. An independent audit was carried out with Kimi K3.1 Pro on [Open Math OS](https://os.openmathmodel.org/app/). See "Use of AI" (Section 1.9) in the paper. We thank the SAIR Foundation's [Open Math Model](https://www.openmathmodel.org/) initiative for access to open-weight models.
 
 ## Contents
 
 | Path | What |
 |---|---|
-| `paper/o56-expository.pdf` (`.tex`) | Main paper: self-contained exposition, all results with their status |
-| `paper/companion/o56-refutation-proof.pdf` (`.tex`) | Technical companion specific to S₃ |
+| `paper/o56.pdf` (`.tex`) | The paper: self-contained exposition, all results with their status |
 | `MAIS05/` | Lean statement of the problem (`MAIS05/Agenda.lean`: `O56At`, `O56`) |
 | `MAIS05Research/` | Lean proof; the refutation is in `MAIS05Research/O56Refute/` |
 | `certificates/` | Interval-arithmetic certificates; `certificates/theorem-U/certify_lean_hyp.py` checks `SOSCert` |
 | `blueprint/` | Blueprint (leanblueprint) with dependency graph; `blueprint/web/` is published via GitHub Pages; `blueprint/blueprint.pdf` |
 | `numerics/phase8-o56-numerics/` | Gradient-flow simulations cited in the paper (numerical evidence only, not part of the proof) |
-| `exploration/` | Floating-point scripts behind the numerical observations of §9 and Appendix E of the paper (evidence only; `exploration/README.md` maps every number to a script and output) |
+| `exploration/` | Floating-point scripts behind the numerical observations of Appendices E and F.4 of the paper (evidence only; `exploration/README.md` maps every number to a script and output) |
 | `numerics/phase5-certify/model.py` | Independent loop implementation used by `numerics/phase8-o56-numerics/check_grad.py` |
 | `scripts/`, `docs/BLUEPRINT.md` | Blueprint build pipeline; `scripts/check_artifacts.py` checks that every advertised file is present |
 
@@ -46,19 +45,19 @@ lake build
 Final theorem: `MAIS05.O56.not_O56_of_SOSCert : SOSCert Y ε₀ η δ → ¬ O56` in
 `MAIS05Research/O56Refute/Certificate.lean`. Check its axioms with `#print axioms MAIS05.O56.not_O56_of_SOSCert`.
 
-The finite hypothesis (Python 3, `pip install -r certificates/requirements.txt`; about 2.5 minutes):
+The finite hypothesis (Python 3, `pip install -r certificates/requirements.txt`; about 140 s):
 
 ```bash
 cd certificates/theorem-U && python3 -I certify_lean_hyp.py
 ```
 
-It prints `CERTIFIED` with ε₀ − η − δ ≥ 0.2304999999948583 and exits with status 0; on any failed check it prints
+It prints `CERTIFIED` with ε₀ − η − δ ≥ 0.230499999994858 and exits with status 0; on any failed check it prints
 `NOT CERTIFIED` and exits with status 2. `certificates/theorem-U/LEAN_HYP.md` maps each Lean definition to the Python
 function that mirrors it.
 
 ## License
 
-Code (Lean, Python, scripts): Apache-2.0 (`LICENSE`). Papers, blueprint text and data: CC BY 4.0 (`LICENSE-CC-BY-4.0`).
+Code (Lean, Python, scripts): Apache-2.0 (`LICENSE`). Paper, blueprint text and data: CC BY 4.0 (`LICENSE-CC-BY-4.0`).
 
 ## Continuous integration
 

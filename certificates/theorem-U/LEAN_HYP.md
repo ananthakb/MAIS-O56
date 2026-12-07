@@ -125,7 +125,7 @@ These are logged and not used in the bound. Reference values:
   * `logitExt = Σ_j pairTri`;
   * float central differences;
   * `QbilExt`/`QformExt` vs the matrix Q, and literal `frameF` vs `L`.
-* **(e)** Prop. F′: at an off-grid point, Kfam equals `Σ_{|k|,|l|≤6} e^{i(kα+lβ)} cfMat(k,l)` to within
+* **(e)** Prop. F′ (Proposition 8.3, "Fourier degree", of `paper/o56.pdf`): at an off-grid point, Kfam equals `Σ_{|k|,|l|≤6} e^{i(kα+lβ)} cfMat(k,l)` to within
   2e−32. This means no aliasing from degrees above 6.
 
 All 160 off-affine DFT coefficients are pure rounding noise: the largest single Frobenius bound is

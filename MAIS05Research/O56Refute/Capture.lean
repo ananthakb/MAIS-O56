@@ -5,10 +5,11 @@ public import MAIS05Research.O56Refute.Phase
 /-!
 # O56 refutation, part 4: uniform capture (Theorem T)
 
-`paper/companion/o56-refutation-proof.tex` §4 (Theorem T), for any nontrivial finite group `G`, width `m` and set of characters `T`.
+`paper/o56.tex` §5.3–5.4 (Definition 5.5, Margin barrier; Theorem 5.6, Capture, called Theorem T in the
+Lean docstrings), for any nontrivial finite group `G`, width `m` and set of characters `T`.
 
-* `O56.MarginBarrier G m T ε` is the barrier hypothesis (W_ε): a closed set `N`, a point `φ*` of
-  the unit sphere with a sphere-neighbourhood inside `N`, a bound `γ_∂` with
+* `O56.MarginBarrier G m T ε` is the barrier hypothesis (W_ε) (Definition 5.5 of the paper): a closed
+  set `N`, a point `φ*` of the unit sphere with a sphere-neighbourhood inside `N`, a bound `γ_∂` with
   `γ̄(φ*) > max(γ_∂, 0)` and `γ̄ ≤ γ_∂` on the relative boundary `N ∩ closure(sphere ∖ N)`
   (an empty boundary is allowed), and `b_T(φ) < ε` on `N ∩ {γ̄ > 0}`.
 * `O56.capture` (**Theorem T**): under (W_ε) there are a nonempty open `U` and `λ₀ > 0` such that
@@ -16,8 +17,8 @@ public import MAIS05Research.O56Refute.Phase
   `θ(t) ≠ 0`, `γ̄(θ(t)) > 0` and `b_T(θ(t)) < ε`.
 * `O56.capture_selection`: the same for every `TrainingSelection`: `T ∉ K_ε(Φ t θ₀)`.
 
-The proof follows the note: Phase 1 (`phase1`) while `r' ≥ 0`, then the sublevel barrier of `L_λ`
-from the first time `t₁` with `r'(t₁) = 0` (`phase2_real`). Both phases establish the "safe"
+The proof follows Appendix A.1 of the paper: Phase 1 (`phase1`) while `r' ≥ 0`, then the sublevel
+barrier of `L_λ` from the first time `t₁` with `r'(t₁) = 0` (`phase2_real`). Both phases establish the "safe"
 inequality `‖θ‖³ max(γ_∂, 0) < q_min(θ)`; a connectedness argument then keeps `θ/‖θ‖` in `N`.
 -/
 
