@@ -17,7 +17,7 @@ matrices of an explicitly defined 210 × 210 matrix family. `SOSCert` is checked
 (Arb, python-flint 0.9.0) by a program that rebuilds the matrices from the Lean definitions. The refutation is
 therefore computer-assisted: Lean checks every mathematical step; Arb checks one finite inequality.
 
-**Author.** Anantha Krishna B (Department of Mathematics, IISc). The mathematics, Lean code, certificates and text were produced by Claude (Anthropic) under the author's direction. The author set the standards and checked the results against them, but did not verify the mathematics line by line; confidence in the main theorem rests on the Lean formalization and the certified computation, which anyone can rerun. An independent audit was carried out with Kimi K3.1 Pro on [Open Math OS](https://os.openmathmodel.org/app/). See "Use of AI" (Section 1.9) in the paper. We thank the SAIR Foundation's [Open Math Model](https://www.openmathmodel.org/) initiative for access to open-weight models.
+**Author.** Anantha Krishna B (Department of Mathematics, IISc), with Claude Opus 5.5. The mathematics, Lean code, certificates and text were produced by Claude (Anthropic) under the author's direction. The author set the standards and checked the results against them, but did not verify the mathematics line by line; confidence in the main theorem rests on the Lean formalization and the certified computation, which anyone can rerun. An independent audit was carried out with Kimi K3.1 Pro on [Open Math OS](https://os.openmathmodel.org/app/). See "Use of AI" (Section 1.9) in the paper. We thank the SAIR Foundation's [Open Math Model](https://www.openmathmodel.org/) initiative for access to open-weight models.
 
 ## Contents
 
